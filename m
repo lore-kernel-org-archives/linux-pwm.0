@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795887766;
-	b=G0HufPcDc4MeVyHGTuVDH8akCzwgQ3wRUrmOydjghetyu/WEjGJyxCzRPBtUw9F22YFY
-	 rDT7jhWeSGqW8m0b+m10tOsQmgFnAnrYqFWmaGdKwvPplPbnNuZ5zHTHTBfH3j6a6swsW
-	 oETaUoiBTII+ZMmjl9a9OW5JIKDB4OdKJqxV/R7Y57ePHsGZ1wivai/WkLAjbt2Wuvpkw
-	 nr6/9rmFXTPjO7zxzYrNbwx7g6NJYcLPfFh/yB0V4/7hZ8LpvsJIFF7o7j/9FhfJq9oaw
-	 caLhwvpA72u7if1JFAtZ8J7KfSDwMELgCTZOrfu5k6aAwAwUOMRh/epssyOZr/KpvnA==
+	t=1795912866;
+	b=izke/UcDw6FhBwcj91PSfwg9GQCyrtYEcsTv84iDEtkzHSyTSuDWBl6mKk/LSTbSR0ib
+	 ZEBZDw/yVNAAcaEebz7Z7mhhYJnmwsSvtAK4wJlT/WEKijPnjLaMDR0VUoYwc20gDz3cb
+	 p/lKq65sfaoWGfdPTIEB7V/V+njjQ1iTOqgsxxKCJ5/lH0oNadkCg/4ftSe3+bJEpwSjx
+	 jzOWPVLGaIT6nn5XK5rBZA7dwFQYec7rR3/EYv9CdD3RXc5stWiJLALJG3mzFUVf0rYYV
+	 fweP1HocOj41nCdVAbSzvl6cw+jvoFFDVfjvy2KbzeTw5h9yKJltpISNxrD7waVZ3yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795887766;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=3y8o5rf93bMJe/qkYCNtnd/Fwl4nGibxk4LovORGw/E=;
-	b=rfxXqeXbDer1aK/fBwUT35t7KxwVrer/y1KSP8o9j53rfpDIXUknJheTQJLj05D+1hlf
-	 3Voa2QqKkuFndZsffc/FID8WO44CdspudJjAYAoZij0hCRfMenAPCRql7thVinGEhKB31
-	 VXIJEQ2gnwYP2b+fKfnPPhZMoFYET9OH0mIC++hLFTJNii4EDBtblys4jMAkOIFkOKHqo
-	 dRkKG47L2ZqWANKEDR8Peok+Vk+2fNtRSOeZcG3JVZpsBW16wIZ+AMqvdRXKrOEA37zgg
-	 OPuJMtVc9v6QMZJxVt16rJKW/gOLms0vZvtfxAAs7i6HyNnPdTGlwiB2QeI9vfQ5rbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912866;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IoKkyh1DYSw8OZv6Bn3GPnHthamo8QozO9AYlSoKQ44=;
+	b=UwO6BdYwznqgUAbRTHWR2nSjBSDxAnU3a3KDbcI0W+v2xwSEneGxZ9vXc/ioHpxXXVWC
+	 S1dviVqX60EOen0oIChcV3QasrVkZJf4K0TD5qiLGeGkmzO/NVp1/kzVkc8yaQq66/Z3F
+	 BDKN4H3Bn5G4JwgQkW7Xnbk22Lg6l6FAQlp+Sqn+kTy2T1LJxc5VWd0iB5wOcEzABwzr8
+	 NjD/zX/eAbquTMZQWsYbDSPo541NfVx63cq9YdwMWs+07pV0DQtiO1KqZKs/cnGgGfeGn
+	 gRs0DC8h94yTjCROlk7WwLQJlzgBTMFNwuhTuzEx61ORysAkq5Do45qG+3bNHbmQLPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BIh0mmPW;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGnrHTvt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85AAE606A321
-	for <linux-pwm@vger.kernel.org>; Sat, 28 Nov 2026 17:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85AAE606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 374B8606A31C;
+	Sun, 29 Nov 2026 00:41:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BIh0mmPW
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id X0EtxJ3OfVK9UXMRixgyKy; Sat, 28 Nov 2026 17:42:46 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id XMRhxa0wyb2qJXMRhxZIQg; Sat, 28 Nov 2026 17:42:45 +0000
-X-Authority-Analysis: v=2.4 cv=A7tsP7WG c=1 sm=1 tr=0 ts=6b0b1295
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=iox4zFpeAAAA:8
- a=_jlGtV7tAAAA:8 a=jRv6SZqfwPPOu8Mw20sA:9 a=CjuIK1q_8ugA:10
- a=WzC6qhA0u3u7Ye7llzcV:22 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=3y8o5rf93bMJe/qkYCNtnd/Fwl4nGibxk4LovORGw/E=; b=BIh0mmPWzem1+G318kY6ef1+/C
-	5uk5PLZ2CEJ4JdNo5ZctwpMXv7J9MustqxNy4nGePPVd0xm4MR6WvNczK9hkXsNSU7Fl7iCWTzf9A
-	ThEDA+CVbScVR1yRp99K+n2Tvo7je1G+oRM6Ou5hHamTaaBdHXuH/4/m5QVF76EoSWYpFPp0FqsFr
-	+ClhcrWiAg1lSWZhviYKCCDIOAXCtwQg/C0f+t8gD+5/UMvriIfGHHBGefK0QIkVCMbraRRWBtAuB
-	TovO7mcJEtk+dzbozXZlzzCZLyNgBVQhMBpq2DoQPyn7ghDi2K8pBRafe3JlTpqyK+3ELx1KoHfL1
-	wA0TUdoA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58802 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xXMRh-000000007VH-0TSi;
-	Sat, 28 Nov 2026 23:12:45 +0530
-Date: Sat, 28 Nov 2026 09:42:44 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	linux-pwm@vger.kernel.org, Gary Guo <gary@garyguo.net>
-Subject: Re: [PATCH v2 1/1] hwmon: Add driver for Raspberry Pi RP1 fan
- tachometer
-Message-ID: <0d047acc-7921-4482-a130-9c630cf3f1eb@roeck-us.net>
-References: <20261124173900.31266-1-andrea.porta@suse.com>
- <20261124173900.31266-2-andrea.porta@suse.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGnrHTvt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66CB1F00896;
+	Sun, 29 Nov 2026 00:41:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795912865;
+	bh=IoKkyh1DYSw8OZv6Bn3GPnHthamo8QozO9AYlSoKQ44=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=cGnrHTvt8CKW1ElQd9zu4/DA7NEUj2Z/IT+eZZZ4weEctySeTd+BmnYVFjZnxve8W
+	 ywnJ4adSFPX/hQBe8haxoCyQbAbGNmw8ZC9nmIPwKq4W1nAZdCCfPGTzJXCDoMGHyQ
+	 bBZym+WjTyF7WhNKzd2O5+F/7I7vrXl196BqyLa+0/BfVJY71xTnqO4PGncb8XYDzu
+	 b/Ac2XpY82qtK07ZWjnBhaDJrC+OG2fl4sdwH0WSGXDwdiH/FUd5ty531crJyA16sU
+	 hWmHQfoTHN9rpJpeq+ve83BNkLtSv8Pj5rM0sbwAGXMk2DKnajPqH1A9bo24XgqYwy
+	 Pkn+mDRsr7WXA==
+Date: Sun, 29 Nov 2026 00:40:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nicolae-Daniel Deaconescu <Nicolae-daniel.Deaconescu@analog.com>
+Cc: Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <ukleinek@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob
+ Herring <robh@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Michael Hennerich <michael.hennerich@analog.com>, "Trevor Gamblin"
+ <tgamblin@baylibre.com>, Joshua Crofts <crofts@kernel.org>, "Sergiu
+ Cuciurean" <sergiu.cuciurean@analog.com>, <linux-iio@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-pwm@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4 6/6] iio: adc: ad7625: add LTC2387 and ADAQ2387x
+ support
+Message-ID: <20261129004058.07adfef8@jic23-hlaptop>
+In-Reply-To: <20261123115346.33745-1-Nicolae-daniel.Deaconescu@analog.com>
+References: <20261121234834.2f6cc9bf@jic23-hlaptop>
+	<20261123115346.33745-1-Nicolae-daniel.Deaconescu@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -88,52 +68,23 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124173900.31266-2-andrea.porta@suse.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xXMRh-000000007VH-0TSi
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:58802
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 11
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfA8onwYLSqxRoX0rl5oxMJZuMWuxu/0hFqyNZFQ9QfnH4J0Jdt3AcHPoLXHz1fuPrA+39Lfvq/GHClrcHHazC1coktwDp3BKgjKunoCSJW2o1M2gnMJ0
- pnpAlgvQqoVtFGAciXR/l+jHDA3Vs2Qvmr+xlPRUliCxBYsF+qvJIk57cw5vdlhtdW9liPPMZa47O9M43wPLmhzMmGkT5Uee+27YpanI84uKTTSBnm/EJ0Cz
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Nov 24, 2026 at 06:39:00PM +0100, Andrea della Porta wrote:
-> Add a hardware monitoring driver to support the fan tachometer on the
-> Raspberry Pi RP1 southbridge, found on the Raspberry Pi 5.
-> 
-> The RP1 PWM controller block contains an MMIO register that holds the
-> current fan speed in RPM. This register is periodically updated by the
-> RP1 internal firmware based on the tachometer pulses.
-> 
-> The RP1 PWM driver registers a "fan" auxiliary device for the
-> tachometer. This driver binds to it as an auxiliary driver and reads
-> the RPM value through rp1_pwm_read_tachometer(), exported by the PWM
-> driver in the 'RP1_PWM' symbol namespace. Since the auxiliary device is
-> a child of the PWM controller, no Device Tree node is needed and the
-> lifetime of this driver is bound to the one of the PWM controller.
-> 
-> Provides the standard hwmon sysfs attribute 'fan1_input'.
-> 
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+On Mon, 23 Nov 2026 13:53:46 +0200
+Nicolae-Daniel Deaconescu <Nicolae-daniel.Deaconescu@analog.com> wrote:
 
-Acked-by: Guenter Roeck <linux@roeck-us.net>
+> > > +	/* VS- of the ADAQ modules is left out if it is tied to ground. */
+> > > +	ret = devm_regulator_get_enable_optional(dev, "vs-n");  
+> > Does it hurt to just a non optional call here?  
+> 
+> regulator_get() prints "supply vs-n not found, using dummy regulator" at
+> dev_warn() level. That would show on every probe if VS- is tied to ground.
+> I'd keep the optional call so that case stays quiet, unless you prefer the
+> warning.
+Huh. That's irritating.  Ok. Then carry on with this.
 
-I assume that the driver will be applied together with the changes introducing
-rp1_pwm_read_tachometer().
+> 
+> Thanks,
+> Daniel
 
-Guenter
