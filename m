@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046097;
-	b=hGRh/1ky0EoFwvy6FAqy/w+xQr+x5SEs1KPU2K/CkWScO14fe9Yi2bKrbl+Fv8sAxmTk
-	 8BTUCEzwOEWS71hm6RJNJ0Fc9syI51K3foYLdXstyorl0Xj9F47T4bY9hz9bxQ1J9rlUc
-	 Mf2zcCXJJxyv5g6PTY/ZHeUSM/yXV0KfSe/+Ym61kUALMJvoRdpEk3uaEZtZTFoYjWw4e
-	 +I5WFIfyilYc/MkaUvtPUHeLtdK5ptiKUxgBHf1fAbYOZ3yj2pDsStl+bZ17OomfRCrLW
-	 2RxMLjM8VHPcXzrep7Z/4hhXysKNubPnLRNXUH2W1muOfiQ/0MKadSP3oLsPQKJPLYw==
+	t=1796046587;
+	b=crKKzG0gpSbkWv2oDsmJuJdg5wSFVKHYaRdwWP/OArotVL2uzNxcL3gfaN5+f17a0isU
+	 cGLizdd6ZaG1JO3IjwO4f8E9mrwi597FJ5Lyu12ZJbyx2gj97+ttHoqwYbtpv/IdimhUB
+	 C7Ij17tPicPI93SJNYQhb3sGqrC0nzBTt4y6GyahRk76J9zshY+DX28yZMmReVI0UguEu
+	 VuvTpTEj2sdnjP30lLToX66Iu5ZYM2zBH15wRpm0bsEr/NwBTAGZNaBOUUa2CLht9HKNM
+	 aCcGN9it4uV72G+oFn1dS/DkUqYYgCoO90eYmESQrdeMBIkrfmuNW3qpU3fIDUj80rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046097;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wi6ISB7lp+ZFP62WKl1VeGzc928VFlLr3jLPjBBqyzw=;
-	b=eA2E+hBImXlsOiT/UZLjfKsRgXuLhtjIVi6Zx2IT6NuMe8+ZQ8S6jYnZX9yzr8ct4YpL
-	 QXAqSfe3y+R01qlv1+0zOMxur4dcDpv7/Wl7escx8eaJ9xv19WaK5Z8vrVs52n1gUO9Nb
-	 bjo1s+9foltVmFGbnfOhV25apPXiguwP1o/dfkJtfYoO9KewhXH6qft7aHqPmHg+4jrk6
-	 Eovkzfr8qQDkVHV6oz7edsFrMP4EM72oWUbOnVHq/v+P+03LlkNlNlIF1wh3jq3q4iq0J
-	 scEJgF18/wayi5GQzQIwYZkX2Wn3pmaKRHb11Hgv4bwlUrWQea6F/f5BYAGFOOkEDbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046587;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hcwyaNSWMsm1kxKuhNRuZUJenzvwhd/hdUG1tTNml6c=;
+	b=t00bTiCQNfUKvNwNAprYKsqk53JX1z2lKX3+CWKeBo9sTlmrisJGtlTO+pvPrlasxBUp
+	 aPyKlk4XCrJeJRkTHwX3IO+ANY8i2pjiQmruUATRO/3ArtzMNbNDMfc7CqF0W/wOOSZXy
+	 ly+fQavowq4eJnRft2WkqvwR6p7VCGosWftIMc5jHi04LDfMnmUTRJ0EmZ7JzX2sV45ya
+	 ozb7euS2bDhsj0otuDuf3disxdU+d6bC/ABDFzhZZLMtvF3L25J9Ju/hiYV4KMunqhIZI
+	 ONGzT7MpTs8oLDLv8rwl2iV4NaZiU8EPEecwLuDp/sV0mq4L1hqO4h47K6v5o5slIHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jmD/F+BX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkkAYCCI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E1C606A320;
-	Mon, 30 Nov 2026 13:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC135606A31C
+	for <linux-pwm@vger.kernel.org>; Mon, 30 Nov 2026 13:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmD/F+BX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F781F0089A;
-	Mon, 30 Nov 2026 13:41:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkkAYCCI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2BC11F00899;
+	Mon, 30 Nov 2026 13:49:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046096;
-	bh=wi6ISB7lp+ZFP62WKl1VeGzc928VFlLr3jLPjBBqyzw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jmD/F+BX+AiZzbnZBJCOeVaX2CkiXjo5WKgRcPCordexgdG1kjpKIzPPLSgNQq7Vz
-	 GLv+/ZcHLJ7Noolt860iAcXxap+IfsyxPrzl47fw6m49qJQryQiBmaP+bHEASr5k78
-	 eIYxBhyFYk9DIAyXt4+PlY9CPyJ3n53rTzAlBOAIAtmstpsaTnu0sffdtdY0S6omqj
-	 8TaW7IwftA5xwQO0BLyLM+XqQaZFMdby+gAoROtR9ty6vsZN9myBYvBG+ns59Zw2+5
-	 NQivASQCbv5t41GmP6D2dt64XoX8P8Kd7EGNLRkBJyz3kXilL3eqgIr3+tAuBrh0Fb
-	 F3HYXY8KgMUdA==
-Message-ID: <61c93bae-3888-46a5-a101-8bc613ca88c1@kernel.org>
-Date: Mon, 30 Nov 2026 14:41:32 +0100
+	s=k20260515; t=1796046587;
+	bh=hcwyaNSWMsm1kxKuhNRuZUJenzvwhd/hdUG1tTNml6c=;
+	h=From:Date:Subject:To:Cc;
+	b=QkkAYCCI9M424tXTF/cxDHJQdDjutJr9r/K1ZTZ5I/QsJxsug0KTaCS0zb1JZc2Fm
+	 eJoXmfayYgb4rCBjd9fX4M4Q2x6cvUcz43LPyjfVvMeJRHUXXLcexcrYBWjAAaoB6T
+	 /70uorsQ/kI3eMeCzzxeveWZFTpcIydjDWKUq5cELSA6XsSTx9TCUFrR4Zm+vt3GEw
+	 9Hzo8/gxbAm4H9hTqjBLaXp6angLsvJCmBum+LjfOZj2sIcH5+2bLGCsEgrAi8dKzQ
+	 NemVZnQH6N0ZG9HrADg+GNT2MnK2Erz2PkduCQkVFhuqDxg/72X5ocKIRgwasXgYxU
+	 NGx+8akQWme0g==
+From: Joshua Crofts <crofts@kernel.org>
+Date: Mon, 30 Nov 2026 14:49:44 +0100
+Subject: [PATCH] pwm: img: remove redundant
+ pm_runtime_dont_use_autosuspend() call
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -51,38 +53,53 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: ed.blake@sondrel.com, lgs201920130244@gmail.com,
- linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org, rafael@kernel.org,
- stable@vger.kernel.org, thierry.reding@gmail.com
-References: <aw1glnQQMZoul459@monoceros>
- <f9b77868-64ed-4dc9-a0ac-17dae43d4041@kernel.org>
- <aw16bD19cfr4Z2Ch@monoceros>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <aw16bD19cfr4Z2Ch@monoceros>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-pwm-dont-use-autosuspend-removal-v1-1-aea536a0a3f5@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAPd+DWsC/yXNTQ6CMBBA4auQWTsJrT+xXsWwKHTQMdI2nRZNC
+ Hen6PLbvLeAUGISuDULJJpZOPgKdWhgeFr/IGRXDbrVF6WOLcbPhC74jEUIbclBikTyDhNNYbZ
+ v7MczXbUx+qQN1ExMNPL3t7h3f0vpXzTkvQvrugHhSjKEhAAAAA==
+X-Change-ID: 20261130-pwm-dont-use-autosuspend-removal-bf5e82992429
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: linux-pwm@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046586; l=942;
+ i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
+ bh=SmEuuMhqdZan0V8BHOfE8Ni83EOSeWJPhuMjcL5qyu4=;
+ b=j28aHi7USLCJiaBBG5GMhUcBj0x9JsksrbaHY7c4I3oyOS6i+8GuRpUbNSvWsB8Q0lOW4juv9
+ h3ES/UOAHXcD7PYsjsZjCd4Rj/Ryy24VY29kzT4e6GmilmJ2O32jLo8
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
-On 30-Nov-26 14:31, Uwe Kleine-König wrote: 
->> >  	pm_runtime_disable(&pdev->dev);
->> > +	pm_runtime_dont_use_autosuspend(&pdev->dev);
->> 
->> No need to add this as I added a change [1] that causes dont_use_autosuspend() to
->> be called on driver exit.
->> 
->> [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=d1706f9da9f40dffe8621cc0ee03b847f41f1d6d
-> 
-> That sounds like the right thing to do. So I guess this patch can be
-> replaced by one that drops pm_runtime_dont_use_autosuspend() from
-> img_pwm_probe() then.
-Correct. I've been sending series gradually to different subsystems but the
-process has been slow; there are a few non-trivial cases of dont_use_autosuspend()
-use that make it harder to remove.
+Since commit d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()"),
+driver core is now responsible for undoing any pm_runtime_use_autosuspend()
+calls on driver exit.
 
-I can send a quick patch to PWM removing it though, this is a trivial case.
+Remove the redundant function call.
 
--- 
-Kind regards,
-Joshua Crofts
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
+---
+ drivers/pwm/pwm-img.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
+index 91e0b19f0c08..34e6d68b1d0d 100644
+--- a/drivers/pwm/pwm-img.c
++++ b/drivers/pwm/pwm-img.c
+@@ -330,7 +330,6 @@ static int img_pwm_probe(struct platform_device *pdev)
+ 		img_pwm_runtime_suspend(&pdev->dev);
+ err_pm_disable:
+ 	pm_runtime_disable(&pdev->dev);
+-	pm_runtime_dont_use_autosuspend(&pdev->dev);
+ 	return ret;
+ }
+ 
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261130-pwm-dont-use-autosuspend-removal-bf5e82992429
+
+Best regards,
+--  
+Joshua Crofts <crofts@kernel.org>
+
