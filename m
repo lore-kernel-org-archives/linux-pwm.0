@@ -1,102 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796059272;
-	b=eFSJQJMQICUZzPFhlQz1SWFpjEFwjYW7vbTmF6+xebIPX3A8nK7acJaQegnqxyF6dceq
-	 GGxAUNTf1Z/W8dnhsMHKCy8fxZ79mGTrFH7f21Obzr8waD0oSbA6agSwFFwB472V+41Az
-	 3uiaD59sUsIsGpC8xThZtFiXtdjbesKQhfpFfGC4vSMzIayhl+hlTjs38MrRl3E+h5K1A
-	 hwgr7kDBjN0dDXTzJPvQFp+Oifr2gheFOnIAV5KsUzb+Y4S9iaODMAVkQrLFbXX7rbYRo
-	 X9s2PGtZA0kQS+cEtFIZzmHBTIujSr0pqL8JnwL5eUcXg2C4FpFYgZ7ou6Al+kI2qww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
-	b=ZimY0N1kHL1QT/I7epde4KjXMP2CfRcCFC2yNSXAJJWlUEEVqIDYK2SVHp/q7/QeE1jr
-	 EnDq8Vq33Q6tcc7mK+wlWwNSvV5ADG9Z11b5VHZKLgLUnbey55DEkyltKtMbNEppwx6Zo
-	 95+nqaI9lfINxvnF+z/6luvSzehjSXRfeySnS3UeFLUyQPcRg/b4Vst9upEUhEeNjnOFC
-	 gBEIFD4xrQOVJO7+5bl6ygR5J0dOW8RtD/HXwezoaYZDzSNLiQSHd7dDa6kFZzIbqnyV3
-	 XU/xEImthV3ZF3tNZY/kbjEGaF3fujh6Zsx2VIguUSeI+lpzlPAYY7uIpxxAdj+HeMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DFUURqZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796059344;
+	b=1k4sW7qWGuVwt2Jl8yoaaMcUcr2UPzGTDNSpw3FqxCkR9D0khtCAcijogdjhhpgpXZkG
+	 WyjSRZaHPistIWrAqPpIHBeGFX0xj7Ne+tWnmuGN8Wz+fpQpVou9wQhF3J09OYZIJ1TT5
+	 pmlAgFgpInrJkr6vKXyyqfNE4qvayMbNZe9wj8ye2zBV58zNM6WRXTg7BTseIPG4cxaaU
+	 UUIKM9yfpd4xWfFX0mLeJUcNbWOGvZ6UhBD9FpRIVcttb9Cz47rqlegt4o2fZPreDEQ5X
+	 LLtQtZsau6YR4IT3xMMsdUnMgyUAZgzNVOk+o7q9u4M25ZDqGC2t4fMKSlrC3wpA9Sg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059344;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5XRGVocZGhAfYdWnGMiBq7WJplf36CCxLVaghZbLYAo=;
+	b=4Uq/bN/df7gorS44CLkgevh+JqifFtUZYa+ZplXtCdWWng0Pop9EnO42lWor/0RbC++S
+	 U8QFGmOGA1L2SYC5BDWmVRT1oymmo9tm91pXfL4aWJR4N3sNNXWf9/cuLgvas5xqa2v9J
+	 DWWfIk5eOqff4Pj58Zpa8lolOfAeEjQpoCTBEj8HLGtWvBmhy3NbtSedMiSjOAI/l7f2m
+	 dpeJw5KiZpCF2WPKJsn6Cb7C/ZhSVuq/qzevlAC5adkgQ3TNaokNdtmAXSfnMErAwonLm
+	 vMLvuW6OSr+LNKI2l/sWbcnGaxSz0O3nKmjHY8iLFS6HUlVmFW+T51/A86H3muVPCdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=st51IX6t;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75AF606A33C
-	for <linux-pwm@vger.kernel.org>; Mon, 30 Nov 2026 17:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75AF606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B99E606A687
+	for <linux-pwm@vger.kernel.org>; Mon, 30 Nov 2026 17:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B99E606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DFUURqZ
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ae10409ceaso11268291fa.0
-        for <linux-pwm@vger.kernel.org>; Mon, 30 Nov 2026 09:21:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796059270; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J8cDQFuiAlisLumCSBXNbdc9RheFlIxbiaxlJnm01ck6xpoK5M0uo0Zv4+DOVQ94rW
-         Iy2VdITYerc9efFZNpG2bSAKUQPmMNX9M8AVEZdizPAix2xkDVRufrPlyvDhqHQl9lOP
-         yrSlEFr1f1YU0IoDWcOavxvbgMnWYcdGpg+vJS5gN4yx0oivRl3MQv8JvI5yBb/3kXaX
-         FWDn9T/4cvjAK/UEZA49g6fjz4Zs5n+Afked01vXZFSaj6egfKN2aBhrw78VNgRuzOwI
-         EosJd5r+USnI3wnKMXLn4H9AtmUbjCe8FbVzg1+711pnuwVVpfWCFwLoMuTQ7hUZYl8W
-         k+pA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
-        fh=foTtWdcFJQTfJUTiJyPUH89JTOLlJUG/tOxPsaUyV1Q=;
-        b=VCnLlJSRnXOcJCXC0O4WXt0b+A5aQJWxOT0gn02r99/o8GAQvUvCkjJJHbgens2goZ
-         BaNPx6d6WDeLcBEyP7sP2Lm9PJbDRetjqPPSogpeVcpu5nTNerm45pSz06R2Aam8ulaY
-         pa/PF9jdrLw0MNdtkoN8rexheYRH9n/cK9wpUNhuZwDv8ulfFt2xwbf5j0pXCTN4sfIh
-         UffE3TA3Bgq0wVgH+DL8I/EtE11EWKzfIJJwAhg8ImfaDFAKvrXpPDm3WMsmiHyPKo7e
-         zY/TJ1NvYOYX+OYvOU70PswhraoVa4nTibP8h8o3W9cZTSkwYHu5u0NCrMkgUCD8XQTo
-         7qWg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796059270; x=1796664070; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
-        b=0DFUURqZDqQKIDH6BRV+gnwrr8tFtJsabmc0lzERYLx/MMXyFDVTnl5TGTzhAMStj/
-         u3bcc679LQ2mO1eoLRr9bBYPiJkBZPW0cJDSpoEeOCBLyDy0iiKB+AqQ+KYMR7NGPeTd
-         9C9a57rxYmk3ZI6XktSjrOZH8P5af1WIh89/jWGgGOfi3eGvIJUstpQp0TFFNL6gYgUf
-         IenETM4Y0GL62oPDL2cCcEqWQ4Fd5Zw8i3reWEOQk6lcJMbZoEKFLNfu5jD0dP26Ngwv
-         X/gXz1n2BQca7or4tdrobSnq4EKxgYrFXbFrGYJxtdU8rTAOo+GKpoaCHIt881c+JmbI
-         JUoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059270; x=1796664070;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
-        b=CYRbWOi9W69ZQm2kDoPZpzgCTzFvGwmrLT6vcddc2rtPZSGXWzPZAYsuHRYUdDbBoV
-         46Ce18H2y7ToYWR3KPZNYCHS3YgaL5zMNJcRhhS7tKhsWGWEjNgZnBzWNVNr+7iNJktS
-         OrVLCLPq9ou+g+m7PFE/y7KjMzQ9C2zgULIxitR8JXJZ43S61UFmHUj6q1pzAFIzJFT6
-         EvRLqZyQVJ6+bQfRQT+6KT1u490nhbPl3p5C9onLkQBWv+G6Iub0JPTXe2icNnXRaF+c
-         osHwTnjvgt9gAkOiPVYQkTWAIsJEAIQSxDWQ1VkW3qEaeHgvq7mbQa8hX22IutSnMsE9
-         rGrw==
-X-Forwarded-Encrypted: i=1; AL+hErHkHGsfOsUpty2a/QupEh8NxcKCWxNqd+ce33jk8jK7osCGfdJ99EelKqJ+SshLFh79U4TROYEBrsY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BJ9c2aglQkXHXN/b9Jwyt7Lvm0/3tAeADwJR69oGZuUUX4bsp
-	NmnOhHt4yNeVrsa/x3XAUS3jid1uBJYkcf9796noH+ycwV5RLqxGYmgPzIwt08W9g0WDZ7klmSl
-	Cpabqc80owN6y9x5/4PGwgphlp9+/ndc=
-X-Gm-Gg: AZFdTZdVWHb1McB+knmt8tD1NYw6jcJOgkEADxglSVVibntoxFAVGEm9BHz2rpbj8f3
-	HREu7VejskgCGyRjJd/FoYDQmu92vqyJVkzB5ecInsRnR30bDG97qVvhbrjJEdC6vcbza8HQ2d9
-	gRJiDTNMgLHECKMeKzeqP6umOTOV+hwwvAN8dPTGpWzax8+bgdhce7CNtFcFlLKdgEHTrDfTwqO
-	lXu/6zpdkmXqR1XxdIlygSL1aIHjetNoJ00336efWZxP4eWz48CMrWgtJdIZ/w26bQXB77/BEYw
-	QYkPmU+r7l9C31jDlmCP072ClR/CPTxfHJOehMQFi2dgbYXBcSOMM0zCHIY0hABoFiwJ7Qj2xwX
-	ubrbcn2bXWaKGflJBoenpgx0NokeWtaWWpaYGvEwNhOIO4bkjb8hP/BfAgCB/z0xwIlyzR61cnF
-	9hGKJRz6hGV7Oraskrpa+OXXUg2Pn+xGUl+DzV4oAMmRM0eIejCOucqPsTjBbSdRjoPmebEJ/1r
-	jr65b+kTkdh96Iad/nRG6HIsOd4JarZsA+EU/bB8OvR375C4VTfvwzG8xBPUKxRNNHpN0qW
-X-Received: by 2002:a05:6512:b9a:b0:5c1:7a17:6f69 with SMTP id
- 2adb3069b0e04-5c1bc7deba9mr13757639e87.6.1796059269296; Mon, 30 Nov 2026
- 09:21:09 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=st51IX6t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796059339; bh=5XRGVocZGhAfYdWnGMiBq7WJplf36CCxLVaghZbLYAo=;
+	h=From:To:Cc:Subject:Date;
+	b=st51IX6tvQojmW6sUrwok2oYRnpZiPGUqheu9jWgDtEN1QHxayGrDgxv46J+PNQ4S
+	 Iv59T00siQB8l8hEf2XEywuxPwfi1ZUAF1l57rtNKffD+rDe6sdjUH4yCFOcAlbrao
+	 6O+r9zGaCF2bGUw7ZJ3trmbrntz5xF62JO0hlt8s=
+Received: from AllGood.lan ([125.70.184.188])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 5918D418; Tue, 01 Dec 2026 01:22:17 +0800
+X-QQ-mid: xmsmtpt1796059337tc9ws1j9v
+Message-ID: <tencent_D0442326FDC51A1492E1D5828602AE2DD305@qq.com>
+X-QQ-XMAILINFO: Md0EpfRTqfgWr257UrQ95EQWbNGJeAS8wu5rysa2K/AyBG5loIyI9JCqTFY6mi
+	 go4+wtN8KZakINbyWd99Ai/KKlMLUecqCwCpksYqI8rWrhLRQvcrVpY2EVK9QOgivtfu53DrLt0B
+	 hdfiMfilUapxFufMs7RxUJlK0GMgmKuWmovSy7hYz6GaN9nUc3hO+xwRO/NnI3HMoYplyavppHbo
+	 z2Bromv+jorQPhpDWdIf4/7371nZkdQt/hfNC3D8v0Mb3aCwxP/5pC0kIgio+mjxyqA5Xrd/q/Fe
+	 VVknDrr2NJ1vTJzAHLAThx9JrJ8XD2vnqiyoKQ6eaobF3NQIvknMF7Zx04GLnO42aLqR2khE5rLt
+	 sfpalJaH9VzsvPwToMe+bCj9+i1/h5NJ6d6OL9RO/hF+ptWHIfBqjCuEYrrWQZ9BVLZL7fBhcZoo
+	 v8ElXCKwKXmwf7qAm9I0horra8v2mLNDqxxVVrzH+wugf7JmmKR+ijJBdxm+GU8go1ga/OBtE4J/
+	 Ay1wSsce4mRgfXPtpdcL7edNXtTeL5377OG05+9fStBNT3AfY1rncemEXx8fOIDuHB+0cTLlz4sR
+	 4YeaxUXEWJE9GGIAV2qu7kHUJp2XgHZaG5phRHzUwP6zLT314DxWj6Oi5HXTxg76twxGLhW8QTx0
+	 a+1wO9H2M12+094HU3LbXSNXf1CXX7r5rvRj2hccYc657gwW0H8zLBdwpzV1n0BCJZxAgpbRkJqF
+	 5MrJiSB8BlnR9TE67e7hYAfWQ1UQaNTx7JjDOJIYNe7HeuwAU/pByHz6k9BFwOZ5qw21l+CqG3Vr
+	 rgiSNpZQh71W6Aa6yROiQjrT70Y2a9DnY9wFFF0SZR2YMWiWCfA9OvO5/YXR/vzKktH+VN49OnvA
+	 3JwXbavGHWG2OlrYUEYR/1r8dL7yXSUb6e//U8zw4U+z24TvNCy+w2P+BJ/uvCeoyo2nKbkgWg6N
+	 qiUpb0gaMZHJeQmCLICeLOvPC4Yr1KdY505LnUZ8Hydex8+kpBcSpQW92rGcSXomRHcgq0+2NoMA
+	 GzkFrVUdodegM0wmIvLW8ciOy4SPt5xsHky07LrcHZ4xVtB4PQZcRKusmLgAmOa24JDA2SG1hIjf
+	 13JvakTIqleIJNWWW35FCyOc6ONXzOk5rVpgWJ
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Lin Huiyi <xinghui79@qq.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: linux-pwm@vger.kernel.org,
+	Lin Huiyi <xinghui79@qq.com>
+Subject: [PATCH] pwm: dwc: Fix runtime PM reference leak in .apply()
+Date: Tue,  1 Dec 2026 01:22:14 +0800
+X-OQ-MSGID: <20261130172214.769958-1-xinghui79@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -106,35 +77,82 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118224826.2491684-1-tomo@flapping.org> <20261118224826.2491684-2-tomo@flapping.org>
-In-Reply-To: <20261118224826.2491684-2-tomo@flapping.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 30 Nov 2026 18:20:57 +0100
-X-Gm-Features: Aa3M54q54dxZd1_eha5WmtLvg4FTVY7QtROYHYqC57ZbkcpG-qObxHDcE5hb3vU
-Message-ID: <CANiq72=6ZPFC_01p=+jZY7nX0qouNA+k+GP6VBNXtQiR2=HcPw@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] rust: math: add div64_u64() and div64_u64_round_up()
-To: FUJITA Tomonori <tomo@flapping.org>
-Cc: fustini@kernel.org, guoren@kernel.org, ojeda@kernel.org, 
-	ukleinek@kernel.org, wefu@redhat.com, a.hindborg@kernel.org, 
-	acourbot@nvidia.com, aliceryhl@google.com, bjorn3_gh@protonmail.com, 
-	boqun@kernel.org, chenhan0017.work@gmail.com, dakr@kernel.org, 
-	daniel.almeida@collabora.com, gary@garyguo.net, 
-	linux-riscv@lists.infradead.org, lossin@kernel.org, m.wilczynski@samsung.com, 
-	tamird@kernel.org, tmgross@umich.edu, work@onurozkan.dev, 
-	linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	FUJITA Tomonori <fujita.tomonori@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 18, 2026 at 11:51=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org=
-> wrote:
->
-> - div64_u64_round_up(), the same as DIV64_U64_ROUND_UP() in C.
+Both dwc_pwm_apply() and dwc_pwm_get_state() wake up the device with
+pm_runtime_get_sync() and ignore the return value, so a failed resume is
+silently followed by register accesses.
 
-I guess this isn't meant to mean "exactly the same", given the
-wrapping difference between the two, right? Since anyway the actual
-docs don't say it and we have a doctest for that (`1 << 63`), I will
-assume it is expected.
+In .apply() that additionally leaks a runtime PM reference: once the
+device has been resumed for a PWM that was disabled, a failure of
+__dwc_pwm_configure_timer() makes the function return without dropping
+the usage counter.  The child returns -ERANGE for a duty cycle shorter
+than one timer clock, which a disabled PWM can be asked to enable with:
 
-Cheers,
-Miguel
+	$ echo 1000000 > /sys/class/pwm/pwmchip0/pwm0/period
+	$ echo 0 > /sys/class/pwm/pwmchip0/pwm0/duty_cycle
+	$ echo 1 > /sys/class/pwm/pwmchip0/pwm0/enable
+
+The failed apply leaves the PWM disabled, so every repetition leaks one
+reference and the device eventually stops suspending.
+
+Resume with pm_runtime_resume_and_get() in both functions and propagate
+a failed resume.  In .apply() drop the reference again when configuring
+the timer fails after a successful resume.
+
+Fixes: 1ed2b3fca645 ("pwm: Add DesignWare PWM Controller Driver")
+Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+---
+ drivers/pwm/pwm-dwc-core.c | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/pwm/pwm-dwc-core.c b/drivers/pwm/pwm-dwc-core.c
+index 6dabec93a3..889059e155 100644
+--- a/drivers/pwm/pwm-dwc-core.c
++++ b/drivers/pwm/pwm-dwc-core.c
+@@ -99,14 +99,26 @@ static int dwc_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 			 const struct pwm_state *state)
+ {
+ 	struct dwc_pwm *dwc = to_dwc_pwm(chip);
++	bool resumed = false;
++	int ret;
+ 
+ 	if (state->polarity != PWM_POLARITY_INVERSED)
+ 		return -EINVAL;
+ 
+ 	if (state->enabled) {
+-		if (!pwm->state.enabled)
+-			pm_runtime_get_sync(pwmchip_parent(chip));
+-		return __dwc_pwm_configure_timer(dwc, pwm, state);
++		if (!pwm->state.enabled) {
++			ret = pm_runtime_resume_and_get(pwmchip_parent(chip));
++			if (ret)
++				return ret;
++
++			resumed = true;
++		}
++
++		ret = __dwc_pwm_configure_timer(dwc, pwm, state);
++		if (ret && resumed)
++			pm_runtime_put_sync(pwmchip_parent(chip));
++
++		return ret;
+ 	} else {
+ 		if (pwm->state.enabled) {
+ 			__dwc_pwm_set_enable(dwc, pwm->hwpwm, false);
+@@ -123,8 +135,11 @@ static int dwc_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	struct dwc_pwm *dwc = to_dwc_pwm(chip);
+ 	u64 duty, period;
+ 	u32 ctrl, ld, ld2;
++	int ret;
+ 
+-	pm_runtime_get_sync(pwmchip_parent(chip));
++	ret = pm_runtime_resume_and_get(pwmchip_parent(chip));
++	if (ret)
++		return ret;
+ 
+ 	ctrl = dwc_pwm_readl(dwc, DWC_TIM_CTRL(pwm->hwpwm));
+ 	ld = dwc_pwm_readl(dwc, DWC_TIM_LD_CNT(pwm->hwpwm));
+-- 
+2.56.1
+
