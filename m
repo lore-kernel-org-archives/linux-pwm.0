@@ -1,51 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058421;
-	b=Tkeg0updYpMD9U2duoBe3akrcTkNgKSU1a2nOuoM8W9mRUvv9hy6crCDvZ30x1VY/3ag
-	 uuY2JkVLvaJwm2EViisV/HTA2rI3sQx4dsmEyB+gT+1P/yggHx7hIXgrMJHA1NkaF7W/7
-	 75+b+hkjkSTsVVCGQRwxqcSeziHJL3e79sNJc6EOIkM73whccMHxIBgVJaW3+0p8RNWy/
-	 wqXVxb4Snq7MH5j+5iUjhufB4o8sukd/+OhlRVUPwFVGIfCwbmbUwyNHjuDgyPLKpeNyG
-	 QJboVgtj7tRx8WZBBGcTQsLUY6hLrRtcGEI3K5eR/yTm5B30MbhGznTzoRQuBzsI3pg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058421;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=d85AnZlAJZvEF0gf1F3mbd/DECTAd7ApbNWiriNknik=;
-	b=YPj7sFj9a2h1xrxbHwCg5u+3hYZY25Nj0jgVA3xDX9depp+877STpsDVq4jf98IgvaVW
-	 oPe2PmpWAJTfa4+p8TiQmmRy//Y4YEWhyDqJp3ye9ZOU7lCNXT/o2GZ2+FmOxWzLHpY+u
-	 mIJ52AYKrr/ftrZ0AlicDMdc7n5ZE0dbwDsMZ6bmiorNbyIbAaO+Ru6nUoeo+M6Sv+Yp+
-	 0nevxVdMRaYamh/wCVjTgcwRQanKMjX3xmt2FGvAcLW5cFcVpY0JTve36m/ZkDFe4YN4Y
-	 kdRr+YZsB0YTA535JFqP+ehnQLzOonOiwy5QJ0E1kVVMGkujFcCMY//yp1m9S+ce/pw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLNVfS7L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796059272;
+	b=eFSJQJMQICUZzPFhlQz1SWFpjEFwjYW7vbTmF6+xebIPX3A8nK7acJaQegnqxyF6dceq
+	 GGxAUNTf1Z/W8dnhsMHKCy8fxZ79mGTrFH7f21Obzr8waD0oSbA6agSwFFwB472V+41Az
+	 3uiaD59sUsIsGpC8xThZtFiXtdjbesKQhfpFfGC4vSMzIayhl+hlTjs38MrRl3E+h5K1A
+	 hwgr7kDBjN0dDXTzJPvQFp+Oifr2gheFOnIAV5KsUzb+Y4S9iaODMAVkQrLFbXX7rbYRo
+	 X9s2PGtZA0kQS+cEtFIZzmHBTIujSr0pqL8JnwL5eUcXg2C4FpFYgZ7ou6Al+kI2qww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
+	b=ZimY0N1kHL1QT/I7epde4KjXMP2CfRcCFC2yNSXAJJWlUEEVqIDYK2SVHp/q7/QeE1jr
+	 EnDq8Vq33Q6tcc7mK+wlWwNSvV5ADG9Z11b5VHZKLgLUnbey55DEkyltKtMbNEppwx6Zo
+	 95+nqaI9lfINxvnF+z/6luvSzehjSXRfeySnS3UeFLUyQPcRg/b4Vst9upEUhEeNjnOFC
+	 gBEIFD4xrQOVJO7+5bl6ygR5J0dOW8RtD/HXwezoaYZDzSNLiQSHd7dDa6kFZzIbqnyV3
+	 XU/xEImthV3ZF3tNZY/kbjEGaF3fujh6Zsx2VIguUSeI+lpzlPAYY7uIpxxAdj+HeMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DFUURqZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 383DB606A32F;
-	Mon, 30 Nov 2026 17:07:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75AF606A33C
+	for <linux-pwm@vger.kernel.org>; Mon, 30 Nov 2026 17:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75AF606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLNVfS7L
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 253C81F00896;
-	Mon, 30 Nov 2026 17:06:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796058420;
-	bh=d85AnZlAJZvEF0gf1F3mbd/DECTAd7ApbNWiriNknik=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OLNVfS7LB8qLgN2jp/mhSYRcMdOK2WdAQ86g8WVXd/HRZbnczj0cAlxeo8jWPK5vj
-	 xCXpEp0KnKjPrah9nUtxfVnAI4lTjAoPSqQwRnk5kFzCbHitBgyPU8tgv1F4wqYJFi
-	 FvEnxW8JTT1c1t4sVvTfE8MVyVJXXYIKpVGs2RLZU8VzRz2RbD6AltWm3AjEa9OlC/
-	 5xkm1GfJ9BJLdGpMjWXpCIzW5U/W/2nSC3j5an7osnkYdHVerhSzN7Gcf26TmqbWCq
-	 RZGsG8pX1Vz/dUwPftqIkUYei/AhoNfYT0mAqMj4Aatb5QQWoWrjbmtEWKZefjNWNR
-	 KYnqd2pZU1JLA==
-Date: Mon, 30 Nov 2026 18:06:58 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pwm: sti: select REGMAP_MMIO
-Message-ID: <aw2sF_cHQxC2SRhK@monoceros>
-References: <20261130133553.85948-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DFUURqZ
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ae10409ceaso11268291fa.0
+        for <linux-pwm@vger.kernel.org>; Mon, 30 Nov 2026 09:21:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796059270; cv=none;
+        d=google.com; s=arc-20260327;
+        b=J8cDQFuiAlisLumCSBXNbdc9RheFlIxbiaxlJnm01ck6xpoK5M0uo0Zv4+DOVQ94rW
+         Iy2VdITYerc9efFZNpG2bSAKUQPmMNX9M8AVEZdizPAix2xkDVRufrPlyvDhqHQl9lOP
+         yrSlEFr1f1YU0IoDWcOavxvbgMnWYcdGpg+vJS5gN4yx0oivRl3MQv8JvI5yBb/3kXaX
+         FWDn9T/4cvjAK/UEZA49g6fjz4Zs5n+Afked01vXZFSaj6egfKN2aBhrw78VNgRuzOwI
+         EosJd5r+USnI3wnKMXLn4H9AtmUbjCe8FbVzg1+711pnuwVVpfWCFwLoMuTQ7hUZYl8W
+         k+pA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
+        fh=foTtWdcFJQTfJUTiJyPUH89JTOLlJUG/tOxPsaUyV1Q=;
+        b=VCnLlJSRnXOcJCXC0O4WXt0b+A5aQJWxOT0gn02r99/o8GAQvUvCkjJJHbgens2goZ
+         BaNPx6d6WDeLcBEyP7sP2Lm9PJbDRetjqPPSogpeVcpu5nTNerm45pSz06R2Aam8ulaY
+         pa/PF9jdrLw0MNdtkoN8rexheYRH9n/cK9wpUNhuZwDv8ulfFt2xwbf5j0pXCTN4sfIh
+         UffE3TA3Bgq0wVgH+DL8I/EtE11EWKzfIJJwAhg8ImfaDFAKvrXpPDm3WMsmiHyPKo7e
+         zY/TJ1NvYOYX+OYvOU70PswhraoVa4nTibP8h8o3W9cZTSkwYHu5u0NCrMkgUCD8XQTo
+         7qWg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796059270; x=1796664070; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
+        b=0DFUURqZDqQKIDH6BRV+gnwrr8tFtJsabmc0lzERYLx/MMXyFDVTnl5TGTzhAMStj/
+         u3bcc679LQ2mO1eoLRr9bBYPiJkBZPW0cJDSpoEeOCBLyDy0iiKB+AqQ+KYMR7NGPeTd
+         9C9a57rxYmk3ZI6XktSjrOZH8P5af1WIh89/jWGgGOfi3eGvIJUstpQp0TFFNL6gYgUf
+         IenETM4Y0GL62oPDL2cCcEqWQ4Fd5Zw8i3reWEOQk6lcJMbZoEKFLNfu5jD0dP26Ngwv
+         X/gXz1n2BQca7or4tdrobSnq4EKxgYrFXbFrGYJxtdU8rTAOo+GKpoaCHIt881c+JmbI
+         JUoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796059270; x=1796664070;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KSYTYH3tkLt8G3nZq97pKfYCz6FYb/XsSwKqoTGDV5I=;
+        b=CYRbWOi9W69ZQm2kDoPZpzgCTzFvGwmrLT6vcddc2rtPZSGXWzPZAYsuHRYUdDbBoV
+         46Ce18H2y7ToYWR3KPZNYCHS3YgaL5zMNJcRhhS7tKhsWGWEjNgZnBzWNVNr+7iNJktS
+         OrVLCLPq9ou+g+m7PFE/y7KjMzQ9C2zgULIxitR8JXJZ43S61UFmHUj6q1pzAFIzJFT6
+         EvRLqZyQVJ6+bQfRQT+6KT1u490nhbPl3p5C9onLkQBWv+G6Iub0JPTXe2icNnXRaF+c
+         osHwTnjvgt9gAkOiPVYQkTWAIsJEAIQSxDWQ1VkW3qEaeHgvq7mbQa8hX22IutSnMsE9
+         rGrw==
+X-Forwarded-Encrypted: i=1; AL+hErHkHGsfOsUpty2a/QupEh8NxcKCWxNqd+ce33jk8jK7osCGfdJ99EelKqJ+SshLFh79U4TROYEBrsY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9BJ9c2aglQkXHXN/b9Jwyt7Lvm0/3tAeADwJR69oGZuUUX4bsp
+	NmnOhHt4yNeVrsa/x3XAUS3jid1uBJYkcf9796noH+ycwV5RLqxGYmgPzIwt08W9g0WDZ7klmSl
+	Cpabqc80owN6y9x5/4PGwgphlp9+/ndc=
+X-Gm-Gg: AZFdTZdVWHb1McB+knmt8tD1NYw6jcJOgkEADxglSVVibntoxFAVGEm9BHz2rpbj8f3
+	HREu7VejskgCGyRjJd/FoYDQmu92vqyJVkzB5ecInsRnR30bDG97qVvhbrjJEdC6vcbza8HQ2d9
+	gRJiDTNMgLHECKMeKzeqP6umOTOV+hwwvAN8dPTGpWzax8+bgdhce7CNtFcFlLKdgEHTrDfTwqO
+	lXu/6zpdkmXqR1XxdIlygSL1aIHjetNoJ00336efWZxP4eWz48CMrWgtJdIZ/w26bQXB77/BEYw
+	QYkPmU+r7l9C31jDlmCP072ClR/CPTxfHJOehMQFi2dgbYXBcSOMM0zCHIY0hABoFiwJ7Qj2xwX
+	ubrbcn2bXWaKGflJBoenpgx0NokeWtaWWpaYGvEwNhOIO4bkjb8hP/BfAgCB/z0xwIlyzR61cnF
+	9hGKJRz6hGV7Oraskrpa+OXXUg2Pn+xGUl+DzV4oAMmRM0eIejCOucqPsTjBbSdRjoPmebEJ/1r
+	jr65b+kTkdh96Iad/nRG6HIsOd4JarZsA+EU/bB8OvR375C4VTfvwzG8xBPUKxRNNHpN0qW
+X-Received: by 2002:a05:6512:b9a:b0:5c1:7a17:6f69 with SMTP id
+ 2adb3069b0e04-5c1bc7deba9mr13757639e87.6.1796059269296; Mon, 30 Nov 2026
+ 09:21:09 -0800 (PST)
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -55,66 +106,35 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="nakvihmfwojo33qe"
-Content-Disposition: inline
-In-Reply-To: <20261130133553.85948-1-hppiscas@163.com>
-
-
---nakvihmfwojo33qe
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
+References: <20261118224826.2491684-1-tomo@flapping.org> <20261118224826.2491684-2-tomo@flapping.org>
+In-Reply-To: <20261118224826.2491684-2-tomo@flapping.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 30 Nov 2026 18:20:57 +0100
+X-Gm-Features: Aa3M54q54dxZd1_eha5WmtLvg4FTVY7QtROYHYqC57ZbkcpG-qObxHDcE5hb3vU
+Message-ID: <CANiq72=6ZPFC_01p=+jZY7nX0qouNA+k+GP6VBNXtQiR2=HcPw@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] rust: math: add div64_u64() and div64_u64_round_up()
+To: FUJITA Tomonori <tomo@flapping.org>
+Cc: fustini@kernel.org, guoren@kernel.org, ojeda@kernel.org, 
+	ukleinek@kernel.org, wefu@redhat.com, a.hindborg@kernel.org, 
+	acourbot@nvidia.com, aliceryhl@google.com, bjorn3_gh@protonmail.com, 
+	boqun@kernel.org, chenhan0017.work@gmail.com, dakr@kernel.org, 
+	daniel.almeida@collabora.com, gary@garyguo.net, 
+	linux-riscv@lists.infradead.org, lossin@kernel.org, m.wilczynski@samsung.com, 
+	tamird@kernel.org, tmgross@umich.edu, work@onurozkan.dev, 
+	linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	FUJITA Tomonori <fujita.tomonori@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: sti: select REGMAP_MMIO
-MIME-Version: 1.0
 
-On Mon, Nov 30, 2026 at 09:35:53PM +0800, Pengpeng Hou wrote:
-> pwm-sti.c initializes an MMIO regmap using devm_regmap_init_mmio(),
-> but PWM_STI does not select REGMAP_MMIO. The driver can therefore be
-> enabled without the required register-transport implementation and
-> fail to build.
->=20
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
->=20
-> The issue was found by our static-analysis tool and manually reviewed.
->=20
-> Fixes: 378fe115d19d ("pwm: sti: Add new driver for ST's PWM IP")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
-> AI assistance: gpt 5 (patch preparation and review).
+On Wed, Nov 18, 2026 at 11:51=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org=
+> wrote:
+>
+> - div64_u64_round_up(), the same as DIV64_U64_ROUND_UP() in C.
 
-I assume in combination with "manually reviewed" from the commit log
-this means both a human and GPT-5 reviewed the patch and not "was
-reviewed by manually prompting GPT-5" or "GPT-5 found an MCP endpoint to
-my brain" :-D
+I guess this isn't meant to mean "exactly the same", given the
+wrapping difference between the two, right? Since anyway the actual
+docs don't say it and we have a doctest for that (`1 << 63`), I will
+assume it is expected.
 
-Anyhow, to be sure, I created a .config with PWM_STI=3Dy and REGMAP_MMIO=3Dn
-and it failed to build indeed. I'm surprised this wasn't reported
-earlier already.
-
-Applied to
-
-	https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for=
--next
-
-Thanks
-Uwe
-
---nakvihmfwojo33qe
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNrTAACgkQj4D7WH0S
-/k6EOAgAlengd+BzmALQ4KyohXyOnBAqnxxVjsHEE09yXJFeYTjdb2VGwRxfEYsJ
-snbvPpF3czi8paWvRlibUsJ+T4nOiP6r/7Rh/vyq2l/7KhKE6F/zeDlpIcT0NFD/
-JKhaNo/rGbSgwoPK01zzF3xLkkVZnZqzOWbWZw8BrW/achnRUFyCMtT1XJaFeARA
-K9LT2QM/8jfpHryl8uTOsSabf/P6niKs8VZLVTsDjrHzJBqTJtrg6KGcRUJYQ1uI
-JdW/pjHsh3DVpm8YrP9ZwagtPTKu+d4gh+1bB4sWByrUV6nJZ1P8+MmjOR4Gh07U
-/1uz5sqELkMbBeMJGrXPwOpcdHAbNw==
-=F50i
------END PGP SIGNATURE-----
-
---nakvihmfwojo33qe--
+Cheers,
+Miguel
