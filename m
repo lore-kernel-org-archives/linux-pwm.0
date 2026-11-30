@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045769;
-	b=L2og3lLYN3kyjcpuJjfM9ZnGZHpaAI53pdYdB4oBq5VD3mAwYHahkqRHH/6TlO4sqE6u
-	 +8gUuamg0LDIkOBGhJm7Z8m7r3FXwRo+mMoYHtcAQIfJpH/Qc8Q8ryZf9kScrvmLsTuHW
-	 Aatm62C1C11kIW+jU4dloOqf7Bv6nGHQuNxodFMvXYWJVAiC9zd1rrFJRPi6VFxWh1hES
-	 zXwb0Fn2u9pe35514wtMJC4tWuILIrirCDvMZQpPRvHJLsOaNsFiJUSghQRZJifH0ToBW
-	 5OU9eJj9z4J8txzCTFmXSUdOi2nHHz0JXiB/dB98stLkBEcLkNiTaM5QwNYxx/sAE0Q==
+	t=1796046097;
+	b=hGRh/1ky0EoFwvy6FAqy/w+xQr+x5SEs1KPU2K/CkWScO14fe9Yi2bKrbl+Fv8sAxmTk
+	 8BTUCEzwOEWS71hm6RJNJ0Fc9syI51K3foYLdXstyorl0Xj9F47T4bY9hz9bxQ1J9rlUc
+	 Mf2zcCXJJxyv5g6PTY/ZHeUSM/yXV0KfSe/+Ym61kUALMJvoRdpEk3uaEZtZTFoYjWw4e
+	 +I5WFIfyilYc/MkaUvtPUHeLtdK5ptiKUxgBHf1fAbYOZ3yj2pDsStl+bZ17OomfRCrLW
+	 2RxMLjM8VHPcXzrep7Z/4hhXysKNubPnLRNXUH2W1muOfiQ/0MKadSP3oLsPQKJPLYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045769;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QjzZSKkOSBsivpuiVVHtnmmsd69xcDULNFeRK/GfOqo=;
-	b=JGfXkTqd5BsdticfFHWU83UfTW/RpyeTbeTQ2mbDpcwtZ6rD83X1OWxGGEJl05UT0dV+
-	 3G4O3zWORrTZRIiTqiIT79gJkYAEqvBfupMc0b8HC+2sgeHZDHUUPPbZdaB1jsZZ2ZCiw
-	 KARftjHcdOO6zLQRlyXWXEtpJKUqihFtOlbRrqARJiVIqCWH5JHZxBsWi0BMoK+aovL4K
-	 +Dkzypt43ODKNfXS2/4EGbxit3JKzKra7Aa8yjJT+o2Lbw7EMkIg6tF1ZJ9TCVWMTS0w8
-	 iK/5HGDstSlLBiwQIfmlUGrapLpZY7o+Lpz32g2XRnmHYcPCCBPq91dfKa6YMCcb6QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046097;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wi6ISB7lp+ZFP62WKl1VeGzc928VFlLr3jLPjBBqyzw=;
+	b=eA2E+hBImXlsOiT/UZLjfKsRgXuLhtjIVi6Zx2IT6NuMe8+ZQ8S6jYnZX9yzr8ct4YpL
+	 QXAqSfe3y+R01qlv1+0zOMxur4dcDpv7/Wl7escx8eaJ9xv19WaK5Z8vrVs52n1gUO9Nb
+	 bjo1s+9foltVmFGbnfOhV25apPXiguwP1o/dfkJtfYoO9KewhXH6qft7aHqPmHg+4jrk6
+	 Eovkzfr8qQDkVHV6oz7edsFrMP4EM72oWUbOnVHq/v+P+03LlkNlNlIF1wh3jq3q4iq0J
+	 scEJgF18/wayi5GQzQIwYZkX2Wn3pmaKRHb11Hgv4bwlUrWQea6F/f5BYAGFOOkEDbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YSWNNq65;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jmD/F+BX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB57606A31C;
-	Mon, 30 Nov 2026 13:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB57606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E1C606A320;
+	Mon, 30 Nov 2026 13:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YSWNNq65
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qj
-	zZSKkOSBsivpuiVVHtnmmsd69xcDULNFeRK/GfOqo=; b=YSWNNq65DURPaoGLvR
-	0FQBE+0OYFuzmmf8dgwoPG4sDnCyutAa/d43qaOsTeNKCOxpjrWcC/nOtIQwb5mr
-	4WMBN4azCvS5M4qitxgTbRarIy96C0EhvMabsXhTeunU37x357rIqbiUDZwvYJF0
-	K6RinJrmUrHsoJcssR92PbQVs=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDHI2y7ew1rcoMoLg--.22076S2;
-	Mon, 30 Nov 2026 21:35:56 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: ukleinek@kernel.org
-Cc: linux-pwm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] pwm: sti: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:35:53 +0800
-Message-ID: <20261130133553.85948-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmD/F+BX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F781F0089A;
+	Mon, 30 Nov 2026 13:41:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796046096;
+	bh=wi6ISB7lp+ZFP62WKl1VeGzc928VFlLr3jLPjBBqyzw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jmD/F+BX+AiZzbnZBJCOeVaX2CkiXjo5WKgRcPCordexgdG1kjpKIzPPLSgNQq7Vz
+	 GLv+/ZcHLJ7Noolt860iAcXxap+IfsyxPrzl47fw6m49qJQryQiBmaP+bHEASr5k78
+	 eIYxBhyFYk9DIAyXt4+PlY9CPyJ3n53rTzAlBOAIAtmstpsaTnu0sffdtdY0S6omqj
+	 8TaW7IwftA5xwQO0BLyLM+XqQaZFMdby+gAoROtR9ty6vsZN9myBYvBG+ns59Zw2+5
+	 NQivASQCbv5t41GmP6D2dt64XoX8P8Kd7EGNLRkBJyz3kXilL3eqgIr3+tAuBrh0Fb
+	 F3HYXY8KgMUdA==
+Message-ID: <61c93bae-3888-46a5-a101-8bc613ca88c1@kernel.org>
+Date: Mon, 30 Nov 2026 14:41:32 +0100
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -60,45 +51,38 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: ed.blake@sondrel.com, lgs201920130244@gmail.com,
+ linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org, rafael@kernel.org,
+ stable@vger.kernel.org, thierry.reding@gmail.com
+References: <aw1glnQQMZoul459@monoceros>
+ <f9b77868-64ed-4dc9-a0ac-17dae43d4041@kernel.org>
+ <aw16bD19cfr4Z2Ch@monoceros>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <aw16bD19cfr4Z2Ch@monoceros>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHI2y7ew1rcoMoLg--.22076S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKw4kJF48Aw1rWFWUZF4ktFb_yoWkGFb_ua
-	1vvr1xJa1v9rn8Cr1UXF4Svry3tan8WF1ktrWq9wn3Z342vFnag3909F9Yq3srGayUJF1D
-	X3yftF42v347JjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUiSd7UUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Rws9GsNe7y0YwAA3f
 
-pwm-sti.c initializes an MMIO regmap using devm_regmap_init_mmio(),
-but PWM_STI does not select REGMAP_MMIO. The driver can therefore be
-enabled without the required register-transport implementation and
-fail to build.
+On 30-Nov-26 14:31, Uwe Kleine-König wrote: 
+>> >  	pm_runtime_disable(&pdev->dev);
+>> > +	pm_runtime_dont_use_autosuspend(&pdev->dev);
+>> 
+>> No need to add this as I added a change [1] that causes dont_use_autosuspend() to
+>> be called on driver exit.
+>> 
+>> [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=d1706f9da9f40dffe8621cc0ee03b847f41f1d6d
+> 
+> That sounds like the right thing to do. So I guess this patch can be
+> replaced by one that drops pm_runtime_dont_use_autosuspend() from
+> img_pwm_probe() then.
+Correct. I've been sending series gradually to different subsystems but the
+process has been slow; there are a few non-trivial cases of dont_use_autosuspend()
+use that make it harder to remove.
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+I can send a quick patch to PWM removing it though, this is a trivial case.
 
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 378fe115d19d ("pwm: sti: Add new driver for ST's PWM IP")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
-
- drivers/pwm/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
-index 7297760..f92d68a 100644
---- a/drivers/pwm/Kconfig
-+++ b/drivers/pwm/Kconfig
-@@ -706,6 +706,7 @@ config PWM_STI
- 	tristate "STiH4xx PWM support"
- 	depends on ARCH_STI || COMPILE_TEST
- 	depends on HAS_IOMEM && OF
-+	select REGMAP_MMIO
- 	help
- 	  Generic PWM framework driver for STiH4xx SoCs.
- 
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
+-- 
+Kind regards,
+Joshua Crofts
