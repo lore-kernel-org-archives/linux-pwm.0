@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054618;
-	b=oHFeXbBg+2DJ/kkvN8jH6rYwIxXs3+Dc/77rBlk26j/AoK+Pjqbg4zsj+6hGCspE2SPg
-	 Oya5/S5QTkc2RVDxrcRrfmN5QFkbLpqv4gdpldupKF5DyEgESdiC8TnV0F3RPI+Z74xWa
-	 ItKKx+syUKlIxqI9n7gr0s7BihGTKug6U0BqYztojIUdhbkHDizvKNKRyVgB9L0DCWuIA
-	 91BrkzsEjVGWduIXg1z0Q8CbfTSQy4FefxHVBMRAqnPr1YvqYg+Pr7MK6R0XDn5UbvrAi
-	 0OoM6Q3VC9Mt+yExCvX9fXuWSMZCw6qR0EXM5Z+jsOJ9LA1Xuq8Kx0CfmJhTrfvD9Ow==
+	t=1796054665;
+	b=E6gBKRUejEiuTF7XVnPandOZhZ1VzJsc02qVM/qMlz4u7HibjUqtHzrN9oCQX715GOl0
+	 4pquABFAwv5XOaLu8RhG9BpsZWeEEO5mPDwd8hiulo12HprcZFAAcI0a96xse/2b2r7jl
+	 W8EpQCq95a7JgvBlBolbzDbrVz87dJQk7Kb6Dy9p8yRgDcsXDVByHlrSZLcUNNozbhIw2
+	 R/W2y8VzQgItaAC+SJ3jqnJ0SCpwfQApkal2h+1Ys/k+k98OjSgkn3UmPiQr/gXKwOHqg
+	 /tK8dIL4tkI4pm0dSa/u/+U/7TOlqE9TlrHJkjQ9J8OU4KhwjEUgP59cEaLvgg1M9ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054665;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LrWRZklbPuE4+zNz4AhYPe/RAk20HoJ6PTAWdSV7huE=;
-	b=aEk4Jbw+YTiDx7WyJTbHmw4G+YoA0sGn773I71foS6mjmYEjvlYRJukhnrfJaNknn+s5
-	 uEs9VOEnUkTgCYQJr1rrEg2Cr8WuhPYt+hC/3Omx58MVqegLQ3DTncWz8CZAipmTDYebH
-	 k4TVuKIc8yo8ldiF9t8MKLGACbCXjvVpcm3lKvFIF6BV5990R87guLQzkivjHT5yKmiv9
-	 6Tdkm7juVcev8P7u7ZxrWm2dmuez6swaHQr3wsoLzfUmYRH6Uu0D6xbZ7rP/Nvq57m3Nl
-	 q3/A6bMTVtUTAe0TirslIlivFylkmhHzIsSpE/UcsWJWYRve+GiovOJqMlOOJVwL1jQ==
+	bh=C5WYNl0EDHOJg29mXEUT2KlGz9WDOH7fadVaqmqBRb4=;
+	b=V3jy/0slXRveIYXi6u5unWDi5c8Pm3XRlOnDPSofo9cbJvya0zCZoq9xD2b8QetjvK18
+	 i5wzgh0gdv4Gjn0WPCs9Dx9L8MnAnkj3/CKg7E+8UEDTxGXz6aZMLE+1u/xmi+TkkmWee
+	 k+kxNHYEqzWxKP2IvwmJU77Ftjo6eto0uABgwCI1kE/Dwmp7/MQpUj6buLZCndl+M2gzj
+	 iSDN2ILXgw36Xj9dYirSpCU/69OyOFcTLpkYY+3S6pDHJXG2kPZ4mXMrvfTlS7NdH+HWs
+	 QIvT04UflcbkOXPARrVfi7HIJ33Thi4AE3IKEL9HmCi10o/grRJINreLl3oDMmisOsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIpYX4IM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLDSVISK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3A991606A325;
-	Mon, 30 Nov 2026 16:03:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 096F3606A33F;
+	Mon, 30 Nov 2026 16:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIpYX4IM
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 822E21F008A0;
-	Mon, 30 Nov 2026 16:03:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLDSVISK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1BBA01F000C1;
+	Mon, 30 Nov 2026 16:04:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054618;
-	bh=LrWRZklbPuE4+zNz4AhYPe/RAk20HoJ6PTAWdSV7huE=;
+	s=k20260515; t=1796054664;
+	bh=C5WYNl0EDHOJg29mXEUT2KlGz9WDOH7fadVaqmqBRb4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gIpYX4IMIJO2L3YaV398UAaA2hTDABM4OLocvVtLIN7TmRbaxrMyNXciZj1prOjgb
-	 tj2HTgtj9qmxgtldafffRgGADyPTHpG+dOu1aic3Hj2k4E1rOlrLv34eNi0w5qFKSM
-	 EQ6nRdTLY5MXLC4TaUYugq1B1VZ4zNdoqUovr44D1xXypDI+QolTSiCrfI7uMfjjSD
-	 +GNcTMchP6+bndWqA+t1xq5lW2BuZA6bkMi86hAYg1mjs34ILcJsko2cQ/05fMqjyP
-	 RHIer2tHAwXKtxFxrOiOGsl9yDp1ZyYN7DG3TbAHDdgWT2A3bFIZGa8UlYVRCJ1IJz
-	 CIf60bRvo5Ywg==
-Date: Mon, 30 Nov 2026 17:03:35 +0100
+	b=QLDSVISK5GGvHKJUz4IboaoNHBudMz+8NmnfCk+b2MuLqkDBmg4TEJrAwbPe3zWqu
+	 0UlMgN1eAq+dTcanZzNLYhIwhLTdY4JRElO4bEMT5kzbBjqccFOtSHI52Tpk6Lb41b
+	 pdl0hv7fizyNOh4IdwH6PMiQL42EBD47oRNoexY3ujn7PEXlwkOAQj1YspPY8Mr01w
+	 UDkLruGbgF2nWAtLlbGMRfPgz6N5hWLUQRnlc2r5Fv9/cz4qLHaQzoGKQAW27jrwMQ
+	 le9jRYywc/ycWHJSgfu8VVECjEA3Xl7hm9t6aU+F8RMYAtbEuFKZYTn9Kk8gurJl9D
+	 a9t30arojL/Ow==
+Date: Mon, 30 Nov 2026 17:04:22 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
 To: keguang.zhang@gmail.com
 Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v4 3/3] pwm: loongson: Use field helpers for period
  validation
-Message-ID: <aw2cpsSG3p0uCsL4@monoceros>
+Message-ID: <aw2eaS0sHEKINIhJ@monoceros>
 References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
  <20260920-pwm-loongson-fix-v4-3-41b36b3c6497@gmail.com>
+ <aw2cpsSG3p0uCsL4@monoceros>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -59,92 +60,42 @@ List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4vbqcpxfbunbemtj"
+	protocol="application/pgp-signature"; boundary="7lbsuym24kghje4o"
 Content-Disposition: inline
-In-Reply-To: <20260920-pwm-loongson-fix-v4-3-41b36b3c6497@gmail.com>
+In-Reply-To: <aw2cpsSG3p0uCsL4@monoceros>
 
 
---4vbqcpxfbunbemtj
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+--7lbsuym24kghje4o
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 Subject: Re: [PATCH v4 3/3] pwm: loongson: Use field helpers for period
  validation
 MIME-Version: 1.0
 
-On Sun, Sep 20, 2026 at 08:02:08PM +0800, Keguang Zhang via B4 Relay wrote:
-> From: Keguang Zhang <keguang.zhang@gmail.com>
->=20
-> Use FIELD_FIT() to validate the calculated period value and FIELD_MAX()
-> to get the maximum value allowed by the 32-bit period field.
->=20
-> Signed-off-by: Keguang Zhang <keguang.zhang@gmail.com>
-> ---
->  drivers/pwm/pwm-loongson.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-loongson.c b/drivers/pwm/pwm-loongson.c
-> index 977d867bdb8a..178a7a69a11c 100644
-> --- a/drivers/pwm/pwm-loongson.c
-> +++ b/drivers/pwm/pwm-loongson.c
-> @@ -22,6 +22,7 @@
->   */
-> =20
->  #include <linux/acpi.h>
-> +#include <linux/bitfield.h>
->  #include <linux/clk.h>
->  #include <linux/device.h>
->  #include <linux/init.h>
-> @@ -37,6 +38,8 @@
->  #define LOONGSON_PWM_REG_PERIOD		0x8 /* Pulse Period Buffer Register */
->  #define LOONGSON_PWM_REG_CTRL		0xc /* Control Register */
-> =20
-> +#define LOONGSON_PWM_PERIOD_MASK	GENMASK(31, 0)
-> +
->  /* Control register bits */
->  #define LOONGSON_PWM_CTRL_REG_EN	BIT(0)  /* Counter Enable Bit */
->  #define LOONGSON_PWM_CTRL_REG_OE	BIT(3)  /* Pulse Output Enable Control =
-Bit, Valid Low */
-> @@ -133,8 +136,8 @@ static int pwm_loongson_config(struct pwm_chip *chip,=
- struct pwm_device *pwm,
-> =20
->  	/* period =3D period_ns * ddata->clk_rate / NSEC_PER_SEC */
->  	period =3D mul_u64_u64_div_u64(period_ns, ddata->clk_rate, NSEC_PER_SEC=
-);
-> -	if (period > U32_MAX)
-> -		period =3D U32_MAX;
-> +	if (!FIELD_FIT(LOONGSON_PWM_PERIOD_MASK, period))
-> +		period =3D FIELD_MAX(LOONGSON_PWM_PERIOD_MASK);
+On Mon, Nov 30, 2026 at 05:03:38PM +0100, Uwe Kleine-K=F6nig wrote:
+> Also I wonder if the RST bit should be used when modifying the period
+> (or how the hardware behaves if the internal counter is already higher
+> than the newly configured period).
 
-I'm not sure I consider that an improvement. If only a part of
-LOONGSON_PWM_REG_PERIOD was available for the period, I'd agree (and
-request to rename LOONGSON_PWM_PERIOD_MASK to
-LOONGSON_PWM_REG_PERIOD_PERIOD or similar).
-
-While studying the reference manual I also found "Before writing a new
-number to the pulse width register, you should clear the EN bit in the
-control register and then set the EN bit to 1 after writing the new
-number." which the driver doesn't honor. Also I wonder if the RST bit
-should be used when modifying the period (or how the hardware behaves if
-the internal counter is already higher than the newly configured
-period).
+Ah, that's patch 2, never mind.
 
 Best regards
 Uwe
 
---4vbqcpxfbunbemtj
+--7lbsuym24kghje4o
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNnlUACgkQj4D7WH0S
-/k6MjggAmMHGbGmW+Wq9tA74d/X53ON4F2QGfovCiRW9xKYT5dss8SxRpX1PuLSe
-hePKjRHki5PQSB3IQs2RYUNncpv9ASWjfVAwj9fmy+0rSIX4tun86+Sa869GI8mJ
-gQykgTNXy0iKEM7sO3XttqKLqGRAyWilsCeBcx5vADNsDuDn+J58wLgrWHxphPhM
-TrbHQ9mpmJDlBBF9nvMJQMH7XDgMfxPpV3O0gglF4TElS7m/ITjxk61C5iC2PHLW
-dafWd7q77p+WGEa8WNVCoD22gIZI19i0zOIl8UxFTkdT8v0/tVjCQGhtV6bQEsnv
-7yWJNGfPxZl8Zf6mLqh918azPsrU0Q==
-=8mV/
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNnoQACgkQj4D7WH0S
+/k7kzQgAtKvbdunUyRlo9FOPT+h+d1kS6k1Cs1EU+CkbUwz5Z9QSsk1V5r7cWXrq
+p3tJOvIw62Zte7vrOazrhEZUqB2uS2OzuvT1r2/rc1czwyYOnNvtnIlZCxFHF5IE
+zjrVxjQis/tGS9OhNxzHlZQOYWnAjnm3y9aJUKKrGNDaqmuQlMvA4aTS7LDjKtGj
+2/cXyyqD4WyuKBBYGZbeObaYbjxJCN2CM+xq9pSB7fefVchur0D6e3qFwgH7gosI
+IhVedIU7UNF+wRQBB7HLjQwzldPrtAL+ADbj53Fh/4mJxXuu+aEEQCNf3EW/4Z3M
+hLYwOO8e4Sv++BjTd1Mmzu4ho9KZJA==
+=8dl9
 -----END PGP SIGNATURE-----
 
---4vbqcpxfbunbemtj--
+--7lbsuym24kghje4o--
