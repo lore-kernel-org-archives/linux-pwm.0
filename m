@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055046;
-	b=1kKiIUhYRrxHMUT+r7lhra00u9N10PEqDA3+vpFRHCtdkWWRU7fE5/HNnxMaIFBqI1Ny
-	 +kvlDi1xx5f38TlP9u1NTLQHEAwVoK5mlAALBWqXUWvooXUN1xPzhOnKjOp+JU1XIlaqH
-	 J0goKz5YDAoi7AEmmePGy/4CcVwnyOziRI2ulovtmawmAtv2S/xU3gcqO9g67YcN8n4MU
-	 vjLh8/yt8nblHHxkDPHzOvQ6LfZ2gceBvKcvexeG/y+071K5X37pJ+vuagzXCN2LAgKIL
-	 VzkVYiP6pau4QKxn+Fp5YPFughX6kuyJbFMHxEGZIwAa3Ki1aPFcmf4lFRbqMZUlJyw==
+	t=1796057291;
+	b=LPLUzrJv66UdSHsweg/uPdlTLrOdeHjl+op5spJB06wCzIxbSKxMVGBnj1TJE/aaqxvF
+	 w4P+js5hIv/fimW7OF8hfCrxMP9pBZXBPTeCtvBhpngdMY01jQY/At5NieuJD4UFeGP/4
+	 sWLgtmD6bFk9VLIfy1rZtQT/qnoA9zog2ax5CSa700P2ERxvD4nGi9xGGlFWCsGAfacSe
+	 MXU6DlGYqIIDGu0YvuX9ZLDUjH90KezNZl7m75769oQvPPc0hGkkgTtVU+ma6Ss27wIOe
+	 iGvPjPhD1WktKZk8xt7JfTbUEuxJhjQG6KGPUs74WECofduG96AIkDF0KlC32BrwZRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055046;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AQerY+P4ueCywFpYTeZPTAWo1e9FZ+QvN/yCvqYJ860=;
-	b=WE6Wwf0jLTHL9sybOy2JDMmn4GbWFzV7uj++Xz0GkQ66r3Pv8gW4nw5u8lTg4mOcxykk
-	 xhkCj4mgblVKcelPq0rbFoEG3WBnoctfjqjrCpd/j+uY1cl0eaEwHDztJzUwDxZkdYMv9
-	 JF0dG1KDAtmCFFS4bfk9eFMsO4dxnD8hn+fVV1WFwVJD0Up/8sxZfFIe9rS6278cQutB3
-	 crUcKLP00twcmNgwHLobJNFoNhIsJAkbD4SHHMw9k+KaeyIYDGrj1OA0oNSV3dEDfZsGy
-	 1nlWU1Fn6QN6Ff9MM24yat6L+uvMlAOO73tpLcVg4CE0uE2SDqvEFnaZdTCoW3rrI0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057291;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VT/yqZgQa+xqyP2Za/X+PSosvR0EKi0aDfPOyQqD/zQ=;
+	b=M7wWIT/O+nGj6SKK2YiYLdiAza+mnrt/zaEoKsa6zV/VV2pfyhSy9wHbtUzVK88sMDYB
+	 HTLUjiPbRuj1rRs0YQ4598W8kg2fmaa8Qje4IbluTU0WTTtnIl2bI3uJt7Ws/b3ItuLNo
+	 APFM59GGhGj/NFX6V/Nd9rdPIUf89X6RIapwXWW+qf684Sa8Ga13deGhUsCGQeUvXrY0H
+	 JcXpwRtuUPYByQuKHdYk4rPLhpEDj/1j/LKxMKrVXNME6b+dG0k/hBJutxYaAeExrZqBW
+	 HoyBcF74zH1sFRLUCTVtBRUW3vM5CZf05T3Vm41qK8pc3MccNwWlo4yDHoAseiss0kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnzR7TfU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tWo5jrxl;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 280DA606A325;
-	Mon, 30 Nov 2026 16:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47299606A31C;
+	Mon, 30 Nov 2026 16:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47299606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnzR7TfU
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 182951F00897;
-	Mon, 30 Nov 2026 16:10:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055045;
-	bh=AQerY+P4ueCywFpYTeZPTAWo1e9FZ+QvN/yCvqYJ860=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JnzR7TfULC3Xnb+YJyojuk/6HJa6HnRjNxfcv1rgubGA3e0c2yyVQyc7/oD1mkV0u
-	 Fb0B7hXUr+31SmMlBnPHLb9KXoD0iKc4XFCuG9/91inGCPKZrjA9Uu/gb7Hd76mH/F
-	 6brXfDZlqEXTzsG+6x0CmnD0DOwZQoCQt+BukLFsYnJfMvLWMcUkGvleK8YZKyGfu4
-	 otQ33UAZ6VCtOPFHK7GVx4z0jndPdiDyi4N5z5XHwqIWElovK7KKvHvvtxcnEUSPZL
-	 /UjVINdAoKqKoNwnIrm2nCZCj5Fgjcaer5jR5Ci5czWwt8rmEjHkgjLvXhgMTTU3Yy
-	 V5mq3IANdz5xw==
-Date: Mon, 30 Nov 2026 17:10:43 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: keguang.zhang@gmail.com
-Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/3] pwm: loongson: Reset the counters before enabling
- PWM
-Message-ID: <aw2e2gUE75XjJhv9@monoceros>
-References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
- <20260920-pwm-loongson-fix-v4-2-41b36b3c6497@gmail.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tWo5jrxl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796057281; bh=VT/yqZgQa+xqyP2Za/X+PSosvR0EKi0aDfPOyQqD/zQ=;
+	h=From:To:Cc:Subject:Date;
+	b=tWo5jrxlaZ8zOdHBHYQSJwszOTf3yHVWkB3M9at2tEE46OW/39T9mVP5ZlHgAKEFE
+	 sPJqoAgj8ZqxqqboorQus7p3oOqWG+fZUcG/bHAFswXpx2aW7Xm9kDzHqF3Eiisqed
+	 ttcLyqrB278nFU6yDeIUuPxbXIPms0F3JTg8aTyo=
+Received: from AllGood.lan ([125.70.184.188])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id BFA0E07A; Tue, 01 Dec 2026 00:47:58 +0800
+X-QQ-mid: xmsmtpt1796057278ta5e98g26
+Message-ID: <tencent_7048A33B7DDBFA09F2FCD59C861F8E211305@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznmJf3/Bo/b6xZVEx+PVadAxFRgZel11xVX2Dbqn3nVa79hudDXC
+	 8aVj+vqBiw5u8Iyq6YI4nYnCS91yHDnNm+cFXcAxUGAVTQFFzYmgQtZt04WGDhU77aBiBI2qP6GC
+	 CYwWTt1AfDXZKZS7TMGcGgt9VPLwWjIUMbXAZ8BwK8vKdjkgibGwF/6AOp23ibbumWQwhcXC9XkQ
+	 amzmATplGcHC6UCD+lmZc+VxrYy1cVPuZmb++u2CTETxUFzCCm6teGBIcuBKhI+GXVNbgHJn0ult
+	 S9h9bITN/vrlJT5eArjTd3Tj/gC3t/muJBmby/xjUXHdz5WgSJdLJlGcvPDWBtNQsXYfB7YUIw0m
+	 Bei0gt7ubUwdKJHh+XXjINpMxsz0GfHRQdoHvOWs9U/Etb3CDedJUJLQnWxJx1aQH7EvniND6FEG
+	 4YC7Gs3HBT+OavYXbT1QVbbR6n2L7qP49CY4iD4JpYYQr602XKL0H7iNnf2c0+pTjL8dWGeZ3K9i
+	 +jepm2+cadC1KY2Z7pIXGNBZMGpEA/XC5eqXPOX8MDaku6H4hV0i29FuV/FfGiPp51VqJvfzR75L
+	 MoT2/RfuUHwhi7+a5c2RIG76qNwpaAX7sp/2LJ2w6STFPgdeHLltMuUAgCoNshqRbyTJCDgi2bVb
+	 J0N4/wLkk7/zXHVUQPDgF+RELpYQMm0MQJv/hVNBAm22Td2XI2baEX/z8Wy2K9iwKlVKg3hZYVNL
+	 vbRSed+WKzWeOKT/6ByYaXNPUfua2MFVKWaG5auJkxXmvRK/jIu0p8KAebgzYgNMge7Hggtessc0
+	 nXVp0VN+6FaU7KqPvIuQ40U+vkgq5cleem7u+Vnpo0ejyGxr/1rcusthEq/8V+5jUrsjxoYJ1OVn
+	 YjlKoXJYzIWW938ncl3suKWX7NDtWiYi6GnYoLmvQksBbwSvUbD9gItqyeifwGjAy6fYHjFfIPbj
+	 tvM88YtpbILTZ/LTimOF8pvlGSY4oH1WaC4tEBXvdXbyVr4GmdtOf/5P2+OvIALoM3wld8JIPDgi
+	 FflOk1DBA2oeSRiS7vrLaz6wtB8CQWeGZ74n/fTCeVIrUbIRGsfccimf3PlUM=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Lin Huiyi <xinghui79@qq.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: linux-pwm@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	Clark Wang <xiaoning.wang@nxp.com>,
+	Lin Huiyi <xinghui79@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] pwm: adp5585: Fix uninitialized variable in .get_state()
+Date: Tue,  1 Dec 2026 00:47:54 +0800
+X-OQ-MSGID: <20261130164754.703055-1-xinghui79@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -58,86 +80,48 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j3qjadi5m6b34qon"
-Content-Disposition: inline
-In-Reply-To: <20260920-pwm-loongson-fix-v4-2-41b36b3c6497@gmail.com>
+Content-Transfer-Encoding: 8bit
 
+pwm_adp5585_get_state() reads the PWM configuration register to find out
+whether the output is enabled:
 
---j3qjadi5m6b34qon
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 2/3] pwm: loongson: Reset the counters before enabling
- PWM
-MIME-Version: 1.0
+	regmap_read(regmap, info->pwm_cfg, &val);
+	state->enabled = !!(val & ADP5585_PWM_EN);
 
-On Sun, Sep 20, 2026 at 08:02:07PM +0800, Keguang Zhang via B4 Relay wrote:
-> From: Keguang Zhang <keguang.zhang@gmail.com>
->=20
-> The PWM controller may retain its initial hardware state when the driver
-> binds. Reset the counters before enabling to ensure that the PWM starts
-> from a known state.
->=20
-> Fixes: 2b62c89448dd ("pwm: Add Loongson PWM controller support")
-> Fixes: 0de9b836a3bc ("pwm: loongson: Reload PWM configuration through cou=
-nter reset")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
-> Signed-off-by: Keguang Zhang <keguang.zhang@gmail.com>
-> ---
->  drivers/pwm/pwm-loongson.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->=20
-> diff --git a/drivers/pwm/pwm-loongson.c b/drivers/pwm/pwm-loongson.c
-> index 7af5d4ce1060..977d867bdb8a 100644
-> --- a/drivers/pwm/pwm-loongson.c
-> +++ b/drivers/pwm/pwm-loongson.c
-> @@ -110,6 +110,14 @@ static int pwm_loongson_enable(struct pwm_chip *chip=
-, struct pwm_device *pwm)
->  	struct pwm_loongson_ddata *ddata =3D to_pwm_loongson_ddata(chip);
-> =20
->  	val =3D pwm_loongson_readl(ddata, LOONGSON_PWM_REG_CTRL);
-> +
-> +	/*
-> +	 * Ensure that the values of LOW and PERIOD are sampled into
-> +	 * the shadow register when the hardware starts running.
-> +	 */
-> +	if (!(val & LOONGSON_PWM_CTRL_REG_RST))
-> +		pwm_loongson_writel(ddata, val | LOONGSON_PWM_CTRL_REG_RST, LOONGSON_P=
-WM_REG_CTRL);
-> +
+The return value of regmap_read() is ignored.  When the register access
+fails, regmap_read() returns early without writing to *val, so the
+uninitialized stack variable is used to derive .enabled.  As the function
+still returns 0, pwm_request() caches the bogus state in pwm->state, so a
+failed read is silently reported as a valid state instead of an error.
+The two preceding regmap_bulk_read() calls do propagate their errors,
+which makes this one an oversight.
 
-When the PWM transitions from one enabled state to another the driver
-doesn't go through pwm_loongson_disable() + pwm_loongson_enable(). The
-reference manual specifies to do that though (as I already noted in my
-review of patch #3). If this is kept (which might be ok if verified
-properly, and pointed out in a comment that this is against the
-recommendation of the docs), I wonder about
+Return the error from regmap_read() instead.  pwm_apply_state() and
+pwm_get_state_hw() both handle a failing .get_state(), so propagating the
+error is what the PWM core expects.
 
-	If the register is reconfigured while PWM is running, it does
-	not complete the currently running period.
+Fixes: e9b503879fd2 ("pwm: adp5585: Add Analog Devices ADP5585 support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+---
+ drivers/pwm/pwm-adp5585.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-which is written at the top of the header. If the internel counter is
-not reset but stays at the current value it might happen to be bigger
-than the new period. What happens then?
+diff --git a/drivers/pwm/pwm-adp5585.c b/drivers/pwm/pwm-adp5585.c
+index 9a1dbba75b..5d6187255d 100644
+--- a/drivers/pwm/pwm-adp5585.c
++++ b/drivers/pwm/pwm-adp5585.c
+@@ -143,7 +143,9 @@ static int pwm_adp5585_get_state(struct pwm_chip *chip,
+ 
+ 	state->polarity = PWM_POLARITY_NORMAL;
+ 
+-	regmap_read(regmap, info->pwm_cfg, &val);
++	ret = regmap_read(regmap, info->pwm_cfg, &val);
++	if (ret)
++		return ret;
+ 	state->enabled = !!(val & ADP5585_PWM_EN);
+ 
+ 	return 0;
+-- 
+2.56.1
 
-Best regards
-Uwe
-
---j3qjadi5m6b34qon
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNoAEACgkQj4D7WH0S
-/k4M3Af/bdzRyQtAqgArbTAxryZh6kHf6wBtkFT2oBqylMf582BW05ApWC5YNnYv
-GXg6K8Bu+0BskANQ71ZW0BrHM88ux20oHbKqrk7hSPOKIZVk/Jt8EJb5xAMbleEQ
-iL20/BmfADU0O/Ig6K7H3NsBr/ThK5BXGCGI7OC1XfyQ7saLQDFNH0g962+07W7x
-+wmz0B7MLuYZU/1E7jfWGe8Ak2Bqnb7/7v4HLzY9SU1BRDG6GxUrWA/gn2OkhQlt
-Hkx0wDmZGlR8ZuIfXKzBFotjOaJWrxJTfjxlbA9Nmr6xmBjHNbT6E+7Ya7QfmwJV
-BzwRg/a3liJoG40wqqEXqoSMNFxOgw==
-=BMFT
------END PGP SIGNATURE-----
-
---j3qjadi5m6b34qon--
