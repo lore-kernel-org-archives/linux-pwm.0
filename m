@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045504;
-	b=jwByz3+g+R0ObEX0VNogtcpcMDKxWNCRA3R+Czd7QjLBh/x7uWNayw8DVrim+HRucW8J
-	 m+4m27395wBRnc+JaeHcN/VVi2MZXHCnPb/q4IhozXoE6JAH3oY30Sba2dqzdshjh0RSR
-	 sEznJHqhnaM0RwUltkBVXXW3tEV7o77KaSgld9lwQsTOcIfib3weEHBa9T9SRFD5poOkZ
-	 NHwMdbUYROT1VJc7G8gkNcGiLrfX+WZQIrP6XKxqJW0pubQe1Jz8/Y6uqy7UsNy40hJTV
-	 wrNevJza0kiDv5Ot+PP8vWZ8aD7JFRSC8qqmIn4LYb9ga56II9LPjG7n78oKmwWOLig==
+	t=1796045769;
+	b=L2og3lLYN3kyjcpuJjfM9ZnGZHpaAI53pdYdB4oBq5VD3mAwYHahkqRHH/6TlO4sqE6u
+	 +8gUuamg0LDIkOBGhJm7Z8m7r3FXwRo+mMoYHtcAQIfJpH/Qc8Q8ryZf9kScrvmLsTuHW
+	 Aatm62C1C11kIW+jU4dloOqf7Bv6nGHQuNxodFMvXYWJVAiC9zd1rrFJRPi6VFxWh1hES
+	 zXwb0Fn2u9pe35514wtMJC4tWuILIrirCDvMZQpPRvHJLsOaNsFiJUSghQRZJifH0ToBW
+	 5OU9eJj9z4J8txzCTFmXSUdOi2nHHz0JXiB/dB98stLkBEcLkNiTaM5QwNYxx/sAE0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045504;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bG/A6dvoHHy6A4htv3GEyyrEcoPqj1M2Hf6/Qwfdcqg=;
-	b=0oBaWx40AtyfqUX/YD0nHcqeSEXnY5xBzbvlP3JOrbjikTWmyS3x779jO6lOk08VZMDY
-	 e0+m+Eat8F03yWrtcI1r6f8+5VUzMZwBxPMzVBVfn8+RE8JALkJv6a7Um/j5AUMzd8PY/
-	 21Qa5YfTxVtoo/tnEE7kTt9JD9SctF6o+PzEEs3ByAuYcLo6SHNmrB7N/D68AAkRf4gLT
-	 lw++RCWsQvkpGl4dierlel4RYbswLY+j5dY31Vgj4TgNS8jYkCfUuF70bDFVsQRjIsk4B
-	 ZrhX7t9Ixq2hKO2IfVm1qYPGD/tXcL8gIkJ3JpEtYuYVo6D2YgnIKp+QRDKiZbVL0jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045769;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QjzZSKkOSBsivpuiVVHtnmmsd69xcDULNFeRK/GfOqo=;
+	b=JGfXkTqd5BsdticfFHWU83UfTW/RpyeTbeTQ2mbDpcwtZ6rD83X1OWxGGEJl05UT0dV+
+	 3G4O3zWORrTZRIiTqiIT79gJkYAEqvBfupMc0b8HC+2sgeHZDHUUPPbZdaB1jsZZ2ZCiw
+	 KARftjHcdOO6zLQRlyXWXEtpJKUqihFtOlbRrqARJiVIqCWH5JHZxBsWi0BMoK+aovL4K
+	 +Dkzypt43ODKNfXS2/4EGbxit3JKzKra7Aa8yjJT+o2Lbw7EMkIg6tF1ZJ9TCVWMTS0w8
+	 iK/5HGDstSlLBiwQIfmlUGrapLpZY7o+Lpz32g2XRnmHYcPCCBPq91dfKa6YMCcb6QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvu1p556;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YSWNNq65;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BCEE7606A327;
-	Mon, 30 Nov 2026 13:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB57606A31C;
+	Mon, 30 Nov 2026 13:36:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB57606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvu1p556
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4CA4F1F00898;
-	Mon, 30 Nov 2026 13:31:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796045504;
-	bh=bG/A6dvoHHy6A4htv3GEyyrEcoPqj1M2Hf6/Qwfdcqg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cvu1p556O3FBrbr0yeSUPlao/tYZJ8U4I0DbjXEK+nrEdlMYX8LBFiX9CGLnFpgPy
-	 NyZ/+VLv1u1fUdh62Qn7j65hON3hLcAYRNKZKQPoFUzpsdu98CeM6bmTe9yaNFa+nm
-	 oABCFNYD4JSeGjcH1FpQ8XRuOI8ZkHIgFCaUkfanlyGL4IykWop28DoiXTmD7Hp6su
-	 Ik42BJZ2gThupdJywfqv9G5p0fOnp00xYUYXdudkL8XVcCLs6mcPgd+QdibvaIBJUU
-	 Hb+QaodpsJJBcOf/54VuJNw3zgwipHU8eVTE+yTz3tJ2Ch8UZSmhqYfqqaiA1Hlch/
-	 lFVoXTU6Doq+g==
-Date: Mon, 30 Nov 2026 14:31:40 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: ed.blake@sondrel.com, lgs201920130244@gmail.com, 
-	linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org, rafael@kernel.org, 
-	stable@vger.kernel.org, thierry.reding@gmail.com
-Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
-Message-ID: <aw16bD19cfr4Z2Ch@monoceros>
-References: <aw1glnQQMZoul459@monoceros>
- <f9b77868-64ed-4dc9-a0ac-17dae43d4041@kernel.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YSWNNq65
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qj
+	zZSKkOSBsivpuiVVHtnmmsd69xcDULNFeRK/GfOqo=; b=YSWNNq65DURPaoGLvR
+	0FQBE+0OYFuzmmf8dgwoPG4sDnCyutAa/d43qaOsTeNKCOxpjrWcC/nOtIQwb5mr
+	4WMBN4azCvS5M4qitxgTbRarIy96C0EhvMabsXhTeunU37x357rIqbiUDZwvYJF0
+	K6RinJrmUrHsoJcssR92PbQVs=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDHI2y7ew1rcoMoLg--.22076S2;
+	Mon, 30 Nov 2026 21:35:56 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: ukleinek@kernel.org
+Cc: linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] pwm: sti: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:35:53 +0800
+Message-ID: <20261130133553.85948-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -58,81 +60,45 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ovatolfwz3ifxgo2"
-Content-Disposition: inline
-In-Reply-To: <f9b77868-64ed-4dc9-a0ac-17dae43d4041@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHI2y7ew1rcoMoLg--.22076S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKw4kJF48Aw1rWFWUZF4ktFb_yoWkGFb_ua
+	1vvr1xJa1v9rn8Cr1UXF4Svry3tan8WF1ktrWq9wn3Z342vFnag3909F9Yq3srGayUJF1D
+	X3yftF42v347JjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUiSd7UUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Rws9GsNe7y0YwAA3f
 
+pwm-sti.c initializes an MMIO regmap using devm_regmap_init_mmio(),
+but PWM_STI does not select REGMAP_MMIO. The driver can therefore be
+enabled without the required register-transport implementation and
+fail to build.
 
---ovatolfwz3ifxgo2
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
-MIME-Version: 1.0
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Hello,
+The issue was found by our static-analysis tool and manually reviewed.
 
-On Mon, Nov 30, 2026 at 01:33:08PM +0100, Joshua Crofts wrote:
-> On Fri, Sep 18, 2026 at 11:30:17AM +0800, Guangshuo Li wrote:
-> > img_pwm_probe() enables runtime PM autosuspend with
-> > pm_runtime_use_autosuspend(). The probe failure path disables
-> > autosuspend again, but the remove path only disables runtime PM.
-> >=20
-> > As a result, the runtime PM autosuspend setting is left enabled after
-> > the driver is unbound.
-> >=20
-> > Call pm_runtime_dont_use_autosuspend() from img_pwm_remove() to undo
-> > the setting established during probe, matching the probe error path
-> > and the runtime PM API requirements.
-> >=20
-> > This issue was found by manual code inspection.
-> >=20
-> > Fixes: e690ae526216 ("pwm: img: Add runtime PM")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-> > ---
-> >  drivers/pwm/pwm-img.c | 1 +
-> >  1 file changed, 1 insertion(+)
-> >=20
-> > diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
-> > index 91e0b19f0c08..c0747f5e0020 100644
-> > --- a/drivers/pwm/pwm-img.c
-> > +++ b/drivers/pwm/pwm-img.c
-> > @@ -339,6 +339,7 @@ static void img_pwm_remove(struct platform_device *=
-pdev)
-> >  	struct pwm_chip *chip =3D platform_get_drvdata(pdev);
-> > =20
-> >  	pm_runtime_disable(&pdev->dev);
-> > +	pm_runtime_dont_use_autosuspend(&pdev->dev);
->=20
-> No need to add this as I added a change [1] that causes dont_use_autosusp=
-end() to
-> be called on driver exit.
->=20
-> [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/co=
-mmit/?id=3Dd1706f9da9f40dffe8621cc0ee03b847f41f1d6d
+Fixes: 378fe115d19d ("pwm: sti: Add new driver for ST's PWM IP")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-That sounds like the right thing to do. So I guess this patch can be
-replaced by one that drops pm_runtime_dont_use_autosuspend() from
-img_pwm_probe() then.
+ drivers/pwm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Best regards
-Uwe
+diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+index 7297760..f92d68a 100644
+--- a/drivers/pwm/Kconfig
++++ b/drivers/pwm/Kconfig
+@@ -706,6 +706,7 @@ config PWM_STI
+ 	tristate "STiH4xx PWM support"
+ 	depends on ARCH_STI || COMPILE_TEST
+ 	depends on HAS_IOMEM && OF
++	select REGMAP_MMIO
+ 	help
+ 	  Generic PWM framework driver for STiH4xx SoCs.
+ 
 
---ovatolfwz3ifxgo2
-Content-Type: application/pgp-signature; name="signature.asc"
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNerkACgkQj4D7WH0S
-/k5xnAf/YayUWK0xBluRUgmX+cWNPezc902Y9J8g1391xSjfteCsNM2V8WHH/f6o
-D9cpyFHytCvsOMaARPpjtd15r3YtTH+beJAHKFJ7E9pcIoe/vfzTnK8Fz5B9ABC5
-ZfGyb+72bbB99Smhx4CYb28ubaFXrgYIC/zQDfNpCEGYx1y0V5TdQ+ESe1Ahxe0y
-1jEXSo9JbarvIcwk0b6yc0RWxU2ycJRbSngEGII2+cEiZIagJFQEJ+y4s9OyDJVQ
-dKVhvvIB4Xtac2tT4NviitOQlRPervJ618NZGxOYHCbs4z2oTxQv+JfsUCFfLsqV
-plv225JAT26iOw2t36GxpsxNNx9uJg==
-=Sfn4
------END PGP SIGNATURE-----
-
---ovatolfwz3ifxgo2--
