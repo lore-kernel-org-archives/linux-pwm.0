@@ -1,77 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100793;
-	b=V6xcCtrQGbyEMDEoA0W6wRt4MM5xBfO7UGEaPToFZgoQIlBVAXdHJ61dJrP8pZxU8WOt
-	 xgwUqm5rA89RfO/7Kj2oPYG5QmoHNf251xSAymiyrzs3JO2NzaOImZYGRAXKO67+O/9U3
-	 iovPEn16zP/mjILvO1G0Edbcl/lyKS7xO4IAiuKQGvkxZ3Qqqw/BlMbI7mG1gJDB+FJgo
-	 UZq6wNeNeroGISQEDHtT+y2UIiG0iOhMzcLs6bk5Tq639fh7KcwC+MYRP7TS9DeR7bHPD
-	 A2uedbWV32YVbfVvcSJ2deFdUDAa0E1mSTU0BeAC6u7+F8SHL6E8IG03LhaTFRIE2gA==
+	t=1796115814;
+	b=2Iq1beHc1LMynWInepsbjIkNfi3RXjFz9ratlDg6ihjcgD122N5K9VrbzCBdqAtmS+in
+	 Z31r3Gs8lGMpGK+M4b6MX+mbcYzhdlksaLx2cKFgGueotyCxcmXcJLvDlmGjne+EiJ94S
+	 mIIFeH/CdclsCm9nxbKfaSlroj5pQWypNbTQLAIBsj+/bbWVt0d3xWxxdMt5q53Ho4boA
+	 80QV+1roftRFmVc2bOvXm041X4o4Vi69lvwCpWK9QyN07SeYn8K6SAY0U1rv75GWQVQII
+	 k2E68xsrSUx/N0G7YfrccchD5HnPSV63JY7pld0dbyv8E+p5DJqVcS/uPhHq3G15CfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100793;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G41Yz1C3EyR0+ZFLLbvm6DZOvJWurQ3uil9Zk0XwAWE=;
-	b=CPW70kl/8To4We/Qz6UnZx4ctTgk1Lv0n2LqMW489u/77zhAMYIlYikyI0H4SPw017Oq
-	 Eo3/C+/vfRwFn27pmZHY8QLD/wtMmyHHRDwTZ7jBVnG5cPbsC6s3Egot2jwLaXoqP0pua
-	 ESRi/G4BzQE8SXLm/IjVVFHad7DbpPSfbegzYcgZRXUMkX3vGNRUV0b2jDyIeSuL0p0br
-	 EKesSfDX7gCnPoHU1sFeO3EY+EFFevspEQAiKTvxbwDqKrPBp9Oy2nzq53rgwqDtx3zRK
-	 ESX9IJmHnnv+TXxueIiKhQ2OY3KXhFxp6oFNYPfV62IHb1Ptw97yvPnjRa1JG1K8OwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115814;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=O48i9ML0EARVMLNhCm1WcAf0zQm6tJVt7CTVV0tiadI=;
+	b=s2zQaBOJlnJ878HPjUb5ysYYGnHIOzNUL5D8hfCZMgik2JaOGC7H3/NHCxDC1ZC5pHX4
+	 G6Vala50aspVAXFWIsjuYro0utgYa+UyEDBqMgcB8WYy8d1IecWcuqdQVYX4QsOfc/C8l
+	 A8JTcHtxWXRHTe1oRhV4AQ0rH6F5q3rUVIIQuUTBDgYjHkeAIHIMfPwhm2t/RfLzeqA1N
+	 Be+lgd9LwpYd41ItWl6E6tv8wK3WuOkxZDBmP7AWLemQLFq7H9lsNaLSkXCUporSo9CaL
+	 2a8377I6nekND8nYGLPUJyreCgPLqM8u5CTPe3B0I0flaovxaCSMrF4dF7yxD+rzHvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=o+9BYdKu;
-	arc=none smtp.remote-ip=203.205.221.236
-Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uGiGFJdt;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9999F606A31A;
-	Tue,  1 Dec 2026 04:53:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9999F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DAF606A325
+	for <linux-pwm@vger.kernel.org>; Tue,  1 Dec 2026 09:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73DAF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=o+9BYdKu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796100788; bh=G41Yz1C3EyR0+ZFLLbvm6DZOvJWurQ3uil9Zk0XwAWE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o+9BYdKu4SNT7+aEnQnZuu9Svf0+uVoLyU7FnN5LLIErhktBqTBqzdguAARpaijiK
-	 AZS9oazjxd0Gry9wePXM95Vnw671PwakNCD5qELLr924KHAgA0WRGrRwxyjWkld9wx
-	 xmSnsCVlnuvYX0YnL3agHHUjYEdLaEvvYvqFmJmk=
-Received: from AllGood.lan ([125.70.184.188])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id D45904D3; Tue, 01 Dec 2026 12:53:05 +0800
-X-QQ-mid: xmsmtpt1796100785tacd8r84a
-Message-ID: <tencent_4C161A16389FCC2E8D987442EB32C898D707@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499u3lEkWH7iqf3GAWBmhyVRYFTFyRHmkG9ehAG+zT/vR5N0qLbFbW
-	 PtokRsdgtwUEs5N04BKfN0cNt5jUL1LpUCvZC6cka/uyh2V92b9Hi5hvX5aywqQcv6Sd3Yg1VkxI
-	 a+zFY+7D6vyKnFMZ0QEkUhPPXYnVN2H5NApHtry8wRawYmpM/eg0KFXuAdRC5XFmZFjyDA3RZXmG
-	 6LO0S+ctTk4mrwuZXkYluVJCcgsjc0FWpmgyeA6thTGtlv7WHtUp+Bcj/k0PUscZxMM4B5DwJg1I
-	 dVju/A7VLU/qugg/YjGsAMUe3DKYsIelRBuFbvnNT0wsGnE03rmQUTi1/vgMjAiVtgX/1+hr3H9b
-	 EZt81U2Etf8NnSD6Fq3u5Diu457l0EjsSsjp5+itnxtS1GwILnmH2pNDDw5krrKmBK4Y0wBTWfU8
-	 xdQiy7QOcVNO8HvluoEYRS8KRG7nsxyOEZ5nfv9Y7omm2nMEjX1enjWTDB9kL3gSgc5o4alDDb6A
-	 xle+3DpDDIo0KDppIDsAaGb5oACScJk9DXRl1TYJoRxXQz9tKmeby6lJoNTRxyi+0gECAD/AGoCo
-	 133vpysvWWj22vkcNA+1rilRpm+R0s9GJmWXviU89nowJVS7dYJ1l1aS4rqlh14Vt0VF70SqgDtf
-	 SRQ+jws2bpUfQr2BIa2jQfQ/XT6GBRGwiRBSk7D7JVs4OwwR1elyINGWfa5NdEVEhKKlVEBVFnGc
-	 VG10YtfRgyNOTKZKKWXm9PGc7Gy/9HfVbAuCs2TasrcuHqdpyJyum28OYRfGmfYQmFS8BeMDsk0H
-	 iRJzIUy+ML08nhZk0dMmsJ/8f4Kb+3C2BLyKC3i3OIQL8UcYP6N9lHBc+Kv5ww5hGKtmfvtAuZ+H
-	 BWHy21zvOmo0ov0q+xNwc73AfL/4HWHQUffHZouJl1HHU5+Jpet4GM8LeSEH2Tx+ngJDRbGxpTen
-	 lEXKSyt3gNSD8eq3ruJCD3VVXTB4ffJ5rcUWvBUstEKy0FD84HfEQqjP1GoomnY8NLj55h92j9Bk
-	 orYEWPJuxYn8koyQNwpJ5zhsgM+CuMDlIT8Jl0E+fLEvTmT5egUnquMSAvCWMJwrjR1P0oC6hXOw
-	 VJDVwfoOoW0dlmKgg=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Lin Huiyi <xinghui79@qq.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uGiGFJdt
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso808685e9.2
+        for <linux-pwm@vger.kernel.org>; Tue, 01 Dec 2026 01:03:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796115813; x=1796720613; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O48i9ML0EARVMLNhCm1WcAf0zQm6tJVt7CTVV0tiadI=;
+        b=uGiGFJdt/VE4aNz/xlNhLtT0IMNLngyXknUDlj5TIOY2oTg73K0uVEepoRpuQmZlDZ
+         tZLzeNnXjg8hxL87a7G/YAHmnXJ4XOQQYAFbZm6WmdM0p5ReqLDzDZYeB+oOptwLl53D
+         ZmxX8tQQ51UbG41jHdeMID4H3rav/jRHriiPnOhimj27CK+O0PTaJcNEGS9C8sE8dLUA
+         3BtGdui+QKr1QBfnUfef028s8wZdWqOjpG1LkLIb0149oha2k5jFifvuTSjTnx+SDqDj
+         5KQi3EGJ+El86TBClkdZ6b3bdBxP2Hb6MkiL6DRs1mZehOl23KmGJ/L9X/PCJd+bPXmA
+         MrIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796115813; x=1796720613;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O48i9ML0EARVMLNhCm1WcAf0zQm6tJVt7CTVV0tiadI=;
+        b=Tsmmb7ZStWlgt4Fl1mmgQgN/8QNqb8Wh2itebX9+W1YBNfmAt/eT1hjaQwZRTF3MAF
+         v/EZX0OS6LvmRGVzzg/j8gVZrmKLdxOAhUL1FhQErJQDLyDLQiwq4B28Axmv02nIpIIM
+         p8ug2DZgqQBjO5Fb8gOV8VmXBmc+G7s2KO7XxR/L1rMSxBLchTZpmyA0catumtTz4+b6
+         9LYIVpMci5Xt3AAsYZaEAXhh4p5m6JMtnhLGumvcTr0YCIZH4GSg8doKWDyX4RGu1HdU
+         5YHrSMlFMLLWBrS1ZmZGqZFQMXQ1Tx0zXxmNpV7TE1UO7snF2MfFyCxWmDrKQKsafSjx
+         h1xA==
+X-Gm-Message-State: APuU4Z+bRdhgf7vbusumRr95/RgUCZOQUqzjHLwe3EofRdZDvXtCjv29
+	/Qen84djv9pRLvBOrpWsZjbuejtHJeXs3DKc374mpJNqwbpYImpjaB9b
+X-Gm-Gg: AZFdTZf8Uewj5p3czv3R5w7XaKn7SZ24gInZVEFlI6hKppieT+UmweWlqpBruVBlqvb
+	ZEJo3QfZXHdEASDjD3Y8cS7gi00WJDFcswYJ9fwvFba7e0ar0xAU5IVi9XuffqVnpxI6aciAkdC
+	Xpp4l04W75uPCCqGS3S0eYlEmxuOLSgx/C5Ej2nGxKdbbLR4qh+iFGG6KVU3ZpnVlfJAvh9zRxx
+	CQkkQB2HiHwrR9imxgizMPS7qrSDB6VF9RkdcGzWJKoGBFTaRFBx40KtQ+oOyC2sv0c2GgS+vio
+	48E1n8XrvNE3JfAKmDIvgSd406roAJiDmn2PlooS/mG5PZQzwI2U9IT2bSLjTGKreBhlviCqH/6
+	dcVauvVADy7qyuzbHjmbaMkTzSu6nz7YDiA+Rcll5B+qRo9IyUwIx/o4fkHDkTN43VD9F/cNvYt
+	XIGvP1KzVXw5MMN2AJNLl8o3fI1L3HB9XtHz+v/eRsQnyX7RAKEHVf5H5jcjSqlpKbO9lAwN6ST
+	yLlLqdVK7SNCAtRcDdqzB/vacLLYPXSGyB9eIgUW7qxWd9hlgZ72l/X6J9nmYDK/MdZ4V0/nBM7
+	/11ECo81kcv5RKYfESojA4FC8HWpnecmmy3w6sRmXSyIfrdP9bn4CA7E
+X-Received: by 2002:a05:600c:c4a2:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bb88807d87mr733122435e9.7.1796115812534;
+        Tue, 01 Dec 2026 01:03:32 -0800 (PST)
+Received: from ingenieria31.oficinasStQ.local ([79.116.4.158])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1571737925e9.14.2026.12.01.01.03.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:03:31 -0800 (PST)
+From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 Cc: linux-pwm@vger.kernel.org,
-	Lin Huiyi <xinghui79@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] pwm: crc: Avoid division by zero for a disabled PWM
-Date: Tue,  1 Dec 2026 12:53:02 +0800
-X-OQ-MSGID: <20261201045302.34362-1-xinghui79@qq.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130165855.729060-1-xinghui79@qq.com>
-References: <20261130165855.729060-1-xinghui79@qq.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1 0/5] pwm: tiecap: Assorted fixes and improvements
+Date: Tue,  1 Dec 2026 10:03:30 +0100
+Message-Id: <20261201090330.223238-1-maximpedraza@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <cover.1795800756.git.u.kleine-koenig@baylibre.com>
+References: <cover.1795800756.git.u.kleine-koenig@baylibre.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -84,108 +100,47 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crc_pwm_apply() computes the duty cycle register value by dividing by the
-requested period:
+Hello Uwe,
 
-	u64 level = state->duty_cycle * PWM_MAX_LEVEL;
+On Fri, Nov 27, 2026 at 06:39:39PM +0100, Uwe Kleine-König wrote:
+> I didn't mark the 2nd patch as a fix as it might result in power
+> regressions during suspend as the clock is kept enabled there. So it
+> would be awesome if someone with the hardware could test that.
 
-	do_div(level, state->period);
+Thanks for picking up the .get_state() patch, and for the series.
 
-The PWM core accepts a period of zero for a disabled PWM:
-pwm_state_valid() returns true early in that case, and period_store()
-writes the user supplied value to state.period without further
-validation.  Writing 0 to the period attribute of a disabled PWM
-therefore reaches this code with a zero divisor and crashes the kernel:
+I tested it on an AM3354 board with eCAP0 driving a pwm-backlight, left
+running by U-Boot, on a v7.4-rc2 based tree with PWM_DEBUG enabled,
+comparing the kernel with and without the series:
 
-	$ echo 0 > /sys/class/pwm/pwmchip0/pwm0/period
-	divide error: 0000 [#1] SMP
+- The backlight inherited from the bootloader is taken over unchanged
+  (83330/125000 ns), all brightness levels apply as expected and the
+  CAP registers match the requested state. No PWM_DEBUG warnings.
 
-Handle the disabled case up front and return after switching the
-backlight off.  The duty cycle and clock divider are irrelevant while the
-output is off.
+- Suspend with pm_test=devices, for both freeze and mem, with the
+  backlight on and off: the PWM comes back with the same state, same
+  result as without the series.
 
-Changes since v1:
-- Move the disabled path to an early return, as suggested by Uwe
-  Kleine-König.  With state->enabled known to be true below that point,
-  the explicit .enabled tests can be dropped.
-- Program the duty cycle when enabling a previously disabled PWM.  With
-  the early return, a duty cycle set while the PWM was off is no longer
-  written to the hardware, and the cached state makes the comparison
-  below skip it on enable.
+- Through sysfs: a 5 ns period (below one 10 ns tick) now fails with
+  -EINVAL, where before it was applied as 10 ns and PWM_DEBUG
+  complained about rounding up. Periods above 1 s, which used to give
+  -ERANGE, now work: 2 s and 42.9 s are applied, and 50 s saturates at
+  0xffffffff ticks and is reported as 42949672950 ns. Duty cycles of 0,
+  50 and 100 % and inversed polarity are fine.
 
-Fixes: a3f37a104bc4 ("pwm: crc: Add Crystalcove (CRC) PWM driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Huiyi <xinghui79@qq.com>
----
- drivers/pwm/pwm-crc.c | 28 +++++++++++++++-------------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+- With the series, l4ls_gclk has one more enable/prepare count and a
+  protect count of 1, and nothing complains about the rate lock.
 
-diff --git a/drivers/pwm/pwm-crc.c b/drivers/pwm/pwm-crc.c
-index 98ee5cdbd0..1389817f78 100644
---- a/drivers/pwm/pwm-crc.c
-+++ b/drivers/pwm/pwm-crc.c
-@@ -64,16 +64,21 @@ static int crc_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 	if (state->polarity != PWM_POLARITY_NORMAL)
- 		return -EINVAL;
- 
--	if (pwm_is_enabled(pwm) && !state->enabled) {
--		err = regmap_write(crc_pwm->regmap, BACKLIGHT_EN, 0);
--		if (err) {
--			dev_err(dev, "Error writing BACKLIGHT_EN %d\n", err);
--			return err;
-+	if (!state->enabled) {
-+		if (pwm_is_enabled(pwm)) {
-+			err = regmap_write(crc_pwm->regmap, BACKLIGHT_EN, 0);
-+			if (err) {
-+				dev_err(dev, "Error writing BACKLIGHT_EN %d\n", err);
-+				return err;
-+			}
- 		}
-+
-+		return 0;
- 	}
- 
- 	if (pwm_get_duty_cycle(pwm) != state->duty_cycle ||
--	    pwm_get_period(pwm) != state->period) {
-+	    pwm_get_period(pwm) != state->period ||
-+	    !pwm_is_enabled(pwm)) {
- 		u64 level = state->duty_cycle * PWM_MAX_LEVEL;
- 
- 		do_div(level, state->period);
-@@ -85,8 +90,7 @@ static int crc_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 		}
- 	}
- 
--	if (pwm_is_enabled(pwm) && state->enabled &&
--	    pwm_get_period(pwm) != state->period) {
-+	if (pwm_is_enabled(pwm) && pwm_get_period(pwm) != state->period) {
- 		/* changing the clk divisor, clear PWM_OUTPUT_ENABLE first */
- 		err = regmap_write(crc_pwm->regmap, PWM0_CLK_DIV, 0);
- 		if (err) {
-@@ -95,20 +99,18 @@ static int crc_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 		}
- 	}
- 
--	if (pwm_get_period(pwm) != state->period ||
--	    pwm_is_enabled(pwm) != state->enabled) {
-+	if (pwm_get_period(pwm) != state->period || !pwm_is_enabled(pwm)) {
- 		int clk_div = crc_pwm_calc_clk_div(state->period);
--		int pwm_output_enable = state->enabled ? PWM_OUTPUT_ENABLE : 0;
- 
- 		err = regmap_write(crc_pwm->regmap, PWM0_CLK_DIV,
--				   clk_div | pwm_output_enable);
-+				   clk_div | PWM_OUTPUT_ENABLE);
- 		if (err) {
- 			dev_err(dev, "Error writing PWM0_CLK_DIV %d\n", err);
- 			return err;
- 		}
- 	}
- 
--	if (!pwm_is_enabled(pwm) && state->enabled) {
-+	if (!pwm_is_enabled(pwm)) {
- 		err = regmap_write(crc_pwm->regmap, BACKLIGHT_EN, 1);
- 		if (err) {
- 			dev_err(dev, "Error writing BACKLIGHT_EN %d\n", err);
--- 
-2.56.1
+About the power concern with patch 2: on AM335x the "fck" of the eCAP
+is l4ls_gclk, a fixed-factor clock without a gate, so keeping it
+enabled doesn't change the hardware. The module is gated by runtime PM
+through ti-sysc, which the series doesn't touch: with the PWM disabled,
+CM_PER_EPWMSS0_CLKCTRL reads 0x00030000 (module disabled) with and
+without the series. So I don't expect any difference there. I haven't
+measured the current yet; I plan to put a shunt in the VDD_CORE rail
+and will report back if it shows anything.
 
+Tested-by: Màxim Pedraza Padilla <maximpedraza@gmail.com>
+
+Best regards,
+Màxim
