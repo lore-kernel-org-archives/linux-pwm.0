@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136174;
-	b=yz7mniHHmC/keakVhnlBq6u0iK8w0L84aZh72hmiztwLCldHyG1UrgXRUWBh+L8fDAt7
-	 7a/RvrnhECtJ+tzHL5hoehfyxVwu9opT1t4EGncElh0hhL/jiAlabuegTW1LDYiiJqrtd
-	 Q/PagseRClJWBG05BeUNlc2NWEm4jxYkAmxAwsiCP5qhYiPf9OA3YCMHn+BDZZ7ZopEUt
-	 sqH9oAmqeCqt4qtLpnUjs7axxB/VZTSsLJvO6UhJBnheq+nj+hml7snlrrl6RnIQIEhkt
-	 YAwT8q6CRZ0Dh6afyia++wjDv8u6Q+0ADFs0H9pf3zWvbGUma89dvcUnVKdt3lKCY6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136174;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796143677;
+	b=FjkQwAp0+qczvJKqsCeoXrzcrWTRWYHCmNZ6ZNIbwCqyDLBIMEPrXGMGe2GcTjmUzOmw
+	 qyiZFYttfDqivyqSb65EAkSMSO+cwGbr8EApHseF1BH09RcwqGh7nHdUzVYbuc4K5Nh0z
+	 RQWdKo0LdJM7s+b6KkPSfM+YdCE4lZXpO0ZgoReehW22QauV8+ef/ovjSvOZD9Chv9rWx
+	 skbxcNp8BTmLFigYQCrrlV0Hda3L+jqR3sd/YL1KhB8NKj5p8x6STh1yjMzv0SWR0V+K/
+	 23QTl0/LOOwNIaXUEOUO+Tt2BzdgGj+Gj9Lt1vwCCa/+axfVqn9l5e7WfKZ94CGZjGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143677;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=q5Oiy95hyiGhYRBVTHhMqFeOvd8To9SM3yapoNwitsw=;
-	b=nx01RQAtJv731hc0+7+Tck6jX/9RJiOmawdGDIn/XAWWfK5shydfR/fqURBjCBnsQlLN
-	 6NKmRUI/Haa56BMN32XEDfC/xovkC0FC/GYBHHZBNuFDXq7pqzP0baJ3hwR1/cYqvV3li
-	 IsY0hmLGPpdPwIMHBdFFhQePUEdZPtdz+AOq5dGOPASWaV4bpi8Bz1HrcAV0kWfKl8r4I
-	 FqWIeHvJGK+yW42YmGB4DpWpFMlpxZPQMVz2NB1r3jd51wANbwrNAC7Hk6xYMO2XIQeCX
-	 /Qj7lrgcb+Kubbd68H9iYgC7oxQyLJNi5JyV+fU7FdLwEOpg1rJLa8lFNnEMFhsF76Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JKWCwITD;
-	arc=none smtp.remote-ip=209.85.217.42
-Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ckFOfiq2r3Wf68T8DvPVqXGZmc8fN7V7M+2hm+YwJYE=;
+	b=e/7H246phbUUhl+QzqHFKhh6bjMktt01ZxvKPx1Q3Q3T1mr2ZyrmQeHCvZGFyC0DsUDq
+	 JkZgLOqkEx1rJGx9lzjJicKlFgDSJh/Xl2Uz/HmuuZITS0llghO5rulW2g10+26o1QqCB
+	 setZdli4kA4sOWqxRQXRds57/wCRoYjXpbN267yDsk174dw4XaCwrsJIxEhdb7WJpZLgY
+	 tAgE1hUTWRQu4CtNXlysLhDdi0uLpMwdbEhKPasmBpZyKqjK8mdS+QD0iqcyRiDjXHns5
+	 i4PIjkKgmNX2RcXqXUHhtZgULG3AIKcMTqG/P36ikAJvpnt5UZ91Pl6sa81SsQN6COw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RSTkZ4rd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1821A606A325
-	for <linux-pwm@vger.kernel.org>; Tue,  1 Dec 2026 14:42:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1821A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5138B606A31A
+	for <linux-pwm@vger.kernel.org>; Tue,  1 Dec 2026 16:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5138B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JKWCwITD
-Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7d2eba2b74aso6493249137.2
-        for <linux-pwm@vger.kernel.org>; Tue, 01 Dec 2026 06:42:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RSTkZ4rd
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3597019ceso224207e87.1
+        for <linux-pwm@vger.kernel.org>; Tue, 01 Dec 2026 08:47:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796143676; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ROVsL6fMzBpKnEQaITUh1AG+yVBimvqQoxvcvRltLc9DpJ89IU9Pq0FxuXqQj6YNYV
+         R+J3lGv2iSZJFCMsldrZKpQHSzNh9bZo4G2cZ2hS1mB6fJ+rFpvGkgBme3M7d4XTk+Zs
+         +LXdc+apnvLDHt9lhFr0xlKwjfHxc15OoUUb7htaTi70QkSm41lV0GgGAvgTpXq1qis1
+         FmP6YLgwpwCcHbrQvUtiRaQDWbU8+/SOYdh9WDfoULiqLAZEtYP2Rwy01lPRZTbqOaWN
+         1wTW3++pVI9iLmYE38EW0v4KGsiZTGH+zZYeQjpMDAlaw1v7YcsnvPKmeSx5h+9YIvMg
+         +PiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ckFOfiq2r3Wf68T8DvPVqXGZmc8fN7V7M+2hm+YwJYE=;
+        fh=SozeuyPzFeJ9vUtWNIOiau7u8V2BHlrWG8aE7yb0zFA=;
+        b=VRfB2D/vsWSxpHhFAkDZBFBfsS+4utZVkSbia9F+CFSatHMXsTpyAI41yUeWyObzJk
+         ZlQPw7vcXW6mZ5PYADCH2h2SWUv3fMbW35mWoGlShu8NLpn52r+ieH6vSjP6yWelYB67
+         Hw/aGniznOCct7LdpEfB60mW07odQQzMyL7gZsQvNUc9hy4qlzgZn+LfQOY7JWLRHCBX
+         ddmwOM5gWSyS+MceNh7xjd3smKgVhaRJ3FvSobUvmC+RW3HwJ7RrQYJvjU5DBjLEc7W3
+         xfIrMDsv/OKoV1kYifgwBNRtYnBAPY9442ttxcuCqdMwBPq6a++JR+xDDNaBE5y9WU2x
+         mCpw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796136172; x=1796740972; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q5Oiy95hyiGhYRBVTHhMqFeOvd8To9SM3yapoNwitsw=;
-        b=JKWCwITD4gCMuaNSe4ndlePvPGpIiFVnIT7UDXC72Vv0SvGlPLY39SPDA1VAbZCGJr
-         afgjdTpFYxunlt0D8ZQTLtqGhRYD6dRGPuVdE1NIDerTQcSQfQbzR++NUsFnVh8PSE/J
-         M3LEbGQvS44cviGc1mtTNTqn0+Jn8e7gwe5sRRioZC8goLwC22qgU4OOAJ+qGAs0ZmwR
-         O7JJuHeqaMvcthblLeIdNYD7jbtmKTeO/VnuAWqbPb27me6Rsu1bTlCPodzLz3Lqas6L
-         /wKSm3Rxsm01kPeOOhstjxq2CSzUdks2q96b4oNyPaHd9BwS2wznqmwtwGK1RggrsRBf
-         HXPA==
+        d=gmail.com; s=20260707; t=1796143676; x=1796748476; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ckFOfiq2r3Wf68T8DvPVqXGZmc8fN7V7M+2hm+YwJYE=;
+        b=RSTkZ4rdKrS7fKSCNbQX3YOQPZKp+DqtnoNUfK3xC7MRx6vsc9fMv10nyweYInNBgM
+         udAHNul3V1//FTzywfUgDfh7Lv/7Ff0/AKavdhuDdPxx6GYEUGix/9YB8kgBxqX0GT1q
+         2fxO3ai9lEKdMUB82pB36q+Xpgijler8eRSE5rSt//xHOb45OkwidhnBCNiKM2nzfQ96
+         e2cdnuWIsASs6aAtkQb2sbIJurwJ97D+UQES6snbKbN8lkhJSE3tAkHb3vDnJvo2pfLG
+         6lX0F80qobRCgApgmngAnIzWVJ8hSC4tITMWxWtcdzDLLROCskalerSfRydxfE2qLUVC
+         DShQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136172; x=1796740972;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796143676; x=1796748476;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=q5Oiy95hyiGhYRBVTHhMqFeOvd8To9SM3yapoNwitsw=;
-        b=fDRcVUjsNiJ+FvaZwHunNxgtSU9U5EWiSW8dmS0ZI1CA9wOBcs7bbRgIUph4PQoA35
-         p/2OJPeB81wbuZxPeQiuYYoNVLcu5wjA8yOxK8WSWXDujFB3B+jzmnGSabFXbJBMglsF
-         S2RiewQitTGFUD5tzUNZr9OxvJqZjAxZTSrqKGvq2uyKPRbgIt0BBLY6xpuLZfbynpEp
-         iy9kT7M1MjMD5RQ6dzS6Qz7IzaAnDF7kSf286f2U85ld1q1RUo/5eHVz9kduZQWKuUDu
-         fmYyM+ASFglBfdfXJwIO6jR9fw8+5BlPIBndnQbEQXqN0ok/yiC5ZrvbAe5NOV/gTbe8
-         UJIA==
-X-Forwarded-Encrypted: i=1; AL+hErGYnu6zNut99FvjiXrz/NqCn5HdUjQiy//RjXatIpCGfFXB+WVwkURKf5KPBrsCO0eYJs9+zz8p3JA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UgKJUsMHD+PD1N03WG7kgf0s2+Df3YBMQ/2Zg5Z5olZVWpKvk
-	n/L1ZuUgybvDJ2BDhIvTueDqEetxTDAX1lr1xsRsE9L58SA7zcCF1OVtqRvsR2tNocY=
-X-Gm-Gg: AZFdTZdhHFYDlKYkm6a5ALaesfmb6IeCuslIszrS1aKoQMm1ukNEzFsgJ++H6ZLIhrk
-	uLxa/6qDITz/MXbN67JpdAyATjjI/ccL8fXoTMvKcKFeT6+AbvC9+kP0nFCK5OYUEK5nC5ETlaM
-	7lAIjFbQJ5QsHvZBo+1u6idc+D19+Tueh2la/wfSeAIT5y/06Wl5H3HgEXofgNR+D3I0Va58abk
-	BAvOoxGVZi4m64uNoY4km2NOY1kSLIles1DfE1R1sjr5ha4g9sRaJvlP47+sphOUP4Jf4bYjyW3
-	MPhwOYWQmk6w4IirM1by2SIa/KAc/c0zT/QCAP5TQwOrl09AY611ZCK7I+sAGgwUHiMGmT6wwwV
-	AaB+HpdoJTjPJ6dByZYkJQUIvhYzILhOOKm3lSukRBdIqyTxOd1SDTeBgPNMtKeY+0fuHnEomXa
-	nJoX+V9rFoMnYYBLhRN++5Mrw2M4iuTOM2FhpF+VD4WtIDkHDEWfOQ5QVx3FjQCmL4RUtLR+L6z
-	MHFWTPm3UeJUZLCAkUKmxwhExiKxrFRRQoevDu+BXZXuwlGvPy9s/BiClyUzwl9EbBOnQRgXj5D
-	6x/5dcOjKvu5rK0Kv7VGbAS7nMefg7P4mB+iw+VdDMW5VBhJYBEY5lhKVyh7DhIoiaqCuiponOl
-	rqPBO+L2uEw==
-X-Received: by 2002:a05:6102:54aa:b0:7d2:8999:7393 with SMTP id ada2fe7eead31-7d72b340e02mr25484974137.2.1796136172084;
-        Tue, 01 Dec 2026 06:42:52 -0800 (PST)
-Received: from [127.0.1.1] ([2804:14c:4c5:8bf0:2981:b589:f3d:704d])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d8dc6cfc97sm18513522137.5.2026.12.01.06.42.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:42:51 -0800 (PST)
-From: Hiago De Franco <hfranco@baylibre.com>
-Date: Tue, 01 Dec 2026 11:41:42 -0300
-Subject: [PATCH v2 3/3] riscv: dts: sophgo: cv180x: add PWM controller
- nodes
+        bh=ckFOfiq2r3Wf68T8DvPVqXGZmc8fN7V7M+2hm+YwJYE=;
+        b=rraBJ5PUre1USM3Nv1xvPIXGBakzEUYWN1LWgKrzs6XIT3CK/zD5pqQLOz2H8ZhbJF
+         9iGFGILF76cbCPlyHYNNJg4cAiWb3vUMnONVgd8uiEmS9+i0aVZsa9RGgorEuDRzEZMC
+         AIStpVgv76jn1zKIdwmSf4KCdwmaQYMnwjuIQDpjNcimDuJBUq3R7HPnkebA9JMrc+aS
+         akCTHA19YDzYYCFxU7DKD00UREOS4tsYAUHWyUGcUmdi97Vriewvii9M5IriE8SrPfr7
+         hgZslhGXnSWbimYYSE7UNN2Hsg1+qJk3dDjYkfg6DzU5m7W841UVYYiJzIqyAF2rW8vx
+         8WBQ==
+X-Forwarded-Encrypted: i=1; AL+hErFR5FBvTp/m0HdyUcJ3ZTWTB6E8zVODbyvkrXYbuBZsXVO+43gcpiBxuf3HoZBGIK1+M83VQeNws7w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9H5+r9uLQyCT2DqvB7UXPxFEec1SfjqcqmmUbGFgZLIQv17iAZ
+	irDaSD9m8qNivJTyr7AUFMYR7NNeFsA5b/oGYS31E1ditudxrffPukoKiijXLDQwvamm5/z9ZAV
+	biR+p9rshK474lKGtrM4UAv6UNDyA1YM=
+X-Gm-Gg: AZFdTZd6WKR90kMTPfBMJg6+m+wTPtOZGFeyyi3pxfpVmmyZr1YXiqjf06Kw/zOXvxY
+	IWv+Q0rgIilYEwVILmFSTRWY2XUWl27PwL25SeRtX1b2J3MYS5Vx8I8AeXZHp5g63X67NWlDBPI
+	Xy9k7yRX8qPAqKKZk03G9idLs1zmF6KpsWQ2Vb6w9UdGcI7ML7Ij286vTwBRHozSflF8PCMeDka
+	nr5tIK12PyahuPzKoP8jPkIaTzt5dZvH1Ye9GSVhYmCQ9w7qJ0F9fPvx8hBN+tqVGDTLKo3WAV4
+	iJZzzoWYWcTSyrvjEZMUNTrnxg9uIDMv8xQX39suXT+/8q9jW15az7Z2/Bj1cdurTkCCBt0/EQU
+	WyIaC6prQppWhylDc6inNFIr37ZCPW9tADqHXS4p//ZqIhYNlm+9RO4cOVr0zzyAXRTkoxrvNY4
+	8jFQroWxQVvGF8EPD3JonvaehVdj5teSqAsTyi9cLnl38lrJfK5PaJYhRdSyajAG4DTXP/mVoE1
+	Xi/PobpFqr8HqxIOcYXsiAM9nvyV3D1BIEtuknUr+/gO72G+l9p7TrIELOnJbBw8VoX8m39
+X-Received: by 2002:a05:6512:31c3:b0:5bf:e6a1:3115 with SMTP id
+ 2adb3069b0e04-5c1bc76a33fmr14521695e87.2.1796143675505; Tue, 01 Dec 2026
+ 08:47:55 -0800 (PST)
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -93,87 +106,34 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-milkv-duo-pwm-v2-3-8878b93f0db9@baylibre.com>
-References: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
-In-Reply-To: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
- Inochi Amaoto <inochiama@gmail.com>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: Chen Wang <unicorn_wang@outlook.com>, linux-pwm@vger.kernel.org, 
- devicetree@vger.kernel.org, sophgo@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-X-Mailer: b4 0.14.2
+References: <20261118224826.2491684-1-tomo@flapping.org> <20261118224826.2491684-2-tomo@flapping.org>
+ <CANiq72=6ZPFC_01p=+jZY7nX0qouNA+k+GP6VBNXtQiR2=HcPw@mail.gmail.com> <20261201.082537.1734709958249065100.tomo@flapping.org>
+In-Reply-To: <20261201.082537.1734709958249065100.tomo@flapping.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 1 Dec 2026 17:47:44 +0100
+X-Gm-Features: Aa3M54qoTjOmt-UAvF7YkM0aRGp4e20ZKRAmI50X1ziQ6X8mIlRX-YwyZkjKmYQ
+Message-ID: <CANiq72no0asnodyCpN=xTFACiT1DDZzO4VvuYZJYfU0+45h3dA@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] rust: math: add div64_u64() and div64_u64_round_up()
+To: FUJITA Tomonori <tomo@flapping.org>
+Cc: fustini@kernel.org, guoren@kernel.org, ojeda@kernel.org, 
+	ukleinek@kernel.org, wefu@redhat.com, a.hindborg@kernel.org, 
+	acourbot@nvidia.com, aliceryhl@google.com, bjorn3_gh@protonmail.com, 
+	boqun@kernel.org, chenhan0017.work@gmail.com, dakr@kernel.org, 
+	daniel.almeida@collabora.com, gary@garyguo.net, 
+	linux-riscv@lists.infradead.org, lossin@kernel.org, m.wilczynski@samsung.com, 
+	tamird@kernel.org, tmgross@umich.edu, work@onurozkan.dev, 
+	linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	fujita.tomonori@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The CV180x/CV181x/SG200x SoCs provide four PWM controller instances at
-0x03060000, 0x03061000, 0x03062000 and 0x03063000.
+On Tue, Dec 1, 2026 at 12:25=E2=80=AFAM FUJITA Tomonori <tomo@flapping.org>=
+ wrote:
+>
+> Right, it is intended. Feel free to reword the commit message when
+> applying.
 
-Add the corresponding nodes to the shared cv180x.dtsi, so that they are
-available to every SoC including it, and keep them disabled by default
-since the boards still need to describe how the outputs are wired.
+Thanks for the quick confirmation, Tomo -- I kept it as-is.
 
-Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
-Reviewed-by: Chen Wang <chen.wang@linux.dev>
----
- arch/riscv/boot/dts/sophgo/cv180x.dtsi | 40 ++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
-
-diff --git a/arch/riscv/boot/dts/sophgo/cv180x.dtsi b/arch/riscv/boot/dts/sophgo/cv180x.dtsi
-index d2ec70fd515e4dde0bead6dea1a2e521613942e8..c478e7eb549f1f204b1fba7a85b80bd99fe55285 100644
---- a/arch/riscv/boot/dts/sophgo/cv180x.dtsi
-+++ b/arch/riscv/boot/dts/sophgo/cv180x.dtsi
-@@ -160,6 +160,46 @@ portd: gpio-controller@0 {
- 			};
- 		};
- 
-+		pwm0: pwm@3060000 {
-+			compatible = "sophgo,cv1800b-pwm";
-+			reg = <0x3060000 0x1000>;
-+			#pwm-cells = <3>;
-+			clocks = <&clk CLK_PWM>;
-+			clock-names = "apb";
-+			resets = <&rst RST_PWM0>;
-+			status = "disabled";
-+		};
-+
-+		pwm1: pwm@3061000 {
-+			compatible = "sophgo,cv1800b-pwm";
-+			reg = <0x3061000 0x1000>;
-+			#pwm-cells = <3>;
-+			clocks = <&clk CLK_PWM>;
-+			clock-names = "apb";
-+			resets = <&rst RST_PWM1>;
-+			status = "disabled";
-+		};
-+
-+		pwm2: pwm@3062000 {
-+			compatible = "sophgo,cv1800b-pwm";
-+			reg = <0x3062000 0x1000>;
-+			#pwm-cells = <3>;
-+			clocks = <&clk CLK_PWM>;
-+			clock-names = "apb";
-+			resets = <&rst RST_PWM2>;
-+			status = "disabled";
-+		};
-+
-+		pwm3: pwm@3063000 {
-+			compatible = "sophgo,cv1800b-pwm";
-+			reg = <0x3063000 0x1000>;
-+			#pwm-cells = <3>;
-+			clocks = <&clk CLK_PWM>;
-+			clock-names = "apb";
-+			resets = <&rst RST_PWM3>;
-+			status = "disabled";
-+		};
-+
- 		saradc: adc@30f0000 {
- 			compatible = "sophgo,cv1800b-saradc";
- 			reg = <0x030f0000 0x1000>;
-
--- 
-2.47.3
-
+Cheers,
+Miguel
