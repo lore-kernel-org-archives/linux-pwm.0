@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796096059;
-	b=QnF+zRNLr8LyCsSmaxZiFsp/Vb8913fTXgZMWTDc7xVJgJ3KkMqSsHlaYy1esuu7lp1x
-	 Bon8lyaLDWD9/Qjf9MxF8DX3pqYFHlX+tKFRX9/q9uWdLogLWGC/j+h/apwpHEq0d8s4C
-	 FUquDxB8VFk5vqXODoj+FCLvJwXTn3a2LTw3enlTiptPh01hHfY2VZXQR0icaq5jxPyUj
-	 X+ftM3gRLfp/fbL+WaVezYCfvcKH7c0L3d3BP8feIEqgfdeD0ez+Co/CO6bxYq76uj+Nk
-	 3Ejjxb2zSsTCcUo5RZfeEV4hQYWnPmmPq0N4Tsx4a4rKagCmMOcZzyBTZYgOciay0fg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796096059;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=k2PhNlRdf3UMy/yro65A7BnPgX5pbM/sWV2DnMBJqNg=;
-	b=m9m6cLyONJmgRHewGOzpfAtwOZ3WoVSfhwTPjF4CZed/1IYwNEpOqn3HJJNP2wDWNXz6
-	 3TrG9kPYrnNbe8dx+TcY63DaDtcxriE3NT5FhlGgvgTqDqMR4z4RpVsH21VyGN3bJogWQ
-	 4yFlpk+UrZ36DXgHkYFLEwGID8sYMN2vFzEgnyt32hWFwQeoZVP+vsIxijQzt/6QPXJtJ
-	 5JKVOvURinqT/WwXw/ZOldFAMc/0rgCvMBuGwcukGaU3p3uP7whSyUqAB1kXaghm52uKy
-	 s1XzGd3nASfG7tXZSMqBe2Dm1exMzXtbSv9zeMKdaPmR/uXtWf3mTbL29NVn4hUBztg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9j0Elv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796100793;
+	b=V6xcCtrQGbyEMDEoA0W6wRt4MM5xBfO7UGEaPToFZgoQIlBVAXdHJ61dJrP8pZxU8WOt
+	 xgwUqm5rA89RfO/7Kj2oPYG5QmoHNf251xSAymiyrzs3JO2NzaOImZYGRAXKO67+O/9U3
+	 iovPEn16zP/mjILvO1G0Edbcl/lyKS7xO4IAiuKQGvkxZ3Qqqw/BlMbI7mG1gJDB+FJgo
+	 UZq6wNeNeroGISQEDHtT+y2UIiG0iOhMzcLs6bk5Tq639fh7KcwC+MYRP7TS9DeR7bHPD
+	 A2uedbWV32YVbfVvcSJ2deFdUDAa0E1mSTU0BeAC6u7+F8SHL6E8IG03LhaTFRIE2gA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100793;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G41Yz1C3EyR0+ZFLLbvm6DZOvJWurQ3uil9Zk0XwAWE=;
+	b=CPW70kl/8To4We/Qz6UnZx4ctTgk1Lv0n2LqMW489u/77zhAMYIlYikyI0H4SPw017Oq
+	 Eo3/C+/vfRwFn27pmZHY8QLD/wtMmyHHRDwTZ7jBVnG5cPbsC6s3Egot2jwLaXoqP0pua
+	 ESRi/G4BzQE8SXLm/IjVVFHad7DbpPSfbegzYcgZRXUMkX3vGNRUV0b2jDyIeSuL0p0br
+	 EKesSfDX7gCnPoHU1sFeO3EY+EFFevspEQAiKTvxbwDqKrPBp9Oy2nzq53rgwqDtx3zRK
+	 ESX9IJmHnnv+TXxueIiKhQ2OY3KXhFxp6oFNYPfV62IHb1Ptw97yvPnjRa1JG1K8OwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=o+9BYdKu;
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A087F606A332;
-	Tue,  1 Dec 2026 03:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9999F606A31A;
+	Tue,  1 Dec 2026 04:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9999F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9j0Elv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796096059;
-	b=oy8RaSyi+hPAz2tzelrDCQDBIjzdwAZs+PBUxiBx/+nojbAI5nE7QVpYkCIwn0SYEPRq
-	 jKtX8Bu9ILtbjeisusxy5mW2HdGt/k5l+Q+O1c91x2OtkXiovRnKJaqcxpuD6hx94IsAS
-	 8gy2tACjTJlWiU/Ms4SENiECV6zJvTir0PgGJ6cQ314kUUidr4vijUgT7gP525xtvD6EA
-	 tNIUvxHPlW/br6n3uslcqNlI/2Y9hORehwspKjEAxxJs2h+9rd/Svq4fUVFslkLa6260Z
-	 tL4P+riVWUWG3HpRKR+qDZ7fl3SSomvbhJ5xUOqKg//Pj+wBpWSq9lg5pEhHk3zHpzA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796096059;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=k2PhNlRdf3UMy/yro65A7BnPgX5pbM/sWV2DnMBJqNg=;
-	b=sTsL9OUlQav0WfKymlxAw1yCD9X+Za3N+NQrwT6CrIIqhVSD40DoK88X5DOpVqlueo3b
-	 UhkuebBImTl0efVdHS4IvW4AUjY9BZS40Oh5saMZNzE+gt7ONmijE1MhxngxL4HFCu8Xy
-	 aWB1xKJoNHIWXEmQ6rHdHMdCGJXkwmbQZibcmMhNES4eEU8yyd4gg6GyAHQxuyUXKVlfQ
-	 wchLSZJu3Sfi8CngKKyx7PHUD/q61PoxtvwctPdgzROsJS0CRPh0lfkxSV180N6omMLB4
-	 JwuWjp1HbxxpcRfmUG0Z0G8QO3YTE1PElzjfuV72njth4GJfpZtwvr4pGCHNYp4IRuw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5CF5F1F00898;
-	Tue,  1 Dec 2026 03:34:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796096059;
-	bh=k2PhNlRdf3UMy/yro65A7BnPgX5pbM/sWV2DnMBJqNg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IN9j0ElvkgJhPiI/GaROstFLDftUavSVqtiRHcRKkJ6kFlEl4HDDcvJOYS4tGWn0b
-	 lFACtthSzF2L8LFWT7UX8BaQXVfvxwVbvQvvRfA8+CaCjyTswNZk7CAwXiCWkoWyfX
-	 69Xq/0ENXhRHXSvABr62BF9uopqQX9f4Fzv0/g3xTIZLcz+FZ6HvKejhjSZasOi8+3
-	 4dCAKeECfqiBZ1gdb6ik+WOzbLSkPbzN5IO7e9WX6PPRvWBF8eK7fJwult6twggjpW
-	 VVgWzpEXWMCKqkD577PW951f+bjWVoU7ZtUH6MxI7BMt/0T4DtNHGq3j46KGdBsmfo
-	 2ODkfgY0Rv4mA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA6C44EB88;
-	Tue,  1 Dec 2026 03:34:17 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Tue, 01 Dec 2026 03:34:13 +0000
-Subject: [PATCH v6 2/3] pwm: meson: add the PWM count driver data
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=o+9BYdKu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796100788; bh=G41Yz1C3EyR0+ZFLLbvm6DZOvJWurQ3uil9Zk0XwAWE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=o+9BYdKu4SNT7+aEnQnZuu9Svf0+uVoLyU7FnN5LLIErhktBqTBqzdguAARpaijiK
+	 AZS9oazjxd0Gry9wePXM95Vnw671PwakNCD5qELLr924KHAgA0WRGrRwxyjWkld9wx
+	 xmSnsCVlnuvYX0YnL3agHHUjYEdLaEvvYvqFmJmk=
+Received: from AllGood.lan ([125.70.184.188])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id D45904D3; Tue, 01 Dec 2026 12:53:05 +0800
+X-QQ-mid: xmsmtpt1796100785tacd8r84a
+Message-ID: <tencent_4C161A16389FCC2E8D987442EB32C898D707@qq.com>
+X-QQ-XMAILINFO: OATpkVjS499u3lEkWH7iqf3GAWBmhyVRYFTFyRHmkG9ehAG+zT/vR5N0qLbFbW
+	 PtokRsdgtwUEs5N04BKfN0cNt5jUL1LpUCvZC6cka/uyh2V92b9Hi5hvX5aywqQcv6Sd3Yg1VkxI
+	 a+zFY+7D6vyKnFMZ0QEkUhPPXYnVN2H5NApHtry8wRawYmpM/eg0KFXuAdRC5XFmZFjyDA3RZXmG
+	 6LO0S+ctTk4mrwuZXkYluVJCcgsjc0FWpmgyeA6thTGtlv7WHtUp+Bcj/k0PUscZxMM4B5DwJg1I
+	 dVju/A7VLU/qugg/YjGsAMUe3DKYsIelRBuFbvnNT0wsGnE03rmQUTi1/vgMjAiVtgX/1+hr3H9b
+	 EZt81U2Etf8NnSD6Fq3u5Diu457l0EjsSsjp5+itnxtS1GwILnmH2pNDDw5krrKmBK4Y0wBTWfU8
+	 xdQiy7QOcVNO8HvluoEYRS8KRG7nsxyOEZ5nfv9Y7omm2nMEjX1enjWTDB9kL3gSgc5o4alDDb6A
+	 xle+3DpDDIo0KDppIDsAaGb5oACScJk9DXRl1TYJoRxXQz9tKmeby6lJoNTRxyi+0gECAD/AGoCo
+	 133vpysvWWj22vkcNA+1rilRpm+R0s9GJmWXviU89nowJVS7dYJ1l1aS4rqlh14Vt0VF70SqgDtf
+	 SRQ+jws2bpUfQr2BIa2jQfQ/XT6GBRGwiRBSk7D7JVs4OwwR1elyINGWfa5NdEVEhKKlVEBVFnGc
+	 VG10YtfRgyNOTKZKKWXm9PGc7Gy/9HfVbAuCs2TasrcuHqdpyJyum28OYRfGmfYQmFS8BeMDsk0H
+	 iRJzIUy+ML08nhZk0dMmsJ/8f4Kb+3C2BLyKC3i3OIQL8UcYP6N9lHBc+Kv5ww5hGKtmfvtAuZ+H
+	 BWHy21zvOmo0ov0q+xNwc73AfL/4HWHQUffHZouJl1HHU5+Jpet4GM8LeSEH2Tx+ngJDRbGxpTen
+	 lEXKSyt3gNSD8eq3ruJCD3VVXTB4ffJ5rcUWvBUstEKy0FD84HfEQqjP1GoomnY8NLj55h92j9Bk
+	 orYEWPJuxYn8koyQNwpJ5zhsgM+CuMDlIT8Jl0E+fLEvTmT5egUnquMSAvCWMJwrjR1P0oC6hXOw
+	 VJDVwfoOoW0dlmKgg=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Lin Huiyi <xinghui79@qq.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: linux-pwm@vger.kernel.org,
+	Lin Huiyi <xinghui79@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] pwm: crc: Avoid division by zero for a disabled PWM
+Date: Tue,  1 Dec 2026 12:53:02 +0800
+X-OQ-MSGID: <20261201045302.34362-1-xinghui79@qq.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130165855.729060-1-xinghui79@qq.com>
+References: <20261130165855.729060-1-xinghui79@qq.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -82,168 +81,111 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s6-s7-pwm-v6-2-703cc13d4da5@amlogic.com>
-References: <20261201-s6-s7-pwm-v6-0-703cc13d4da5@amlogic.com>
-In-Reply-To: <20261201-s6-s7-pwm-v6-0-703cc13d4da5@amlogic.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Alexandre Mergnat <amergnat@baylibre.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796096055; l=4472;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=pJmPfSjrLy+aF8ACF0qLVlPkUg23JW3ODuezyMtYQcM=;
- b=YteqhLptLY+roG6cwTb5EiD4YxZctpd9UrTuPcVhWrZqBHvEIDLH/UtyrHhlOsxl/+Im3kyEb
- 6LozwtIg2FSDAdb5KMK8diOSYmpklRJNzh631LM8rMjqBn1tN/Wpdlk
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+crc_pwm_apply() computes the duty cycle register value by dividing by the
+requested period:
 
-To prepare adding support for S6, S7 and S7D SoCs which don't have 2
-but 1 PWM outputs, make the various loops iterate using chip->npwm
-instead of the constant MESON_NUM_PWMS. Add npwm to struct
-meson_pwm_data, and set .npwm = 2 for existing variants.
+	u64 level = state->duty_cycle * PWM_MAX_LEVEL;
 
-Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+	do_div(level, state->period);
+
+The PWM core accepts a period of zero for a disabled PWM:
+pwm_state_valid() returns true early in that case, and period_store()
+writes the user supplied value to state.period without further
+validation.  Writing 0 to the period attribute of a disabled PWM
+therefore reaches this code with a zero divisor and crashes the kernel:
+
+	$ echo 0 > /sys/class/pwm/pwmchip0/pwm0/period
+	divide error: 0000 [#1] SMP
+
+Handle the disabled case up front and return after switching the
+backlight off.  The duty cycle and clock divider are irrelevant while the
+output is off.
+
+Changes since v1:
+- Move the disabled path to an early return, as suggested by Uwe
+  Kleine-König.  With state->enabled known to be true below that point,
+  the explicit .enabled tests can be dropped.
+- Program the duty cycle when enabling a previously disabled PWM.  With
+  the early return, a duty cycle set while the PWM was off is no longer
+  written to the hardware, and the cached state makes the comparison
+  below skip it on enable.
+
+Fixes: a3f37a104bc4 ("pwm: crc: Add Crystalcove (CRC) PWM driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lin Huiyi <xinghui79@qq.com>
 ---
- drivers/pwm/pwm-meson.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ drivers/pwm/pwm-crc.c | 28 +++++++++++++++-------------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
-index 3a28c853089f..a4b5f3877607 100644
---- a/drivers/pwm/pwm-meson.c
-+++ b/drivers/pwm/pwm-meson.c
-@@ -108,6 +108,7 @@ struct meson_pwm_data {
- 	int (*channels_init)(struct pwm_chip *chip);
- 	bool has_constant;
- 	bool has_polarity;
-+	u8 npwm;
- };
+diff --git a/drivers/pwm/pwm-crc.c b/drivers/pwm/pwm-crc.c
+index 98ee5cdbd0..1389817f78 100644
+--- a/drivers/pwm/pwm-crc.c
++++ b/drivers/pwm/pwm-crc.c
+@@ -64,16 +64,21 @@ static int crc_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	if (state->polarity != PWM_POLARITY_NORMAL)
+ 		return -EINVAL;
  
- struct meson_pwm {
-@@ -440,7 +441,7 @@ static int meson_pwm_init_clocks_meson8b(struct pwm_chip *chip,
- 	char name[255];
- 	int err;
+-	if (pwm_is_enabled(pwm) && !state->enabled) {
+-		err = regmap_write(crc_pwm->regmap, BACKLIGHT_EN, 0);
+-		if (err) {
+-			dev_err(dev, "Error writing BACKLIGHT_EN %d\n", err);
+-			return err;
++	if (!state->enabled) {
++		if (pwm_is_enabled(pwm)) {
++			err = regmap_write(crc_pwm->regmap, BACKLIGHT_EN, 0);
++			if (err) {
++				dev_err(dev, "Error writing BACKLIGHT_EN %d\n", err);
++				return err;
++			}
+ 		}
++
++		return 0;
+ 	}
  
--	for (i = 0; i < MESON_NUM_PWMS; i++) {
-+	for (i = 0; i < chip->npwm; i++) {
- 		struct meson_pwm_channel *channel = &meson->channels[i];
- 		struct clk_parent_data div_parent = {}, gate_parent = {};
- 		struct clk_init_data init = {};
-@@ -580,6 +581,7 @@ static int meson_pwm_init_channels_per_channel_clk(struct pwm_chip *chip)
- static const struct meson_pwm_data pwm_meson8b_data = {
- 	.parent_names = { "xtal", NULL, "fclk_div4", "fclk_div3" },
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
-+	.npwm = 2,
- };
+ 	if (pwm_get_duty_cycle(pwm) != state->duty_cycle ||
+-	    pwm_get_period(pwm) != state->period) {
++	    pwm_get_period(pwm) != state->period ||
++	    !pwm_is_enabled(pwm)) {
+ 		u64 level = state->duty_cycle * PWM_MAX_LEVEL;
  
- /*
-@@ -589,6 +591,7 @@ static const struct meson_pwm_data pwm_meson8b_data = {
- static const struct meson_pwm_data pwm_gxbb_ao_data = {
- 	.parent_names = { "xtal", "clk81", NULL, NULL },
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
-+	.npwm = 2,
- };
+ 		do_div(level, state->period);
+@@ -85,8 +90,7 @@ static int crc_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 		}
+ 	}
  
- static const struct meson_pwm_data pwm_axg_ee_data = {
-@@ -596,6 +599,7 @@ static const struct meson_pwm_data pwm_axg_ee_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
+-	if (pwm_is_enabled(pwm) && state->enabled &&
+-	    pwm_get_period(pwm) != state->period) {
++	if (pwm_is_enabled(pwm) && pwm_get_period(pwm) != state->period) {
+ 		/* changing the clk divisor, clear PWM_OUTPUT_ENABLE first */
+ 		err = regmap_write(crc_pwm->regmap, PWM0_CLK_DIV, 0);
+ 		if (err) {
+@@ -95,20 +99,18 @@ static int crc_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 		}
+ 	}
  
- static const struct meson_pwm_data pwm_axg_ao_data = {
-@@ -603,6 +607,7 @@ static const struct meson_pwm_data pwm_axg_ao_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
+-	if (pwm_get_period(pwm) != state->period ||
+-	    pwm_is_enabled(pwm) != state->enabled) {
++	if (pwm_get_period(pwm) != state->period || !pwm_is_enabled(pwm)) {
+ 		int clk_div = crc_pwm_calc_clk_div(state->period);
+-		int pwm_output_enable = state->enabled ? PWM_OUTPUT_ENABLE : 0;
  
- static const struct meson_pwm_data pwm_g12a_ee_data = {
-@@ -610,6 +615,7 @@ static const struct meson_pwm_data pwm_g12a_ee_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
+ 		err = regmap_write(crc_pwm->regmap, PWM0_CLK_DIV,
+-				   clk_div | pwm_output_enable);
++				   clk_div | PWM_OUTPUT_ENABLE);
+ 		if (err) {
+ 			dev_err(dev, "Error writing PWM0_CLK_DIV %d\n", err);
+ 			return err;
+ 		}
+ 	}
  
- static const struct meson_pwm_data pwm_g12a_ao_ab_data = {
-@@ -617,6 +623,7 @@ static const struct meson_pwm_data pwm_g12a_ao_ab_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_g12a_ao_cd_data = {
-@@ -624,22 +631,26 @@ static const struct meson_pwm_data pwm_g12a_ao_cd_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_meson8_v2_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_v2,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_meson_axg_v2_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_v2,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_s4_data = {
- 	.channels_init = meson_pwm_init_channels_per_channel_clk,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct of_device_id meson_pwm_matches[] = {
-@@ -699,9 +710,12 @@ static int meson_pwm_probe(struct platform_device *pdev)
- {
- 	struct pwm_chip *chip;
- 	struct meson_pwm *meson;
-+	const struct meson_pwm_data *pdata = of_device_get_match_data(&pdev->dev);
- 	int err;
- 
--	chip = devm_pwmchip_alloc(&pdev->dev, MESON_NUM_PWMS, sizeof(*meson));
-+	if (pdata->npwm > 2)
-+		return -EINVAL;
-+	chip = devm_pwmchip_alloc(&pdev->dev, pdata->npwm, sizeof(*meson));
- 	if (IS_ERR(chip))
- 		return PTR_ERR(chip);
- 	meson = to_meson_pwm(chip);
-@@ -713,7 +727,7 @@ static int meson_pwm_probe(struct platform_device *pdev)
- 	spin_lock_init(&meson->lock);
- 	chip->ops = &meson_pwm_ops;
- 
--	meson->data = of_device_get_match_data(&pdev->dev);
-+	meson->data = pdata;
- 
- 	err = meson->data->channels_init(chip);
- 	if (err < 0)
-
+-	if (!pwm_is_enabled(pwm) && state->enabled) {
++	if (!pwm_is_enabled(pwm)) {
+ 		err = regmap_write(crc_pwm->regmap, BACKLIGHT_EN, 1);
+ 		if (err) {
+ 			dev_err(dev, "Error writing BACKLIGHT_EN %d\n", err);
 -- 
-2.52.0
-
+2.56.1
 
