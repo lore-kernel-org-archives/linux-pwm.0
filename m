@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796154291;
-	b=evpDiMaAG7WPpGl9Vwv1exRa52CNkoXw/lwbL5wgsP4zMyOk6V380mTz6NZzQXLdFXmW
-	 Ru6udKh85LyGOjOxM1Dqj/TJHU7bmUzOpdOV5ljbxZ+cU2efi9JCggmcL+UAm3EuUL5MJ
-	 0pkobtg3HFh8VU5X/JHaIVTGuQrv3POpaUrLULnqWnpMp2W5O1btgWAFGtbZgdmAvgTCZ
-	 xLS4kA9OfgM/ijrOivS9QqmzFAzIn3ukTJSpJCSUvUVETIT1ir6VTZ/yM49lkNWiPg+kG
-	 96tF9QXcF2j3lhs093o/UvcJD1uey4Hg4g6B/KebP+vs7VdkV4SpIN72+FATC+zCa9w==
+	b=aFd+l6pxN7amdppDH24GbWhpmd1qpBT+UsnhHtsnPjPP2T5M7P7tPFbjDFojM6N3hFlR
+	 lHfjuyi4owkkQjQLR6ftAHBsMV9IYBrGl6Gt0e5aANfPiA1QJYMpgKDAYXbeU887akqJX
+	 UkGgZ3NTfflc5JTgC9rvKCMPuz5lmg/NikiX8KDGN0mPCEO/rMGmflxP0npCjM1vV+mI6
+	 YL21TvqFctjI/ARvMIg2fu5a5w2909suSJIVdwxG/S8w2KJu2q+SliAu/9co5zb3eogl6
+	 FUXSs8kCQRlPVykTNef1RF8PcdsRPKsLKmZwxAl0XkEpKge7tqsh8YiSGu5ulzBWYNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796154291;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HnXxsbSR1MK4qWgEt8knk52q7iTbwDSm2dUZUIIR6QY=;
-	b=rkefQMZU93ynopCZryQUINOc6TNTgAQdEfIYgbyLJ8ZS5pP8nI7kFBL6W6ivN/XUsr13
-	 RG1zOD5gy0DeP8C/f6mEsCYA+uRq4i9t4abIuAK4QZj1QlnVA7KSdrXMBMzrkOXafp7q5
-	 ygb2vsnQgUuU8KZEkMWdUqDYCR6fj9AbbHZYBFwJRuv4OXlRBnAm/Z70pdT2h7M/n/fNV
-	 CU8pF5dEEHaGzxWXFPIbSsvg6xU2Aa1xosCwrihAzGcOwrhH/hsYmcbYiELJ2ZCi6ILt0
-	 6M+mIRmCEQ3VNxw2C3YW5wm7Yz/WHE5zf7l7lk+pwZgRSZLSbGLIpCQRyRHzKHbr9DQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8HnEc18OAmtkcEdGfI03s5lAApttNtzabpvTovHElZ8=;
+	b=cDnn11g4iFyPLYtT/jYaoDuXPeq2bVmv0VQ7VNUGtWlZ+VJTbEnZSPIECsiBBiWLDBhX
+	 pObA6GLl2aM04EsGPOIVrw3YnYISO/tDv83kvuGgNqOnsvehj8um+P22IdtHioSTO1DtN
+	 6+znWiLc0EFaEEhv310an9ZU8WrAhtTF0LZenhwx7A8+r+ybvyd4ToiP8KZHVZWHX6fLB
+	 4Ec/7dOAizLbX5nUZYuLwUELkA59a37Ts9L8iHO+/yYUKdQtOCdotG/I//vUBQbuIU2ix
+	 Ek6ga1hWIeN9mbinaEwk1lwcyWyzJ1/xex5wzP/V4yKIFuNDSFCAwvItv3VDwv7/1yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=phrozen.org;
 	spf=pass smtp.mailfrom=phrozen.org;
@@ -24,16 +24,16 @@ Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69FA606A69D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A28606A69E;
 	Tue,  1 Dec 2026 19:44:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D69FA606A69D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6A28606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
 Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xYTmN-00AtKQ-0e;
+	id 1xYTmN-00AtKQ-1p;
 	Tue, 01 Dec 2026 20:44:43 +0100
 From: John Crispin <john@phrozen.org>
 To: Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -54,10 +54,12 @@ Cc: Christian Marangi <ansuelsmth@gmail.com>,
 	upstream@airoha.com,
 	Weifeng.xu@airoha.com,
 	zhengping.zhang@airoha.com
-Subject: [PATCH 0/3] pwm: airoha: add AN7589 support
-Date: Tue,  1 Dec 2026 20:44:31 +0100
-Message-Id: <20261201194434.3132187-1-john@phrozen.org>
+Subject: [PATCH 1/3] dt-bindings: mfd: airoha: add #pwm-cells to AN7589 gpio-sysctl
+Date: Tue,  1 Dec 2026 20:44:32 +0100
+Message-Id: <20261201194434.3132187-2-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201194434.3132187-1-john@phrozen.org>
+References: <20261201194434.3132187-1-john@phrozen.org>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -69,41 +71,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The AN7589 PWM block is the EN7581 one with two differences: the flash
-set-id of a channel is 4 bits wide instead of 3, and the channel enable
-moved into a register of its own with one bit per channel.
+The AN7589 PWM controller sits in the GPIO system controller. It has
+no resources of its own, so it gets no child node. The system
+controller node is the PWM provider.
 
-The PWM controller lives in the GPIO system controller next to the pin
-controller. It has no resources of its own, so following Conor's
-comment on the pinctrl binding [1] it gets no child node and the system
-controller node itself carries #pwm-cells.
+Signed-off-by: John Crispin <john@phrozen.org>
+---
+ .../devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml  | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Patch 1 adds #pwm-cells to the system controller binding. Patch 2 adds
-a small MFD driver that registers the PWM controller as a cell, and
-patch 3 teaches the PWM driver the AN7589 layout and lets it probe as
-that cell.
-
-Based on next-20261201, which has the AN7589 pinctrl series and with it
-the GPIO system controller binding.
-
-[1] https://lore.kernel.org/r/20261117-illicitly-translate-2d16b1279df9@spud
-
-John Crispin (3):
-  dt-bindings: mfd: airoha: add #pwm-cells to AN7589 gpio-sysctl
-  mfd: add Airoha GPIO system controller driver
-  pwm: airoha: add support for AN7589
-
- .../mfd/airoha,an7589-gpio-sysctl.yaml        |   6 +-
- MAINTAINERS                                   |   1 +
- drivers/mfd/Kconfig                           |  11 ++
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/airoha-gpio-sysctl.c              |  43 +++++++
- drivers/pwm/pwm-airoha.c                      | 116 ++++++++++++++++--
- 6 files changed, 165 insertions(+), 13 deletions(-)
- create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
-
-
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+diff --git a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+index 0785b61bdda3..476f7241bb1b 100644
+--- a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
++++ b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+@@ -11,7 +11,7 @@ maintainers:
+ 
+ description:
+   Airoha AN7589 SoC GPIO system controller which provides a register map
+-  for controlling the GPIO and pins of the SoC.
++  for controlling the GPIO, pins and PWM of the SoC.
+ 
+ properties:
+   compatible:
+@@ -29,6 +29,9 @@ properties:
+     description:
+       Child node definition for AN7589 Pin controller
+ 
++  "#pwm-cells":
++    const: 3
++
+ required:
+   - compatible
+   - reg
+@@ -42,6 +45,7 @@ examples:
+     system-controller@1fbf0200 {
+       compatible = "airoha,an7589-gpio-sysctl", "syscon", "simple-mfd";
+       reg = <0x1fbf0200 0x100>;
++      #pwm-cells = <3>;
+ 
+       pinctrl {
+         compatible = "airoha,an7589-pinctrl";
 -- 
 2.34.1
 
