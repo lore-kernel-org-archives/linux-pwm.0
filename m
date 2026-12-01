@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136158;
-	b=XDjp3p8M5S/3t/evMHb3kot3UzOfDWxKT9vwfhB7FFMyn70elIvXfZPW1y4DILyehQdQ
-	 YoJCTtjOMtgAN+cusVoDSD31Ylcbw6gI4dij6TuCz7yp0th/ih2klKMr3v6CXoAi0RBy+
-	 4iBtvc0iBZrw67YP3NUV4CTvIzrg0TButJZmSArVhzsx5+aPzljA0loaGXT0JHSICWiQw
-	 d3jQK7GJlyfkC1ytCxIq4QlMcjGzKg1evyGHP4JuyzQCQH2VKZDpNGeQAt6omKzLT6sNf
-	 X1npyClQdmRozv1g40uL4lJ2G0KfcdJ31fdh599xtheV8tl33oiEb8xiLQbthxXd2Fg==
+	t=1796136164;
+	b=Xx0Pq62YMc/mxm0YzBlkiIa3edy87P2ex3B/o9uMklhxzCLhQrMUm8RB2XrOYF1dnH4U
+	 9dVxBWQaWxUPnYURNfhdOgRdauXFMxjz8p5RPigUP7g0pnMOBG5cb0jMKi3pPWr6bdej4
+	 EcV/9weYqdcNlO8beeoAyDf8UrF/eNpnF4QjamuPYIUt6s4ZT6Z/wjr3bn/UNzewBt6R3
+	 RMlqnThA3NsMMc58mEoEOoUnicgIYOQ3jrRI0zUHzTXyaNvRqaZLu68cHwHSbLPWbJHKU
+	 D8t548gtCzrHyNK5dA3OX1QEV6jnUXf9+smfJoml3Z3QC8IB2vSkJZYZ9X5wvTyR1gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=oCx1kxRktGgEi/XO2Cfdy01CZLjnvqs+Nm6tKMu8yU0=;
-	b=pn4UdOSp8A3OYLVl4PXYO/+3QZiwATMULE8BumPeIOObr7UlNqwtD+kfIrUXRxxgViVZ
-	 yc4Jm/+6d2A9OrRtWfkRpwPAXs6P607iS/J1juk/HwqYpTQomDffZiNEWZUe0Z5XLgdpw
-	 ds2irod4BfDs5AjJYK2f9rizB995Z5fyoHW25KlR3QVW9iKbclHsmsLnoutp3QyWOjG9I
-	 qCvrP4sufp1OZKjrdxLWTz6IDhPqySGv414pLI+ByL75F6tQ0hoR+8Qo0zA5FM1jxVnn2
-	 u8Zvj8MLIRcbpNxEko1cApJAGW2hpgZg5q6K9d5Lb0za/AANZ6Xi7tou8AtX0NMxbeQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=BDfBT8/d0sbSCmLaj4hM6JgHJXcau0zwFymqaugkSVo=;
+	b=la0EodaYxnGBVC1v84ZIPNvbb3+jmzBOC9CJTzXfbmK8WsU4HET0JrL4GBFJqNS71b8o
+	 teXrOnAzzzelr425OSevpfiXJ5sHjJUMd6Rz7iXwuCSmTJQtyKdlR5IKxIDvgIAuE2jwU
+	 aJI4n5Ku9kqEZZL2cs0q3RGFauOTVPdyfiLPr9Fq89yH74d5AzPxuabhXC1/rLezV7XD1
+	 GmUrWGdEeKt+O1QXHP56L2LE5OjPl4lA0PTnkwytiuDu+3Bu0BcKDRSUlv9CstVd5/2Rd
+	 B8tBz0RHfOzW9uuBZ948eKaGUC4VhKlE3bHfoT3BI88aydMBkqMgg+i2GjO4G7sNyoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YVtWwciI;
-	arc=none smtp.remote-ip=209.85.217.44
-Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com [209.85.217.44])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=meyEqrPu;
+	arc=none smtp.remote-ip=209.85.217.51
+Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA55606A339
-	for <linux-pwm@vger.kernel.org>; Tue,  1 Dec 2026 14:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEA55606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827AB606A32D
+	for <linux-pwm@vger.kernel.org>; Tue,  1 Dec 2026 14:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 827AB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YVtWwciI
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7cc0e865dd1so4013203137.1
-        for <linux-pwm@vger.kernel.org>; Tue, 01 Dec 2026 06:42:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=meyEqrPu
+Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-745497ac8fcso4296547137.0
+        for <linux-pwm@vger.kernel.org>; Tue, 01 Dec 2026 06:42:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796136157; x=1796740957; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=oCx1kxRktGgEi/XO2Cfdy01CZLjnvqs+Nm6tKMu8yU0=;
-        b=YVtWwciItCGp7GNQyaH1nebT7E8fkidkMMkqY/xUUmHWJhubWwdQiUpbBulOiQGs1g
-         QPJnGZPhngcN0JRd0EKXCX7qEhH67Tr2ehAZrqyy2TRsVsObOhwmnINZ3rgtz7I9Hp5B
-         ymQ0chp+kiYhCA062nRabDnPMcSRYArII8U2/WEmoHEFzf3xNFmUWfjAbECRp/EVyPDs
-         btxMpLOyywnTX+fm074xmDR2c4lQjkUldUvmfkFbr5uHEwb56wdFuSyGsYnbou4THt6T
-         GyQe70jFfzykRtYVXTzwh5J4z5XOaT1gIdIMLpu87dRdZ9Q6B4kgM4TeWzNoSFVIvm7Y
-         UKNQ==
+        d=baylibre.com; s=google; t=1796136162; x=1796740962; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BDfBT8/d0sbSCmLaj4hM6JgHJXcau0zwFymqaugkSVo=;
+        b=meyEqrPuv3Nm4YyTe0zHg9FWkzYU4/QsE0HdCKKF8hrhVFiy69VrZoiWBDsoSbByHx
+         PvvxeabDfEmpjOa4x8IujL0MrkTTVVxRJABpjNjnYYF9rULITswil6Xky9Za47CJ7hmN
+         EPImGcLymg6+KYMzGddqPtBhirGpjA3Jxk/AE6HcoRM9+QnJ2cLbCmE9ooaDuFdSRyX0
+         j6yXCfG7wFJv8IWNmT9TY9yzcqq9TpO44nAIJP/ximWqUgaxWm4khoJEOPWmeAaNg0wN
+         win13koxvcna9F2Ld7yeNVs2+YTa19vPioYWWKaRnVyTlfK4pAfYtQzkD3dt06hncDve
+         g69A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136157; x=1796740957;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oCx1kxRktGgEi/XO2Cfdy01CZLjnvqs+Nm6tKMu8yU0=;
-        b=CvbAyOKEBkAac917aq7dcfnsr1FQse2w3n8iEflYH7u02geOGBhRN9U+NTx7n4y9Ee
-         /rG8JBVcSBbhjQbkeNOkM3NQBHjRyAHbWW4tSnwfvoH94YGlhwPt5SP2lX/EGMLpm3t4
-         uU2lyx0vkuitZfCWqJgXAllb52J0jM6AaWLEAW0azxKDrVbjxixPgByMsSTAyK+a7A0l
-         cg10seAsaxqPZkMIAubO76J+9o8ZyH7oi6ZkPx2CFUOzFNf29n37gS4+asHUjnRNp+AN
-         55cegz52SlZMXi20+LlqzVEUnzo8TTIg/DfxDhxtRm053srNQQh42vV9IieykQ1LdQB+
-         9gzw==
-X-Forwarded-Encrypted: i=1; AL+hErFztgYTYZQEV2u6rNFbJvEHCi1+rJjUuc8TZoDZCvZnW56A+XQrZLqw9E1lB2Jv9pzYoJkqkz+16jc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8YdBsnjyrDNz6t2KE+eA7zZmJ+jnIoytj3udOSEywN0zBuORY/
-	6zi2QQTlNLYhBrj8NwQKn/tXqqxz1dm+gBzfjzF9g25tMYi+5hnp/B1dMfMKX7ad6hQ=
-X-Gm-Gg: AZFdTZfozAGzD8q+SNiJ568ALKwd8LMg8NJGJiF2J52gbeyiz4ZtR7RAaymmiHFY94+
-	w4QqZLJ1nYwRTYVPatvL+hCbYzcOpI3wX/UwxvMIQ/tVOjMMvuHSw8bYDz+rN/T3BknPV7qAUHt
-	Uw7m8FQiGSXBtiRWB2PSm6FJ6JeqTg0SrfA9rkh2UyvdMD0LWNpkbVQtksiJ/02Gwx2lEWCb+Sx
-	rSZR6odZ4yI4OI4wow8VH+zkCFGTDkANFUbEn/C0ZlvKw876UXy5oNfXEYYIF/ASbWkV10M0RJ8
-	jVH93cQA9vHtWkXhOqzs9yoIfnVHCoA8oPIfe7o6KfJFRGhGYXIc+Hk8immU+dRU0QVe+c9o+Bg
-	6svP2/sQ4IqaLuTtWmZKNp5bhIR26BDgsGz0ep9G27gFvT8rfIne9QNRyg3pr8WAJX+QYG/Hs4C
-	E3483DlR3mNYK99JfIwZy6IreSxWWN5Q2JJNSLKPnV8xice8qM7lkIwjRs8lVdNnY5YlOXiy37G
-	vERePeBD/IYZRUoVwxjRBBEK4cbN37SlxhmARl3VNiKdhvIAeTvF86Xq0I2q4D3aVIX6xTex/UV
-	hcc3xtzpcwWlbPfVTBOSdNIO2XmPWAxO/3W7i8J857+9vIpKugJRhcvxjg0LUm1obb0zMM7MDkJ
-	A6NH8Ewtw9cw=
-X-Received: by 2002:a05:6102:3f13:b0:7c3:9a36:bbda with SMTP id ada2fe7eead31-7d72b368b75mr23438837137.5.1796136156607;
-        Tue, 01 Dec 2026 06:42:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796136162; x=1796740962;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BDfBT8/d0sbSCmLaj4hM6JgHJXcau0zwFymqaugkSVo=;
+        b=eha7hunLu6lrUNjH1K4TMFmxTTfne8OTorIKGbpOBWfm4E+m0IOCBl8g8wIXIoZUsO
+         CQgnb2m/c2lwK5/DuY619F0lmMvEWL5kxlu5ElCPqwv6DuGWmH0g1MVLOddWE332V+M/
+         x+oqGMq+JlaEUqwYmLqnFIUSq4kfHna0XJdQStEle3xNICAwr0tg0nQqWi9+Ic7UgCVi
+         OL+7ZVc/b677dwJ2aTbwTfEfTtXilaL66cdhyvb9ofVgOmGbZSoeqY6IbmOpKdkV0mYl
+         Fc5c5vuvc4OkdAAzSNK4hOB4PDOehtniu91WnbAHbb7n/xJIQksKfkgFDKQZW3PW+b38
+         XGkw==
+X-Forwarded-Encrypted: i=1; AL+hErEplatnmQqEFVYmynOwIzDsbsGIKXifEal8GgxhUI2Dg1uctxlpzRbMskgaVv8jbKf56VWgvymICJw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8F7Z+Hf9ZxxHlxIasylRnvMO1/2juFwhYJGlny2kk8CXXdCt68
+	vFnlipXPievgyXsDKMpAGF87lcxK3O50qRkFfULlG/CzDi42YIvICg6WRKQaGYmr1QI=
+X-Gm-Gg: AZFdTZc8K+byD/DESH/5V9ugUduMwrlCEhmYseslwBUauTAJ3UYScgeQM/fWkr4f9Ed
+	coxny0NChFMlEh83/jOMyV96uaawGKr2affXeeHveAYbUaUlkcbTXPoECtBDRZzsBcIlubBtsof
+	ap8RyTzIW99r+RNRFJAZbekJIey0+wK4E7R0Y4dsEcWYf/Sn9/a/tDGaHeTueut28amNx7ZdYSB
+	jzHb5BnkFYZDm62iKdMo5GcVyNeoyWYyh0SFGIohTRuEqhRzz9WPwjGl6+391O1QrGWceMjDfy8
+	evLpPi47QMl1pfljJkPUAVCvUXH1AXwquHg5Nh8Uvy1yCPOq9rBcnu9q0RxmgrafMR2KH1S7cOv
+	r0he1+xC9v4aWrznKJ5atxVvxi+x7lqBCiC4JdYXMNc3/P8USWJP/bZVoa6VbAIr7ydtpIdRNJ1
+	MLyKoIeH5Q0is/XLgeUFG/VNEqjlRgI/Kz3DBfSeSFCYwIolldcSz2DJyCgFl0vVG/+mFLrpTpO
+	H2Up0LXxXyWr6Tugk0iK0g84XIvSGKPF34IJT3tSgpqzI18T2IoSZsC3Zh2QfFqF0vkCDM4c8ag
+	ox+TqGo0admgWZVxG9INboKqZ3rJmgTxJi/Die4cPsk4Fj2W8WGV4S3J9ElT+Ep4g0AmRmYCQ6T
+	trtsoY9sliQ==
+X-Received: by 2002:a05:6102:5813:b0:7b2:508e:3d57 with SMTP id ada2fe7eead31-7d72b3688c2mr22848097137.4.1796136161898;
+        Tue, 01 Dec 2026 06:42:41 -0800 (PST)
 Received: from [127.0.1.1] ([2804:14c:4c5:8bf0:2981:b589:f3d:704d])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d8dc6cfc97sm18513522137.5.2026.12.01.06.42.31
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d8dc6cfc97sm18513522137.5.2026.12.01.06.42.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:42:36 -0800 (PST)
+        Tue, 01 Dec 2026 06:42:41 -0800 (PST)
 From: Hiago De Franco <hfranco@baylibre.com>
-Subject: [PATCH v2 0/3] Add PWM support for the Sophgo CV1800B
-Date: Tue, 01 Dec 2026 11:41:39 -0300
-Message-Id: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
+Date: Tue, 01 Dec 2026 11:41:40 -0300
+Subject: [PATCH v2 1/3] dt-bindings: pwm: sophgo: add PWM controller for
+ CV1800B
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -94,11 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKPcDmsC/12NwQ6CMBAFf4Xs2Zq2IEVP/ofhQMsiq0BJC1VC+
- HcBPXmcZN68GTw6Qg+XaAaHgTzZbgV5iMDURXdHRuXKILlMheAJa6l5BlaOlvWvliWy0kZmmqf
- nGNZN77Ci99675V/2o36gGbbIZtTkB+um/TCIzfu1hfprB8E4iyuhshSLk9LqqoupIe3waGwL+
- bIsH5Swm7C/AAAA
-X-Change-ID: 20261104-milkv-duo-pwm-42fbc28b0693
+Message-Id: <20261201-milkv-duo-pwm-v2-1-8878b93f0db9@baylibre.com>
+References: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
+In-Reply-To: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
 To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>, 
@@ -111,71 +110,40 @@ Cc: Chen Wang <unicorn_wang@outlook.com>, linux-pwm@vger.kernel.org,
  Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.14.2
 
-This series adds support for the PWM controller of the Sophgo CV1800B,
-the SoC used on the Milk-V Duo. The same block is also found on the
-CV181x and SG200x, which share cv180x.dtsi.
+The Sophgo CV1800B SoC has four PWM controller instances that are
+derived from the controllers found on the SG2042 and SG2044 SoCs.
 
-The CV1800B has four PWM controller instances at 0x03060000, 0x03061000,
-0x03062000 and 0x03063000, each with four channels, for 16 outputs in
-total. The register layout is derived from the controller already
-supported by drivers/pwm/pwm-sophgo-sg2042.c, so instead of adding a
-separate driver the new SoC is handled by a new chip_data variant in that
-driver, as suggested during the review of the previous submissions [1].
-
-Compared to the SG2044, the CV1800B differs in these points:
-
- - PERIOD and HLPERIOD are 30 bits wide and PERIOD must be strictly
-   greater than HLPERIOD. A 100% duty cycle is therefore not
-   representable, and the period must be at least two input clock cycles.
- - POLARITY has the opposite meaning: with bit 0, HLPERIOD counts the low
-   part of the period and the pin idles low; with bit 1, HLPERIOD counts
-   the high part and the pin idles high.
- - A POLARITY change takes effect immediately, even while the channel is
-   running, and does not need PWMUPDATE.
- - HLPERIOD/PERIOD written while the channel is running are only latched
-   on a 0 -> 1 transition of PWMUPDATE. Toggling PWMSTART must not be used
-   for that, as it restarts the counter.
- - When the counter is stopped the pin is parked at the level selected by
-   POLARITY; emitting the inactive level would require changing POLARITY, so
-   the driver switches the pin to input mode while the channel is disabled.
-
-Patch 1 extends the DT binding, patch 2 adds the CV1800B variant to the
-driver and updates the Kconfig help text, and patch 3 adds the
-controller nodes to the shared cv180x.dtsi.
-
-The hardware behaviour described above was verified on a Milk-V Duo with
-a logic analyzer (GP4 routed to PWM, i.e. pwm1 channel 1), at 1 kHz/25%
-and at 0.5 Hz: polarity mapping, PWMUPDATE latching with a running
-channel, and the pin state of a disabled channel.
-
-This follows the earlier CV1800B PWM submissions by Jingbao Qiu (v1-v7)
-and Thomas Bonnefille (v8).
-
-[1] https://lore.kernel.org/lkml/20250509-pwm_sophgo-v8-0-cfaebeb8ee17@bootlin.com/
+Add the "sophgo,cv1800b-pwm" compatible string and update the binding
+title to cover all supported SoCs.
 
 Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 ---
-Changes in v2:
-- Added myself as MODULE_AUTHOR, as suggested.
-- Added review-by and acked-by to commit description.
-- Link to v1: https://patch.msgid.link/20261117-milkv-duo-pwm-v1-0-3f1786ea57b7@baylibre.com
+ Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-Hiago De Franco (3):
-      dt-bindings: pwm: sophgo: add PWM controller for CV1800B
-      pwm: sophgo-sg2042: add support for CV1800B
-      riscv: dts: sophgo: cv180x: add PWM controller nodes
+diff --git a/Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml b/Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml
+index e0e91aa237ec5b7e917b86d132a2c1a356d0616b..11544b47c1b373f55d984c0b0452a22c1aa26be5 100644
+--- a/Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml
++++ b/Documentation/devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml
+@@ -4,7 +4,7 @@
+ $id: http://devicetree.org/schemas/pwm/sophgo,sg2042-pwm.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Sophgo SG2042 PWM controller
++title: Sophgo SG2042/SG2044/CV1800B PWM controller
+ 
+ maintainers:
+   - Chen Wang <unicorn_wang@outlook.com>
+@@ -18,6 +18,7 @@ allOf:
+ properties:
+   compatible:
+     enum:
++      - sophgo,cv1800b-pwm
+       - sophgo,sg2042-pwm
+       - sophgo,sg2044-pwm
+ 
 
- .../devicetree/bindings/pwm/sophgo,sg2042-pwm.yaml |   3 +-
- arch/riscv/boot/dts/sophgo/cv180x.dtsi             |  40 ++++
- drivers/pwm/Kconfig                                |   7 +-
- drivers/pwm/pwm-sophgo-sg2042.c                    | 202 ++++++++++++++++++++-
- 4 files changed, 242 insertions(+), 10 deletions(-)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261104-milkv-duo-pwm-42fbc28b0693
-
-Best regards,
 -- 
-Hiago
+2.47.3
 
