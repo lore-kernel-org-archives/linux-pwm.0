@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268793;
-	b=qHXR97IItkiqAopIodHUJzR+5LnDbinvmfKKI/kGKkyHeBzB+4L9Az0Phyn6uSE9nuyY
-	 Tm4YDWn9ZJwyCb+NKk88C0SCf2DoTbFhYv/+WEm3xxKkGCMn0wI0Y1FJERlH+MH4SXyQI
-	 uObpmWIfVyXUhYTKgceC8OP3rkqw0tdqVzHRJeKXZ7aX5RMcGs6+ELeRBNFIyeqjsbjYT
-	 nZCgEws51Op+LmYrHVYmOILzM6CekN8RzE+2el1s/ofBER4EfsNLKFq9vdqmi/jQw+7Io
-	 h9fi0iGx4+CO25jukiO+W9EYHbVf+UQrIhyL4Lb9iTJbJCO/uOvFqpQnRhlNksdTfbw==
+	t=1796287363;
+	b=DCcLfKof1fGpGaXH1dzpEwVlRG9exIigoNuTyzi479tCkJn54K7B8yUGF8iKcClbc+hX
+	 d3toPX0XbnLHApA4OSPZGJhdLuRSEd3j16bOuM2P0c5t4221rjDPXcgiO9elryepqPUnB
+	 Xz2sjuy1iOlfL5M6TzDmLLMKjO5BzLRFKztHUWiNh8COT+pVHAxYyx4dAN6Ly4FRen1pg
+	 WaUNfoalImPbyhjdTqxJ9VsjrqsT7JBz5daluhlD6YVqJWA1wFiaTRgLZ0a4VM10/SUuT
+	 8ltr00Kvh7paupzoS5dYBsZJuw5U+CbmklVZmOa3b1nZT+1mES5rBZ6HxD5QTTD4aZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268793;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=cdvZ6DBoppJ7gLiKgM6j36Kb7JRuou8yB6izHQGHZkA=;
-	b=30v40NI+v7KBQ6Ph4P6dIBslnAbIdn4r0rZYcDQoVrL2XpOZGz+LXPgEtBV3WVRyCTbh
-	 RI0x8Ah/fIy9SkCJDKj3D/szpQ+X/7Xz4Nivj2IDEs4Rj5Gm00q7Wtk9oLQ0Ui9axO78N
-	 J2mEHqzXo6REUMY6mnpGkYCs5kCF6OjTQJE56bLsDr909q199GFjK8k9udYw2DPfR96Qf
-	 u0AsOaaGG0tucWZG8LhZtOtDwiKAfD5tymCPMHrM25agnJY9LOQo4bZFFVPFNu5m6lS15
-	 I1+V2Gg5Sm7Z3/Nni2aGTZv+hlpEQ7d0kF4HPwulEfAlLzjB9IuMbpY+/Q6NjYK6c0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287363;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=H80eyxRUWeDTeVUZgKtyyC7ZdTSuZHvkkoeO95mx6aI=;
+	b=axNogqaPwmnebsFr8uE2yBU7KrUVi1Wld98UNNUKBVhkAhHC4H89QixlD9i94pK1GHA3
+	 yKrvqxq4Ws1k9zhZF/E+heyPE8AEQsoriBUyV3XqTyULwVDbfKD/B1yBM8DbJWh6z+RWB
+	 c/h0e8y50ZcD2S7eDJ9RU1H9nGe9uqLGrW79jnsIAHlLTKSvsBBdstf/iRQzYraEiZ44z
+	 DscQPIHpRbUi0sb+U05qnbWmDSVck5I8wxArQ8RQQScyNJDPdjxzNzC/07yIqp3hC5r8s
+	 UwTRSvyjnzJGzOuEyeUK1cdsaqoK13oCj+hI3m52VqvdFyoiAb3V2A0OmCq8gV0AQ5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H2T4+UCo;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIYPNmxc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E143606A32F;
-	Thu,  3 Dec 2026 03:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E143606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CC1D1606A322;
+	Thu,  3 Dec 2026 08:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H2T4+UCo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=cdvZ6DBoppJ7gLiKgM6j36Kb7JRuou8yB6izHQGHZkA=;
-	b=H2T4+UCoceMmipCRkagAzmbd1fRIdV/a7iQB6E0EaC6zj+Gv95LDFXx0HkYY6s
-	y8F8OoY4FSAmxGFXM0gONSAjdAsxAVfftclgOd50x8nBHh/A8Zq6zjzbyNTktGLz
-	jDe6Rr/1QjdphpLcMbbikviTdbcB7O8WxN68O/mLx6RVo=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAH7o_a4hBrtIJ7Jg--.45069S2;
-	Thu, 03 Dec 2026 11:32:43 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Thierry Reding <thierry.reding@kernel.org>
-Cc: Pengpeng Hou <hppiscas@163.com>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-pwm@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Subject: [PATCH v3] pwm: tegra: check reset deassertion status
-Date: Thu,  3 Dec 2026 11:32:40 +0800
-Message-ID: <20261203033240.57399-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIYPNmxc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E31261F00896;
+	Thu,  3 Dec 2026 08:42:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796287363;
+	bh=H80eyxRUWeDTeVUZgKtyyC7ZdTSuZHvkkoeO95mx6aI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dIYPNmxcC3gxBaqoqVWmfp2jGbZTTMB0yRppC3SHjdJIRN37E1SlHBT8b4z2JBMHg
+	 +8rEs/8zKkat8T2lC48A8h+e+yGMCPHKYXNd8Het/dc3ncZLnJeODfgJtFcS+hIt5v
+	 eO+o8A6qlHZf5mrhl0yZxppjuoqO4h25YRB2x3okuVGWR991vNN0MJaRTtCzh5gEm8
+	 sXypmhz/krLzg4bRU0ewGqfWMqXVFt1x6buLiTQ/1BzDh2tiBwRacJ/AHSXPP4zsIx
+	 A4rkiHX7kIqskglRsgqjNY6ew2Z3lFm5GD6RtWkusRDZPtvzJNi/fsnuM4HMFRvt7j
+	 RKelUuj3qx+Rw==
+Date: Thu, 3 Dec 2026 09:42:40 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>, 
+	devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org, 
+	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com, 
+	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+Subject: Re: [PATCH 2/3] mfd: add Airoha GPIO system controller driver
+Message-ID: <axErH3IMK3iNrQt9@monoceros>
+References: <20261201194434.3132187-1-john@phrozen.org>
+ <20261201194434.3132187-3-john@phrozen.org>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -66,52 +62,47 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAH7o_a4hBrtIJ7Jg--.45069S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF45uw1DXF1UKw1kKrW7Jwb_yoW8Xry8pF
-	Z8Cry3Ary8tr4rta17ZF1rZFyrCrnxXrW7W3yFyw18Za1Yq342qw4aqFWjqFs8CrWDKFW3
-	tr4Fyr1xuFWUZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR9jjfUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RvNlmsQ4tt49AAA3j
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="k425x4kfgfweoac2"
+Content-Disposition: inline
+In-Reply-To: <20261201194434.3132187-3-john@phrozen.org>
 
-If reset_control_deassert() fails in tegra_pwm_probe(), the PWM chip is
-still registered. Report the reset error and take the existing runtime
-PM cleanup path before registration. Leave the reset assertion order on
-removal unchanged.
 
-The issue was found by our static-analysis tool and manually reviewed.
+--k425x4kfgfweoac2
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 2/3] mfd: add Airoha GPIO system controller driver
+MIME-Version: 1.0
 
-Acked-by: Thierry Reding <treding@nvidia.com>
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-Changes since v2:
-Report the deassertion error with dev_err_probe() before unwinding PM.
-Previous version: https://lore.kernel.org/r/20261014032027.9508-1-hppiscas@163.com
+Hello,
 
-Codex assisted with patch preparation and the changelog.
-Current review: Codex (Assisted-by: gpt 5).
-Static review only; this revision was not built.
+On Tue, Dec 01, 2026 at 08:44:33PM +0100, John Crispin wrote:
+> +#include <linux/array_size.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
 
- drivers/pwm/pwm-tegra.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Please don't include <linux/mod_devicetable.h>. I work on removing that
+header and <linux/platform_device.h> already gives you of_devcie_id, so
+you can just drop it without the need for a replacement.
 
-diff --git a/drivers/pwm/pwm-tegra.c b/drivers/pwm/pwm-tegra.c
-index 6d468a673ded2d9109c6f46a43ffbf3ba5df09f6..17014be2c68124592cc57b1f5405d62ee9300205 100644
---- a/drivers/pwm/pwm-tegra.c
-+++ b/drivers/pwm/pwm-tegra.c
-@@ -393,7 +393,11 @@ static int tegra_pwm_probe(struct platform_device *pdev)
- 		goto put_pm;
- 	}
- 
--	reset_control_deassert(pc->rst);
-+	ret = reset_control_deassert(pc->rst);
-+	if (ret) {
-+		dev_err_probe(&pdev->dev, ret, "Failed to deassert reset\n");
-+		goto put_pm;
-+	}
- 
- 	chip->ops = &tegra_pwm_ops;
- 
+Best regards
+Uwe
 
-base-commit: d323c02b23e6fb5fa793da658ca11a50d9dfbee5
+--k425x4kfgfweoac2
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRK30ACgkQj4D7WH0S
+/k4XLwgAtyrAnkbnnc00BrJvoHIFvuW14IASwxlIBM47VN7La269KlGVtd9/lBCQ
+pc4EmoSxVEcD24xmfyZ57AEKsa7RpG1yq+ZNOt9oEkg3J3fjShOBnWBlZbzW2TGz
+4BGlTHcIqzlscK9rFppMnxlRnZHU5K8OH+Wq7zuc7j2ajxS3/ewry/e/1+qtepP+
+xwS+fHT6asIqsyRD+HEJ9Hl4/OK/GA0bzPkq3tINbLJBh19jStfp2i9rxQRc9Cpb
+KOWNHRPK1gvq1GKc5zbqkY5cKHOQ9vHIsDh9cCOqeXkliI2b7LrLaVJ//pJGUFHp
+pBt2hFoRLxHRZx51DzZfM/5vv3MdBA==
+=GI+1
+-----END PGP SIGNATURE-----
+
+--k425x4kfgfweoac2--
