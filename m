@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314720;
-	b=zVysJNFSPv92h7PI3Y1hCG/yqaN2SHueunM/CEq9iqeZn44gfWa8MJRa9VXZEYGccABD
-	 4N8Os6BjWfrWKT4o/vPjx5K1zicY7gUVDzUWqVrCgb9+B0C5HpwsfNnNzETChjq+dTqdH
-	 Ay72FZ9ylc7BeK0IPbhUenKT+Tu+LYWt67m3W5VQjxvP+vbb0sAvjsKDl8bDCvKElCyb8
-	 aoz2Cd2obOAddIhwf4aD3ckM2PRyMomYfBpqufTNQHDkd9VrPllIN4y3e55HD4BVVhuDw
-	 LjMHQhNkvVw0HShFZM3+2nwazeBOvhS+rvpGFBgf7BfWQ/rmloo1P9+UphhK86jpMiw==
+	t=1796317611;
+	b=MVCHQJfgo6W+aRQM1gXynvD5sSpQmmH9EvBURepxdQF1QGdr7wF7baMIx0ewGQDHd9aG
+	 m/3l1nvgrOcuwi6QuaPrY2fE8WYlDxla1z+m2p2cs5HcozYfQiurrymw4Jlh/VCktxkmu
+	 nqaJJevdPPbB13MzoGFefVCNTLyrdAo2Pj4ZRifglt/te08SEiH842ugU0loIvDQzRh7L
+	 t4CRPkPmLRqKGuiaA4gea4RDhDxZ8howRVU6CMbuoLwXwpsxMKjfUTwlSX/0yhCQ2Ct2C
+	 EDUmabGmB6BF6zgYUop++grNsTwJtj/dZCtVPQKT8kPKEr5+cFAuuwfFEmJmR5Z6Rbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317611;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=D/WtjsgDUb/pSpNPjKVfG5xP7ofmU0JHGEQet6wF26w=;
-	b=SS8uPLJbK7R36x16sx8vtcIy39OmruNZMi24yZfhzONxbtdrh3nK4Y2yq7K4aGH9iOGR
-	 Fc41GPrFnMk2i+jxHE/49Q6hUIqDh1s9ZByEFN7BGi/lXuTSb/8OPTl6dO+XHwvC95ANo
-	 UyRcNLCS0idtRyek/y6ieTLHGFvc5RlcxvEOM+N24w0z8iMq5UU6RHBAZhYRg0yrnnt6F
-	 +UK8T/klRldvmHjok0JTvFfOLfHojgYNZaR2r0jLZDjlblBCPXm4xUvW1ac65Assa6K4W
-	 M54JBD6ssqbUU9Mk1OD5auV2DE6ottpDHyByGkt5lOHiYrDjn6+0T2ScGTZQnW8I4bQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7pdQOv1J/6bjijMMqlke8g0E/jpYgm0oXWBx67Ispvo=;
+	b=jHo5vyo01yqSXa9RiCCZXaCFRGHe1Z5L1xIW4nkDB5DALovxMhxzyCA5x+svhyfLXn25
+	 xvu7tVpwSum+Pg2k0r75SuHDqx+4U9B6qoAQ4hvyuwEtrG7Vjro3a4LfWVZJBrZygn4dP
+	 ya7HYtyQuJ6cvXkRdl/qGZQVwUSgBacZt+BVimkrPloKBLPMjQFFbXfHwPk6xlmiHMeLO
+	 yQL7d7b24xZWM5GtbHGmUtPNUEZY/uuhomREe1a1FaSEMFkwO+mVTa9QQcchtcOwpIobe
+	 PDjeb14fGJ8Si+VllV9R2MXvMWUo5vvyoZyHAaFxfVGYnZoYgIyJOKRpfcOgx9+B2bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5FH1MMT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gug3hevn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B15606A32C;
-	Thu,  3 Dec 2026 16:18:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 84388606A322;
+	Thu,  3 Dec 2026 17:06:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5FH1MMT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DA831F00898;
-	Thu,  3 Dec 2026 16:18:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gug3hevn
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 75DC51F00923;
+	Thu,  3 Dec 2026 17:06:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314720;
-	bh=D/WtjsgDUb/pSpNPjKVfG5xP7ofmU0JHGEQet6wF26w=;
+	s=k20260515; t=1796317611;
+	bh=7pdQOv1J/6bjijMMqlke8g0E/jpYgm0oXWBx67Ispvo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c5FH1MMTDMyEaIqufetZmBpGJPt6wO2nYQWqrOa9/BsU+9XAjLdUs5QkFG+hoqIl2
-	 DHGHM/r9r/Fz1Au0d1ejvZHcmZVosSRf0mdcVEWLqmHZ5oSSjUoo2qJjrb7XIzd+6S
-	 zUWeh1fAORkX6/k+UV64/KbD6w+po2bRPFhu8+uM4D4Cj49K+Vkxxtwo+cZaGkIwDP
-	 cz2jGCUApMh2wGpU+1p1wyDOTx4fVBEWcsybKN8dHdyuEsu3c/qdwnsWOdC1yBPQ5G
-	 +pYQxwQVTcxfFHmlku76oDd58J3L8yS6NlM6ggjJKoSZ7Sja0hAWMqFpqtBSUQVagD
-	 5vQ//Lecul/4A==
-Date: Thu, 3 Dec 2026 16:18:33 +0000
-From: Lee Jones <lee@kernel.org>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
-Cc: John Crispin <john@phrozen.org>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org, lei.dong@airoha.com,
-	Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org,
-	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com,
-	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-Subject: Re: [PATCH 2/3] mfd: add Airoha GPIO system controller driver
-Message-ID: <20261203161833.GL98551@kernel.org>
-References: <20261201194434.3132187-1-john@phrozen.org>
- <20261201194434.3132187-3-john@phrozen.org>
- <axErH3IMK3iNrQt9@monoceros>
+	b=gug3hevnkN6kQlaVS96RdQvckliEo5WY7MgNIuTzx1KB3yB+rVlTbImzUjM10EbB6
+	 7zgMvitzd8vHTIv5E1Pyw1tJRozgJ/9/GAbIZVjht/ab9hlzqvgcSLwpIyUfwV3XQp
+	 oW3sONpakjucMiQ5jNRpbnJiImDRPeBy+2E6L183narz0RQJX6y3bO7cdWc8vFtLmS
+	 MJTmvTOnCrkTsXOKZ1p0H4iK4N2P2VMShdUAyNNn5kc8iC6Tk0xxwTVtQk3HrSNZS4
+	 0rfuPwQwJ/H2M8kole6k5inoxEnByfd3x5iU+ljNZqzXGgd4ZF7jdLVSnAzpG7zZ/+
+	 g7xZOG6z7Ir8w==
+Date: Thu, 3 Dec 2026 18:06:48 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: dongxuyang@eswincomputing.com
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	ben-linux@fluff.org, ben.dooks@codethink.co.uk, linux-pwm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, p.zabel@pengutronix.de, 
+	daniel.lezcano@kernel.org, tglx@kernel.org, ningyu@eswincomputing.com, 
+	linmin@eswincomputing.com, xuxiang@eswincomputing.com, wangguosheng@eswincomputing.com, 
+	pinkesh.vaghela@einfochips.com
+Subject: Re: [PATCH v14 0/5] Update designware pwm driver
+Message-ID: <axGhJdm_G2F2m-7E@monoceros>
+References: <20260730111425.1680-1-dongxuyang@eswincomputing.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -67,27 +60,48 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="olcgk7ilalkzlalu"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axErH3IMK3iNrQt9@monoceros>
+In-Reply-To: <20260730111425.1680-1-dongxuyang@eswincomputing.com>
 
-On Thu, 03 Dec 2026, Uwe Kleine-König wrote:
 
-> Hello,
-> 
-> On Tue, Dec 01, 2026 at 08:44:33PM +0100, John Crispin wrote:
-> > +#include <linux/array_size.h>
-> > +#include <linux/mfd/core.h>
-> > +#include <linux/mod_devicetable.h>
-> > +#include <linux/module.h>
-> > +#include <linux/platform_device.h>
-> 
-> Please don't include <linux/mod_devicetable.h>. I work on removing that
-> header and <linux/platform_device.h> already gives you of_devcie_id, so
-> you can just drop it without the need for a replacement.
+--olcgk7ilalkzlalu
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v14 0/5] Update designware pwm driver
+MIME-Version: 1.0
 
-Note that, for one reason or another, the original patch is not in my inbox.
+Hello,
 
--- 
-Lee Jones
+On Thu, Jul 30, 2026 at 07:14:25PM +0800, dongxuyang@eswincomputing.com wrote:
+> Xuyang Dong (5):
+>   dt-bindings: pwm: dwc: Document optional resets property
+>   dt-bindings: pwm: dwc: Add eswin compatible
+>   pwm: dwc: add of/platform support
+>   dt-bindings: timer: dwc: Update resets property items
+>   clocksource: dw_apb_timer: Use reset array API to handle all resets
+
+Patches 1-3 are related to PWM and patches 4 and 5 about clocksource.
+Are these orthogonal sets, i.e. can patches 4 and 5 go via clocksource
+independant of the first three patches; or is there a dependency?
+
+Best regards
+Uwe
+
+--olcgk7ilalkzlalu
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRoaQACgkQj4D7WH0S
+/k6oWgf/f+3FMeHG+oFyQ2vAkRbQHK6rAhH31gaBFCLCRx16QUe1HiJ9Xmpcz7yi
+3b4KIbImLE8VgkYamB1ZgBvXXmDkBsi/PlUPvYzYDAJZyae5Pq8ON1kY2NvUn7SJ
+OIWEodRRWmXb48txT8XaeB/0TsHZRlxZCYBROBllV5BgCRg2+uZFSvJIGUXQn8xE
+9ArxbQLEenQ+Ndqi6z94i3U9vIT6nbWcw2+Od4ZwAQHAn3ZC+gJvbF8O6cvX7E1O
+xAFJSqEQ22wGoGqHuxcujkI3P5GHi8fmfbRTwtm9CdUEVIWg+v1OOlQ8iOJxyWYq
+fHB3b1cJSCpu9PlLX37e7KG7Epl62w==
+=PwnY
+-----END PGP SIGNATURE-----
+
+--olcgk7ilalkzlalu--
