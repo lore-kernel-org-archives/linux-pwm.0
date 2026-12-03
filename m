@@ -1,89 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294373;
-	b=ajvdIfLpRBRVDmApPPbplwquVHL3RsqJYpE5P+PpnydKT8/xZAgHHHdVJoiYLLUCQ8SH
-	 NYceKekqjg15WhAoGAEREqxILePd1CXVhQAul+0ZzVSKWMv9AjdNjHDJuiRbcac59m46w
-	 IGZeoykR91twbPuGIiXd0jqygvl972ckyR43kcTvvicwj2N2Ut3a4RmQEQV3tEyHukPV+
-	 oLsOBPg2z/0uQHxQVBYJzdSnnTwq5XeBsXHD7TlZZUp3GTy7mPsNNYKEiiaqPilj3Q8ke
-	 Pa/IoKyn9drNo6nFJ/XK+ze99DrFn+IGaSPd+r2ja8ozk8tcK7mH0IPF2wMobIIQaFQ==
+	t=1796294586;
+	b=xZi46mMXW3RmagybHtUubheqYU6gQ8cl0xFdDQdxshXf+29nTzXkbsQeJSndo+7L+Yqp
+	 x0FPvC8yoHVMztha6FdOQPe/XcMos2pv/8zEjvQnvKuWSIXppYahNCWYs9k9IyuYdnU3m
+	 jIF5WP9bCaXdds2rDoWmleH2KJ3IpsW28TUn6okqSW4uZReBMQYCtpxEWPUFlFPfi6bkB
+	 Y+nxxfFBIfn9d0dtwSzPFcVxEOOH4SFWoxu8yPUgRUw1T67hfah1gUWMzkkIl16nW/nRn
+	 kx2E5+dBVM+dV3QjeiOPxwO04DyTvcqXMGtKyvrMu2CnBz2ghSrSJZlbiQqtipHdI2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294586;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
-	b=IZUf69mvBkc7EzXJgNw2MvfIhWBn/CH9vm00mswy4fp1ZJX8pSXiVll/T8YB4gVaC7hD
-	 nGnzoHGGJW6RsUUoKvCxo4B+DNtCbNYg4OWN/UOntQUb7OO7+Sx7EnAsvWhkBlgGCvhql
-	 eiFfW/h6yc65C2Xt2jF5/Jie6jybR7yAwsLh6m/CVDrOp6uWZydsP0+IJYnxk6AqdjSpQ
-	 Cc4atd1BJaI/Nw4i+hEu0orDBRgKmV/QimTidUEHZs9JgKZ0e/dVjXB7r9AiPBAphy4mc
-	 0rHpRRh80VCnoTUuQGaW7UCKnS1dQ59ewJ5J04mqO5faJsRMskmAg1Kgw2mZzH2cd7g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
+	b=NIMy55UPg+nnqe7YScmLOqFewx+DNrrjOCgCNdftAgCfaJ8qo9CkW9U3HLJphd3/hVyl
+	 qKfhwgzZDp6Ds0a2Bztb8nXGq/cv9ZPUN5rTwZxCYbuafZb0kT45QmpJs3uH22W2qhgoK
+	 Fopcbp+CQddfgxxpWP4dII830il/vDPPFMCx6VVh2taC2YhcFFLJjMDVWf4PkjCdi9PqY
+	 1HlrYR76aHcKjgpo1Y85vTjgxcnsAB4tBzTVzyPTtLWHZJmQNnroT9zSk8YaxEmdO1iLv
+	 2UGVZBSXaT8lRD4h12EGuwVfGfX0ICbwPZyr543Be75bYb2Xr5/JKT6ZBfnS+n2A2jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8TJl3J+;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450BE606A684
-	for <linux-pwm@vger.kernel.org>; Thu,  3 Dec 2026 10:39:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450BE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B314606A322
+	for <linux-pwm@vger.kernel.org>; Thu,  3 Dec 2026 10:43:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B314606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UPdCmt8q
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so78052855e9.2
-        for <linux-pwm@vger.kernel.org>; Thu, 03 Dec 2026 02:39:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8TJl3J+
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b413997581so9628353a91.2
+        for <linux-pwm@vger.kernel.org>; Thu, 03 Dec 2026 02:43:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796294372; x=1796899172; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
-        b=UPdCmt8qWTlXQxga3nL946HenpdpJCnMFhxOfDrG57FygItaEMHh+YWoJRp2n5c+NC
-         pEl3ZpPBpCoec3wBBkF3cVxrmD4YYX9WMeOm8TwAxRszJnN+S4cFgSLVKPh2dsjNasVm
-         zjL624ea6/LuoUB/Po12kZgmoFXpzZN4vDUP9KQa4gteC41hV6HY4si4bha7GsMT5M8s
-         5lu5F2/hW2jfAo8D9f5aRJMNYMDt+XNxcviVwDlJNpTg7+V3rW1QRlXJIGrapjVZn6Gp
-         EfhEGJ2BW9we1jTFvlN3CiQMIEJnuzLbVTGbEtpzJNxzys3ZFiQlycCg/z9grX0FHtyS
-         u9zw==
+        d=gmail.com; s=20260707; t=1796294585; x=1796899385; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
+        b=P8TJl3J+fBc+u02G/ZVthbNv0P8UPlQrsujQ8HOwgwxC8Kt6aTQ5mZA3ruDCQlh6Wk
+         SD5S3X2fRgTZGaH0PDQqC6bt1Ry+/9eJX7uygJSUqi+kLbMy8Rgl3siO+uIRG/DfTgU6
+         h/iT/PYTXvHTW0MsgmBxsbSe178mHKhQTTIm7MADxSxlDvA8xiczuVE/C6zGNJnUaHu3
+         yzoKR+9fkhuGtkP1lyq2zpNpfydMs3JxSxQEbog7Aqm0QgvcuawmFC5XrU8nQ5JXbTDM
+         NmFpv74tQar5UOyCp10ByMOmEHkTymDIMjqfOS0w88iQf4psEuPUw4TaBYtfFKBynwqR
+         7B9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294372; x=1796899172;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rL8i6f9DVZ4DOqTx7LGohGWOjHb8gB3K7zSvbcVRknA=;
-        b=Xpf5vaR09Felg8u4VzTtG/4X0rYh8jwRPl3Y56MVisyLtz9ldmfDGe7Wu2Be8YoS5i
-         kvJEvisUms5KA8Yd24n5eimxuW4AOc4qSoCNHhvLv1iTSS/qyr3UBNYaDZVeRI3bZDZn
-         8HUfWCa/iej5I7Yw537yfUIwuJlBaD/nCdefsVqwd5KAgl1Jj+xcmDPwtLVyyRLj9PiB
-         mrErvT6KGmj9ptnxQmpV/NKo0zfduEB2slP6pk7SkHbE0/ejL7wQ40m9t1pVUC/SXstv
-         Q8PbHjPnymmvK8OWmuTHJiYlJwWl9i+Jjo1Up9G4BFvS4fZOumN15XWxsB0zDVlelrMf
-         5geg==
-X-Forwarded-Encrypted: i=1; AL+hErEpyocT6IWzioXdeprd8ba3gkRqJeGzli3tmYjm/qX9pocDpb6E4nbF93GWaC+rLkFedOnZVlnjKyI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DFqw2mC+BP2NwbeiKl+9nt3TfB/Ww3Jc41yiIKgzAc/1eU+JI
-	H/C0ZcnDgS5vQYLkevZ4KkX39wecuQxmrGhwILWYwJWISufSsZgE8DZTJYkj7zCJ51o=
-X-Gm-Gg: AZFdTZfqzM4e3LKql1SmEhloI5+9QIOSgq5bLO8rBGff3V8hAfa48qaozp2tHEruvtq
-	r6AXQjWWtY3tVQ4x1zdTOdLNcMbv2PHStpn4G3oMp9IxMV/cMj3cRhkjwDxFfWbL1HH+lPQp5yH
-	OdcUdgmISzkxEVsyTH4ePzmFx/Jbna16EE3gt7QFGN/drQRx7I5DPVgqq3p8QktmziFqkKoShaw
-	CHGbTi2d/tXgNT69t2cTO3hC3qt2k6JuLDpSKib2NR3uSpOTxJVpM1D0Pkjm7mem5nyTeYQD7As
-	Tj7cTA/aOssW/jngWXfyMAWMBHKzPqD/3NgucaPlKmQwKy7gdcVI+XuCeGkIuYDJWo8jkipT+d/
-	VBBFwrCI7setIYaQDBM1yutIECOEu8dxYajYBPlefE7bN28goTeqmL9jKgHcEIZSlwB/ekIoyZ/
-	sklyQlTeA8/OJ7KVa4Qpyh80eDefZkTh9iGPtePok179rxHxJpGd75g03YMtdRPnvFaqsSCDSYg
-	h32XzZiYND84tbJYZdFf70nWyG92e52WLJrOXaZHT2PWRoVfDFxDV46JjHLzweFPPXR7yyWh0G/
-	nQIu5NvcQ6EqWtougIb8fR6G1YRUPsX9spaZyZlhDVka1PskNKtV+AUgzyZTiZoX8tSOx5EfVzp
-	ONKp+tpiX
-X-Received: by 2002:a05:600c:5246:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bb887fe892mr892634395e9.7.1796294371548;
-        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0066657sm52104925e9.11.2026.12.03.02.39.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:39:31 -0800 (PST)
-Message-ID: <87f9f71a-97f5-4d3d-8e90-c1ac8f579a74@linaro.org>
-Date: Thu, 3 Dec 2026 11:39:29 +0100
+        d=1e100.net; s=20260707; t=1796294585; x=1796899385;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
+        b=GseCIzPE0VAAmp26h7Cg8cetu1wS+DE9Cxokiva3QcueeK11Kt7iObI1wcqdhW1Wh0
+         4yQSa85Hqy5tjQy9JCCWiD3+Xc4tBDDuxgJmIQOLFMiXaQxD1aTJwLZYPsFm1F8TvWi9
+         fygyP4bSgIby1+WW0g0bpymNyHJ4pFbweqKIXOcw2NvrEQEsHFnDOSj1Pj6z6PL2Xq3G
+         /6csuLVAUMxfAB3KH4P/PMu5B37nUyzp/o7SiPjwYR0VQYy0hNnslxmcFkryqGqjIZ7z
+         n/fw+yBTxJuMD9U4FwFdXxd7hZMGoZBHfCBqdcHAALoSCKrBdN9wldnVkaJdz2Zpf+zG
+         voDA==
+X-Forwarded-Encrypted: i=1; AL+hErGQwAtkTiQ2RmocUjZ1Qa+amKIIH1SNUEFJxCu1f8IdjZgmqMaKjCBW5ChjbqL06MQNJ6pgP+aB/Pk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/sMrlFimwxOsUuRD1a10cPp3OqGma5nEXxujsD20D3Ii+vSTfw
+	aJN6EHYVjjdquTXKMq41GZSRxYtyNpOvuf3Liqf4AhouyIWfoFBE/VOj
+X-Gm-Gg: AZFdTZdHSu6QUzLwMoZwlmNsxLIHEbSsJJL65f1T9NwJKhB9hDNqte66dQPVeSX2pZx
+	XI8llPVqTQUBaSWuAVXwMYYebSuwONKRmT+ZJN4OaYhedVKAjCkR7kUMUpiH5YqbS5HO5AuzwEA
+	MSgR3c9f552OWXo9ghxSmEnNUQA0T5uGphZgNMs6kK+rxbpFbpw13uGARwhQ4MjBTqqKsRxhtjd
+	iQ6NN96310qNYiTanWfnlRqAbZmIgVanlSbCG4nvlmrDMUSovSZ5Ub4svsrhYvpBDsl6C/O/6pe
+	Y9UeWFpdqjtzyWbwdc4sT5lQMBTwfCibusCLxfOUtUvewxgg3phcHKAlFksN9Mp+5d28WW3mCm2
+	keh1aim4VqrOrGWi0aI5C1mrxLvja++xdqG3cNBoUb4hGwHqgnsCVgI6lhX1d4H693kRP66dxNS
+	djLqQ87Idg8JUWCLvpRqg+lQpb10bZuFN6RtP6W3Ihvow3QPi1v98imFpiNhB73YjB2BBksLoTa
+	hiF0cUaF/z7pKhmKUvSlWeUwfXgtDTNN/AIY5iZcxGIi2aPEeJqlkOC9LpsXIxSYRWQTF7piJCW
+	2ttfIRIEgt8i2AYwHRz0pPBBSEz3Q5ON7iRPd6idOanTVM84Q/uBc8cyPfc=
+X-Received: by 2002:a17:90b:2f8f:b0:3b0:ad59:7199 with SMTP id 98e67ed59e1d1-3b41c942629mr39418768a91.32.1796294585322;
+        Thu, 03 Dec 2026 02:43:05 -0800 (PST)
+Received: from ysq-QiTianM428-A376 ([111.201.209.250])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7649b90sm3723709a91.4.2026.12.03.02.42.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:43:04 -0800 (PST)
+From: Franklin-Qi <yusq77@gmail.com>
+To: Michal Wilczynski <m.wilczynski@samsung.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-pwm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org,
+	Franklin-Qi <yusq77@gmail.com>
+Subject: [PATCH] rust: pwm: remove unsound Device::chip helper
+Date: Thu,  3 Dec 2026 18:42:41 +0800
+Message-ID: <20261203104241.101453-1-yusq77@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -93,100 +110,45 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 12/20] drm/panel: td043mtea1: Attach DT backlight
-To: "H. Nikolaus Schaller" <hns@goldelico.com>,
- Linus Walleij <linus.walleij@linaro.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Pavel Machek <pavel@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
- Russell King <linux@armlinux.org.uk>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- Helge Deller <deller@gmx.de>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, Peter Ujfalusi <peter.ujfalusi@gmail.com>,
- Jarkko Nikula <jarkko.nikula@bitmer.com>
-Cc: Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
- linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, linux-sound@vger.kernel.org,
- linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pwm@vger.kernel.org, linux-fbdev@vger.kernel.org,
- letux-kernel@openphoenux.org, kernel@pyra-handheld.com
-References: <cover.1795505160.git.hns@goldelico.com>
- <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <163581590b662ebc7a12ccac3cc191b9a3ed4240.1795505160.git.hns@goldelico.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/24/26 08:25, H. Nikolaus Schaller wrote:
-> Connect the TPO TD043MTEA1 DRM panel to its backlight described in
-> Device Tree by calling drm_panel_of_backlight() during probe. Without
-> this association, the panel does not control the DT backlight.
-> 
-> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
-> ---
-> 
-> Notes:
->      Changes against V1:
->      - Explain the DT backlight lookup performed by drm_panel_of_backlight().
->        Commit-message review assisted by ChatGPT; code unchanged.
-> 
->   drivers/gpu/drm/panel/panel-tpo-td043mtea1.c | 4 ++++
->   1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
-> index b18af526b54c5..cb2fa393591c8 100644
-> --- a/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
-> +++ b/drivers/gpu/drm/panel/panel-tpo-td043mtea1.c
-> @@ -450,6 +450,10 @@ static int td043mtea1_probe(struct spi_device *spi)
->   		return ret;
->   	}
->   
-> +	ret = drm_panel_of_backlight(&lcd->panel);
-> +	if (ret)
-> +		return ret;
-> +
->   	ret = sysfs_create_group(&spi->dev.kobj, &td043mtea1_attr_group);
->   	if (ret < 0) {
->   		dev_err(&spi->dev, "failed to create sysfs files\n");
+Device::chip::<T>() is a safe API that forges &Chip<T> for an
+arbitrary PwmOps type, after which Chip::drvdata() reinterprets the
+chip private allocation as &T. Callers can therefore type-confuse
+drvdata from safe Rust; with a larger forged T this is a slab
+out-of-bounds read under KASAN.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+PwmOps callbacks already receive a correctly typed &Chip<Self>, and
+there are no in-tree callers of Device::chip. Remove the helper.
 
-Thanks,
-Neil
+Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
+Cc: stable@vger.kernel.org
+Closes: https://github.com/Rust-for-Linux/linux/issues/1274
+
+Signed-off-by: Franklin-Qi <yusq77@gmail.com>
+---
+ rust/kernel/pwm.rs | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/rust/kernel/pwm.rs b/rust/kernel/pwm.rs
+index 8aa47304bec3..4cb5a15d0d8e 100644
+--- a/rust/kernel/pwm.rs
++++ b/rust/kernel/pwm.rs
+@@ -101,14 +101,6 @@ pub fn hwpwm(&self) -> u32 {
+         unsafe { (*self.as_raw()).hwpwm }
+     }
+ 
+-    /// Gets a reference to the parent `Chip` that this device belongs to.
+-    pub fn chip<T: PwmOps>(&self) -> &Chip<T> {
+-        // SAFETY: `self.as_raw()` provides a valid pointer. (*self.as_raw()).chip
+-        // is assumed to be a valid pointer to `pwm_chip` managed by the kernel.
+-        // Chip::from_raw's safety conditions must be met.
+-        unsafe { Chip::<T>::from_raw((*self.as_raw()).chip) }
+-    }
+-
+     /// Gets the label for this PWM device, if any.
+     pub fn label(&self) -> Option<&CStr> {
+         // SAFETY: self.as_raw() provides a valid pointer.
+-- 
+2.55.0
+
