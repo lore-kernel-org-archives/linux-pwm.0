@@ -1,58 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294859;
-	b=KBXoMnw3tm2bGHdC7AaiQF4aJXZaDIwvYq3VAW5ATaLgI3mMOT0nTslRkDuIUcnYK/FR
-	 t4kPsDGivDDmVo3s9NVpKzGGDZ3mFPesMXStbk4ARlBI9hh5TNRybo+80tXSc83Mo3hht
-	 rqKiTZTstq4z2fsb1n+ACORxlItvW/gvoK3OcrueGY2t/go5TO3bH94GeWod5FwuTiYTV
-	 glkCf7y4azEx42Sai74hMKQUEj/qx4j5GnZca8HkcOOv+1qJogc+oFCdaBjrIn1sNxgx0
-	 z18MzWEPOedSYs0SwbRfYVNnvzXpHYDpBvZ4J9HzbylsdspiWa0e4GY1lFHUzBs5p0Q==
+	t=1796304775;
+	b=Iu5aGkV+BsarQXnDAETEMPH6SYJBtsljSTpDajfrgx3X44bfvTQJu4fj7T9xEcLRYicD
+	 SKZWM7/1UGwmBM82CoLC9E1DwIP1L8jNH/D0rVNZe5pM+2laaL4CmsXG985yEjl46+vbi
+	 3d9bqfG/rwFBB/dGDilmJ4lgzC/BHIX4j5NTRAnmNTYamYqhrAWD61eadPyqGmebfo8ZR
+	 jIvJEnyhAAFO2eJFIQYYExsWeGm7s5fV3c4jX/KJvHprd+dI76R1KYrM+C4OyqrmoTuNk
+	 JRh3Ka65uDqcEMpMEkg7jKf22KqhY1+AsNbGG5unr7DNtnqWvZNY8SQb23FFekIl2Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304775;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
-	b=T3Z0EqWivDsNGc3L1XUUaTW6SAOJWaqd+0XbvLZjNxKlIBxNBD106H9KrxdfqAD7gKUF
-	 KU6K8LQejE3U3esrQkawelMe/xGkXHg5xbAhDfUCnUdjoiAfUascXsyB5sDl9D2Rh6XgO
-	 H3v39kPjrrR4hBZOdXyo2dhviuHfGdnIF9U/4IzftZavM9X7/CfLgIvlgqE273h6cV0xb
-	 nyrex0vE7O2Jdtp2mbQA6tDdF54OLhrJBtVHRxcCT5TBvaVoGf4cRogtSP642rsyTV4aB
-	 U77MDqh4XqQYN9sSStWt4TiNNOjHCpeOdjIt3W8hmVP1SnqfmBuLa++jXqnOb2BRgBg==
+	bh=VqexzPnoqulfHq3we72Y0pSPltc4LLxzj2wPCg9HUp0=;
+	b=wVt/6E9JA3TiCC4JrN/c4kZA3Ni+N+TlJhbh+kHzvI0bqa3u4mIMYx83C2tNX7NyyNIg
+	 fNnM+RYQxXvHNRJP6YrikH4LCMv0Btn6ctcVgXrUo7vFDXQfIAXYrCJ964WAhnfF6s5MP
+	 Tm9iD/kalq5y+0EdILRD9DQ2IP9yaNx+xLbDa659e81T+4A8QrqelhWA1Fx9eVOLVoj+L
+	 ox0fKdOCXl1iipMYBvh5Z78obXCzeqVnoRaHoNS7MQT8ioB7Dgw5HNjEEhc/itZiJOE6/
+	 tKXcYiPTJJ3W+ABkYnDDqPO0/gTb282i8NR9qPL422J0ewTXupGG07pw+QwNlFpwmIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lI/LK9Dg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bjd+F9bm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7645F606A32C;
-	Thu,  3 Dec 2026 10:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5B171606A330;
+	Thu,  3 Dec 2026 13:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI/LK9Dg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 752D91F00896;
-	Thu,  3 Dec 2026 10:47:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bjd+F9bm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 437911F000C1;
+	Thu,  3 Dec 2026 13:32:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294859;
-	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
+	s=k20260515; t=1796304775;
+	bh=VqexzPnoqulfHq3we72Y0pSPltc4LLxzj2wPCg9HUp0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lI/LK9DgymiIgrHUY71eajbZ+tv5TAtmlL6ti8c2rEq/IfzZ7q/aQY/3wxWZemkxC
-	 IjLk4bI5Oq9n88gd9jSHjxJlr0jNmFrU5iVCsqgn+NKfQDrMgdebRRXHo9BL9IkVy5
-	 dkTn7fRTlQUvRbM5ggNyMMfPeCmh0opozNXtn1L+Pc/2avB0uFLlCVSKDXL8jEN5k/
-	 NI/HD6WVWwtoSRwtJIgVVh9cTSbq+zrHiC/rf0vwC8i2v79vgQCNIp3EYQBwyCQSPX
-	 ZRQfhi0mfIFVM+JracZWuiq74dtrlK8znKQc09cUiUr6GFlxA1ZYmJNLl6gScEI8Us
-	 GX04e3jV0CN8Q==
-Date: Thu, 3 Dec 2026 11:47:36 +0100
+	b=Bjd+F9bmN6Xxa4wgyak9jrLEcvgvuebkkOU96weogOmZbeYH5PtC/TCkpfTLHi1hA
+	 QMwQWOzoiZChNcC/rwArIkud4e3gIgUgzgpzYcedtSRRwUGl2ZI6/zT/U3XhfNvY94
+	 SXRhI+Q4A4F1eZEssmyNTAh/S+H89vYtKPOavQVLZhwRSyif4iONN1nuTHUWhPzYJ3
+	 DSM93tq2T36JD8foKPNL+L05+Ih+vNUEYdO9O5Ddvrv1JBYf7hhCMmNBuPtIXvK8ZG
+	 NcTsm/VTxHIC6wF+cB9MMbgm51GXH2alPlfCdiK8XlygvKfL1d9UyUgotedER1W/Px
+	 SMOwy2PTDQQlg==
+Date: Thu, 3 Dec 2026 14:32:51 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>, 
-	devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org, 
-	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com, 
-	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
-Message-ID: <axE-SRESi4pZFykp@monoceros>
-References: <20261201194434.3132187-1-john@phrozen.org>
- <20261201194434.3132187-4-john@phrozen.org>
+To: Angelo Dureghello <adureghello@baylibre.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
+	linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
+Subject: Re: [PATCH 2/2] drivers: pwm: add mcf54415 mcPWM support
+Message-ID: <axFJHCoOAZN0EaH0@monoceros>
+References: <20261005-wip-bl-stmark2-pwm-v1-0-168b9dc653f2@baylibre.com>
+ <20261005-wip-bl-stmark2-pwm-v1-2-168b9dc653f2@baylibre.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -63,312 +58,790 @@ List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gsqawekepdgi3ae6"
+	protocol="application/pgp-signature"; boundary="festxwceb6xoebyw"
 Content-Disposition: inline
-In-Reply-To: <20261201194434.3132187-4-john@phrozen.org>
+In-Reply-To: <20261005-wip-bl-stmark2-pwm-v1-2-168b9dc653f2@baylibre.com>
 
 
---gsqawekepdgi3ae6
+--festxwceb6xoebyw
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
+Subject: Re: [PATCH 2/2] drivers: pwm: add mcf54415 mcPWM support
 MIME-Version: 1.0
 
-Hello John,
+Hey Angelo,
 
-On Tue, Dec 01, 2026 at 08:44:34PM +0100, John Crispin wrote:
-> The AN7589 flash map has a 4 bit set-id per channel instead of 3, and
-> the channel enable moves out of the map word into a separate register
-> at 0xe0, one bit per channel.
+On Mon, Oct 05, 2026 at 12:06:24PM +0200, Angelo Dureghello wrote:
+> From: Angelo Dureghello <adureghello@baylibre.com>
 >=20
-> Describe both layouts in match data. A SoC with an enable register uses
-> it in place of the enable bit of the map word. That register holds 32
-> channels, so the channel count moves into the match data as well: 32
-> for the AN7589, 33 for the EN7581 as before.
+> Add initial basic mcf54415 mcPWM (motor control PWM) support, to be
+> used with mcf54415/6/7/8 NXP SoCs.
 >=20
-> The AN7589 PWM controller has no device tree node of its own. The GPIO
-> system controller MFD driver registers it as a cell. Match the cell by
-> name and use the device tree node of the parent, which is the PWM
-> provider.
-
-Why do we have this difference? And why is the PWM's parent device the
-PWM provider?
-
-> Signed-off-by: John Crispin <john@phrozen.org>
+> Signed-off-by: Angelo Dureghello <adureghello@baylibre.com>
 > ---
->  drivers/pwm/pwm-airoha.c | 116 +++++++++++++++++++++++++++++++++++----
->  1 file changed, 104 insertions(+), 12 deletions(-)
+>  drivers/pwm/Kconfig   |  11 +
+>  drivers/pwm/Makefile  |   1 +
+>  drivers/pwm/pwm-mcf.c | 646 ++++++++++++++++++++++++++++++++++++++++++++=
+++++++
+>  3 files changed, 658 insertions(+)
 >=20
-> diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
-> index 0cf6b011520a..14f8948dc6ea 100644
-> --- a/drivers/pwm/pwm-airoha.c
-> +++ b/drivers/pwm/pwm-airoha.c
-> @@ -23,6 +23,7 @@
->  #include <linux/mfd/syscon.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
-> +#include <linux/property.h>
->  #include <linux/pwm.h>
->  #include <linux/regmap.h>
->  #include <linux/types.h>
-> @@ -53,6 +54,7 @@
->  #define AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(_n) (4 * (_n))
->  #define AIROHA_PWM_GPIO_FLASH_EN		BIT(3)
->  #define AIROHA_PWM_GPIO_FLASH_SET_ID		GENMASK(2, 0)
-> +#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE	GENMASK(3, 0)
-
-What is bit 3 for en7581? If it's reserved and reads as zero, you can
-set it to GENMASK(3, 0) unconditionally.
-
->  /* Register map is equal to GPIO flash map */
->  #define AIROHA_PWM_REG_SIPO_FLASH_MAP(_n)	(0x0054 + (4 * (_n)))
-> @@ -61,6 +63,8 @@
->  #define AIROHA_PWM_REG_CYCLE_CFG_SHIFT(_n)	(8 * (_n))
->  #define AIROHA_PWM_WAVE_GEN_CYCLE		GENMASK(7, 0)
+> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+> index 729776086879..ddb98bec33d3 100644
+> --- a/drivers/pwm/Kconfig
+> +++ b/drivers/pwm/Kconfig
+> @@ -486,6 +486,17 @@ config PWM_MC33XS2410
+>  	  To compile this driver as a module, choose M here: the module
+>  	  will be called pwm-mc33xs2410.
 > =20
-> +#define AIROHA_PWM_REG_GPIO_FLASH_EN		0x00e0
+> +config PWM_MCF
+> +	tristate "NXP ColdFire mcPWM support"
+> +	depends on M5441x || COMPILE_TEST
+> +	select REGMAP_MMIO
+> +	help
+> +	   NXP ColdFire mcPWM (motor control PWM) support. This module is
+> +	   available in the mcf5441x CPU family,
 > +
->  /* GPIO/SIPO flash map handles 8 pins in one register */
->  #define AIROHA_PWM_PINS_PER_FLASH_MAP		8
->  /* Cycle(Period) registers handles 4 generators in one 32-bit register */
-> @@ -78,6 +82,14 @@
->  #define AIROHA_PWM_NUM_GPIO			16
->  #define AIROHA_PWM_NUM_SIPO			17
->  #define AIROHA_PWM_MAX_CHANNELS			(AIROHA_PWM_NUM_GPIO + AIROHA_PWM_NUM_=
-SIPO)
-> +#define AN7589_PWM_NUM_CHANNELS			BITS_PER_TYPE(u32)
+> +	   To compile this driver as a module, choose M here: the module
+> +	   will be called pwm-mcf.
 > +
-> +struct airoha_pwm_soc_data {
-> +	unsigned int npwm;
-> +	u32 flash_set_id_mask;
-> +	u32 flash_en_mask;
-> +	u32 flash_en_reg;
+>  config PWM_MEDIATEK
+>  	tristate "MediaTek PWM support"
+>  	depends on ARCH_MEDIATEK || RALINK || COMPILE_TEST
+> diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+> index 5630a521a7cf..471c29e25255 100644
+> --- a/drivers/pwm/Makefile
+> +++ b/drivers/pwm/Makefile
+> @@ -42,6 +42,7 @@ obj-$(CONFIG_PWM_LPSS_PCI)	+=3D pwm-lpss-pci.o
+>  obj-$(CONFIG_PWM_LPSS_PLATFORM)	+=3D pwm-lpss-platform.o
+>  obj-$(CONFIG_PWM_MAX7360)	+=3D pwm-max7360.o
+>  obj-$(CONFIG_PWM_MC33XS2410)	+=3D pwm-mc33xs2410.o
+> +obj-$(CONFIG_PWM_MCF)		+=3D pwm-mcf.o
+>  obj-$(CONFIG_PWM_MEDIATEK)	+=3D pwm-mediatek.o
+>  obj-$(CONFIG_PWM_MESON)		+=3D pwm-meson.o
+>  obj-$(CONFIG_PWM_MICROCHIP_CORE)	+=3D pwm-microchip-core.o
+> diff --git a/drivers/pwm/pwm-mcf.c b/drivers/pwm/pwm-mcf.c
+> new file mode 100644
+> index 000000000000..b1dec215ef64
+> --- /dev/null
+> +++ b/drivers/pwm/pwm-mcf.c
+> @@ -0,0 +1,646 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +// SPDX-FileCopyrightText: 2026 BayLibre, SAS.
+> +/*
+> + * Simple driver for mcPWM (Motor Control Pulse Width Modulation)
+> + * controller, available on ColdFire SoCs mcf54415/6/7/8.
+> + *
+> + * Reference Manual:
+> + * https://www.nxp.com/docs/en/reference-manual/MCF54418RM.pdf
+> + *
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/err.h>
+> +#include <linux/log2.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pwm.h>
+> +#include <linux/regmap.h>
+> +
+> +#define MCF_PWM_SUBMODS			0x04
+> +#define MCF_PWM_SUB_OFFS(n)		((n) * MCFPWM_SUB_SIZE)
+> +
+> +#define MCF_PWM_SM_CNT			0x00
+> +#define MCF_PWM_SM_INIT			0x02
+> +#define MCF_PWM_SM_CR2			0x04
+> +#define MCF_PWM_SM_CR2_IND		BIT(13)
+> +#define MCF_PWM_SM_CR1			0x06
+> +#define MCF_PWM_SM_CR1_FULL		BIT(10)
+> +#define MCF_PWM_SM_CR1_PRSC		GENMASK(6, 4)
+> +#define MCF_PWM_SM_VAL0			0x08
+> +#define MCF_PWM_SM_VAL1			0x0A
+> +#define MCF_PWM_SM_VAL2			0x0C
+> +#define MCF_PWM_SM_VAL3			0x0E
+> +#define MCF_PWM_SM_VAL4			0x10
+> +#define MCF_PWM_SM_VAL5			0x12
+> +#define MCF_PWM_SM_OCR			0x18
+> +#define MCF_PWM_SM_OCR_POL_A		BIT(10)
+> +#define MCF_PWM_SM_OCR_POL_B		BIT(9)
+> +#define MCF_PWM_SM_OCR_POL_X		BIT(8)
+> +#define MCF_PWM_SM_SR			0x1a
+> +#define MCF_PWM_SM_DISMAP		0x22
+> +
+> +#define MCF_PWM_OUTEN			0x140
+> +#define MCF_PWM_OUTEN_PWMA_EN		GENMASK(11, 8)
+> +#define MCF_PWM_MCR			0x148
+> +#define MCF_PWM_MCR_LDOK		GENMASK(3, 0)
+> +#define MCF_PWM_MCR_CLDOK		GENMASK(7, 4)
+> +#define MCF_PWM_MCR_RUN			GENMASK(11, 8)
+> +#define MCF_PWM_FSR			0x14e
+> +
+> +struct pwm_mcf {
+> +	struct regmap *map;
+> +	struct clk *clk;
+> +	unsigned long rate;
+> +	u64 period_ns_min;
+> +	u64 period_ns_max;
 > +};
-> =20
->  struct airoha_pwm_bucket {
->  	/* Concurrent access protected by PWM core */
-> @@ -88,6 +100,7 @@ struct airoha_pwm_bucket {
-> =20
->  struct airoha_pwm {
->  	struct regmap *regmap;
-> +	const struct airoha_pwm_soc_data *soc;
-> =20
->  	DECLARE_BITMAP(initialized, AIROHA_PWM_MAX_CHANNELS);
-> =20
-> @@ -417,9 +430,52 @@ static int airoha_pwm_sipo_init(struct airoha_pwm *p=
-c)
->  			       AIROHA_PWM_SERIAL_GPIO_FLASH_MODE);
->  }
-> =20
-> +static void airoha_pwm_flash_en_reg_get(struct airoha_pwm *pc,
-> +					unsigned int hwpwm, u32 shift,
-> +					u32 *addr, u32 *mask)
+> +
+> +struct pwm_mcf_waveform {
+> +	u8 enable;
+> +	u8 prescaler;
+> +	s16 init;
+> +	s16 val0;
+> +	s16 val1;
+> +	s16 val2;
+> +	s16 val3;
+> +	s16 val4;
+> +	s16 val5;
+> +};
+> +
+> +static const struct regmap_config pwm_mcf_regmap_config =3D {
+> +	.reg_bits =3D 16,
+> +	.val_bits =3D 16,
+> +	.reg_stride =3D 2,
+> +	.max_register =3D MCFPWM_SIZE, /* R.M. Table 34-4, PWM Memory Map */
+> +	.val_format_endian =3D REGMAP_ENDIAN_BIG,
+> +	.reg_format_endian =3D REGMAP_ENDIAN_BIG,
+> +};
+> +
+> +static inline struct pwm_mcf *pwm_mcf_from_chip(struct pwm_chip *chip)
 > +{
-> +	const struct airoha_pwm_soc_data *soc =3D pc->soc;
-> +
-> +	if (!soc->flash_en_reg) {
-
-This register selection is quite complicated already. Is it possible to
-set .flash_en_reg and .flash_en_mask for all device variants and drop
-the condition check here or simplify otherwise?
-
-> +		*mask =3D soc->flash_en_mask << shift;
-> +		return;
-> +	}
-> +
-> +	*addr =3D soc->flash_en_reg;
-> +	*mask =3D BIT(hwpwm);
+> +	return pwmchip_get_drvdata(chip);
 > +}
 > +
-> +static int airoha_pwm_flash_enable(struct airoha_pwm *pc, unsigned int h=
-wpwm,
-> +				   u32 addr, u32 shift, bool enable)
+> +static int pwm_mcf_regmap_read(struct regmap *map, int submod,
+> +			       unsigned int reg, unsigned int *val)
 > +{
-> +	u32 mask;
+> +	/* Avoid any global configuration register overwrite. */
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
 > +
-> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
-> +
-> +	return regmap_update_bits(pc->regmap, addr, mask, enable ? mask : 0);
+> +	return regmap_read(map, MCF_PWM_SUB_OFFS(submod) + reg, val);
 > +}
 > +
-> +static int airoha_pwm_flash_enabled(struct airoha_pwm *pc, unsigned int =
-hwpwm,
-> +				    u32 addr, u32 shift, bool *enabled)
+> +static int pwm_mcf_regmap_write(struct regmap *map, int submod,
+> +				unsigned int reg, unsigned int val)
 > +{
-> +	u32 mask, val;
-> +	int ret;
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
 > +
-> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
+> +	return regmap_write(map, MCF_PWM_SUB_OFFS(submod) + reg, val);
+> +}
 > +
-> +	ret =3D regmap_read(pc->regmap, addr, &val);
+> +static int pwm_mcf_regmap_set_bits(struct regmap *map, int submod,
+> +				   unsigned int reg, unsigned int bits)
+> +{
+> +	if (submod >=3D MCF_PWM_SUBMODS)
+> +		return -EINVAL;
+> +
+> +	return regmap_set_bits(map, MCF_PWM_SUB_OFFS(submod) + reg, bits);
+> +}
+> +
+> +#ifdef DEBUG
+> +static void pwm_mcf_dump_regs(struct pwm_chip *chip, struct pwm_device *=
+pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	unsigned int val, ch;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	dev_dbg(dev, "***** mcPWM register set       *****\n");
+> +	regmap_read(priv->map, MCF_PWM_MCR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_MCR:        %04x *****\n", val);
+> +	regmap_read(priv->map, MCF_PWM_FSR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_FSR:        %04x *****\n", val);
+> +	regmap_read(priv->map, MCF_PWM_OUTEN, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_OUTEN:      %04x *****\n", val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR1, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CR1(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR2, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CR2(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CNT, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_CNT(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_SR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_SR(%d):   %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_OCR, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_OCR(%d):  %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_INIT, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_INIT(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL0, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL0(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL1, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL1(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL2, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL2(%d): %04x *****\n", ch, val);
+> +	pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL3, &val);
+> +	dev_dbg(dev, "***** MCF_PWM_SM_VAL3(%d): %04x *****\n", ch, val);
+> +}
+> +#endif
+> +
+> +/*
+> + * From R.M. 34.3.21.
+> + * Considering a submodule n, setting the n-th LDOK bit, PWM_SMnCR1[PRSC=
+],
+> + * PWM_SMnINIT, and PWM_SMnVAL are loaded into a set of buffers.
+> + * The pulse width take effect at the next PWM reload if LDMOD is cleare=
+d, or
+> + * immediately if LDMOD is set.
+> + * As per R.M., any LDOK bit must be set only by reading it, checking if=
+ it is
+> + * zero, and then writing a logic one to it.
+> + */
+> +static int pwm_mcf_set_mcr_ldok(struct pwm_chip *chip, struct pwm_device=
+ *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	unsigned int val, bit;
+> +	int ch, ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	bit =3D FIELD_PREP(MCF_PWM_MCR_LDOK, BIT(ch));
+> +	ret =3D regmap_read_poll_timeout(priv->map, MCF_PWM_MCR, val,
+> +				       !(val & bit), 10, 1000);
 > +	if (ret)
 > +		return ret;
 > +
-> +	*enabled =3D !!(val & mask);
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR,
+> +			       FIELD_PREP(MCF_PWM_MCR_LDOK, BIT(ch)));
+> +}
+> +
+> +/*
+> + * Any LDOK PWM_MCF bit can be cleared manually setting respective CLDOK=
+ bit.
+> + */
+> +static int pwm_mcf_clear_mcr_ldok(struct pwm_chip *chip, struct pwm_devi=
+ce *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int val;
+> +
+> +	val =3D FIELD_PREP(MCF_PWM_MCR_CLDOK, BIT(pwm->hwpwm));
+> +
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR, val);
+> +}
+> +
+> +static int pwm_mcf_calc_prescaler(u64 period_ns, unsigned long *rate, u8=
+ *presc)
+> +{
+> +	u64 ticks =3D mul_u64_u32_div(period_ns, *rate, NSEC_PER_SEC);
+> +	u32 pmin =3D max(1U, DIV_ROUND_UP_ULL(ticks, 65535ULL));
+> +	u32 ps =3D roundup_pow_of_two(pmin);
+> +
+> +	*rate /=3D ps;
+> +	/* Register asks a 3 bit bitmask to reach 128 max. */
+> +	*presc =3D ilog2(ps);
 > +
 > +	return 0;
 > +}
 > +
->  static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
->  				       unsigned int hwpwm, int index)
->  {
-> +	u32 set_id_mask =3D pc->soc->flash_set_id_mask;
->  	unsigned int addr;
->  	u32 shift;
->  	int ret;
-> @@ -432,17 +488,15 @@ static int airoha_pwm_config_flash_map(struct airoh=
-a_pwm *pc,
->  		 * If we need to disable the PWM, we just put low the
->  		 * GPIO. No need to setup buckets.
->  		 */
-> -		return regmap_clear_bits(pc->regmap, addr,
-> -					 AIROHA_PWM_GPIO_FLASH_EN << shift);
-> +		return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, false);
->  	}
-> =20
-> -	ret =3D regmap_update_bits(pc->regmap, addr,
-> -				 AIROHA_PWM_GPIO_FLASH_SET_ID << shift,
-> -				 FIELD_PREP(AIROHA_PWM_GPIO_FLASH_SET_ID, index) << shift);
-> +	ret =3D regmap_update_bits(pc->regmap, addr, set_id_mask << shift,
-> +				 field_prep(set_id_mask, index) << shift);
->  	if (ret)
->  		return ret;
-> =20
-> -	return regmap_set_bits(pc->regmap, addr, AIROHA_PWM_GPIO_FLASH_EN << sh=
-ift);
-> +	return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, true);
->  }
-> =20
->  static int airoha_pwm_config(struct airoha_pwm *pc, struct pwm_device *p=
-wm,
-> @@ -552,17 +606,20 @@ static int airoha_pwm_get_state(struct pwm_chip *ch=
-ip, struct pwm_device *pwm,
-> =20
->  	airoha_pwm_get_flash_map_addr_and_shift(hwpwm, &addr, &shift);
-> =20
-> -	ret =3D regmap_read(pc->regmap, addr, &val);
-> +	ret =3D airoha_pwm_flash_enabled(pc, hwpwm, addr, shift, &state->enable=
-d);
->  	if (ret)
->  		return ret;
-> =20
-> -	state->enabled =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_EN, val >> shift);
->  	if (!state->enabled)
->  		return 0;
-> =20
-> +	ret =3D regmap_read(pc->regmap, addr, &val);
+> +static int pwm_mcf_enable(struct pwm_chip *chip, struct pwm_device *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	unsigned int ch;
+> +	int ret;
+> +
+> +	dev_dbg(pwmchip_parent(chip), "%s() enabling ch %d\n",
+> +		__func__, pwm->hwpwm);
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	/*
+> +	 * RUN specific submodule.
+> +	 * RM 34.5: initialize all registers and set the PWM_MCR[LDOK]
+> +	 * bit before setting the PWM_MCR[RUN] bit. We are here always after
+> +	 * apply, so LDOK bits has been always cleared before.
+> +	 */
+> +	ret =3D pwm_mcf_set_mcr_ldok(chip, pwm);
 > +	if (ret)
 > +		return ret;
 > +
->  	state->polarity =3D PWM_POLARITY_NORMAL;
-> =20
-> -	bucket =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_SET_ID, val >> shift);
-> +	bucket =3D field_get(pc->soc->flash_set_id_mask, val >> shift);
->  	return airoha_pwm_get_bucket(pc, bucket, &state->period,
->  				     &state->duty_cycle);
->  }
-> @@ -574,17 +631,30 @@ static const struct pwm_ops airoha_pwm_ops =3D {
-> =20
->  static int airoha_pwm_probe(struct platform_device *pdev)
->  {
-> +	const struct airoha_pwm_soc_data *soc;
-> +	const struct platform_device_id *id;
->  	struct device *dev =3D &pdev->dev;
->  	struct airoha_pwm *pc;
->  	struct pwm_chip *chip;
->  	int ret;
-> =20
-> -	chip =3D devm_pwmchip_alloc(dev, AIROHA_PWM_MAX_CHANNELS, sizeof(*pc));
-> +	id =3D platform_get_device_id(pdev);
-> +	if (id) {
-> +		soc =3D (const struct airoha_pwm_soc_data *)id->driver_data;
-> +		device_set_of_node_from_dev(dev, dev->parent);
-> +	} else {
-> +		soc =3D device_get_match_data(dev);
+> +	/* Remove high impedance now. */
+> +	ret =3D regmap_set_bits(priv->map, MCF_PWM_OUTEN,
+> +			      FIELD_PREP(MCF_PWM_OUTEN_PWMA_EN, BIT(ch)));
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_set_bits(priv->map, MCF_PWM_MCR,
+> +			       FIELD_PREP(MCF_PWM_MCR_RUN, BIT(ch)));
+> +}
+> +
+> +static int pwm_mcf_disable(struct pwm_chip *chip, struct pwm_device *pwm)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int ch, val, ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	/* STOP specific submodule. */
+> +	ret =3D regmap_clear_bits(priv->map, MCF_PWM_MCR,
+> +				FIELD_PREP(MCF_PWM_MCR_RUN, BIT(ch)));
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Set high impedance. */
+> +	val =3D FIELD_PREP(MCF_PWM_OUTEN_PWMA_EN, BIT(ch));
+> +	ret =3D regmap_clear_bits(priv->map, MCF_PWM_OUTEN, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_round_waveform_tohw(struct pwm_chip *chip,
+> +				       struct pwm_device *pwm,
+> +				       const struct pwm_waveform *wf,
+> +				       void *_wfhw)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	u16 half_period, duty;
+> +	unsigned long rate;
+> +	u64 period_ns;
+> +	u8 prescaler;
+> +	int ret, val;
+> +
+> +	/*
+> +	 * The MCF mcPWM (motor control) module allows to set up and down edges
+> +	 * separately, for each submodule (channel) and for each output line
+> +	 * (A and B). Each channel has his own counter.
+> +	 *
+> +	 * INIT and VAL0 defines the whole counter range (max steps 2^16) for
+> +	 *   both A and B channels,
+> +	 * VAL0 must be the "half" of the counter range,
+> +	 * VAL2/3, often referred in the R.M. as PWM23, are respectively
+> +	 *   turn-on and turn-off edges for channel A,
+> +	 * VAL4/5, often referred in the R.M. as PWM45 are the same for
+> +	 *   channel B and not used/set.
+> +	 *
+> +	 * Timer:      time ->
+> +	 *
+> +	 *  VAL1 0x0100            _/|            /.            /.
+> +	 *    VAL3               _/| |          /  .          /  .
+> +	 *    VAL5             _/| | |        /    .        /    .
+> +	 *  VAL0 0x0000 -----_+- |-|-|------+------.------+------. half range
+> +	 *    VAL4         _/ |  | | |    /        .    /        .    /
+> +	 *    VAL2       _/ | |  | | |  /          .  /          .  /
+> +	 *  INIT 0xff00 / | | |  | | |/            ./            ./
+
+Why does the first raising timer look different to the 2nd and 3rd?
+
+> +	 *              | |________|    .________.    .________,    .__
+> +	 *  A out       ._| .____. |_.__| .____. |_.__| .____. |_.__|
+> +	 *  B out       .___|   |____.____|   |____.____|    |___.____|
+> +	 *
+> +	 * Fron R.M. 34.4.1: center aligning the signals is not restricted
+> +	 * to symmetry around the zero count value, as any other number
+> +	 * also works. However, centering on zero provides the greatest range
+> +	 * in signed mode and simplifies the calculations.
+
+I don't understand that. I also tried with the reference manual, but
+failed. Isn't that hardware just a free-running counter between INIT and
+VAL1 and that for output A asserts the output at VAL2 and deasserts at
+VAL3? With that it would be more natural for the Linux waveform
+representation to use INIT =3D 0. I don't understand VAL0 though, maybe
+the counter reaching that values makes the hardware resample the
+registers? And there is a third output that is controlled by VAL0?
+
+
+> +	 *
+> +	 * Signed values are used to have the prescaler working, using unsigned
+> +	 * values no PWM signal get generated (hw bug ?) ?
+> +	 */
+> +
+> +	period_ns =3D wf->period_length_ns;
+> +
+> +	if (period_ns =3D=3D 0) {
+> +		*wfhw =3D (typeof(*wfhw)){
+> +			.enable =3D 0,
+> +		};
+> +		return 0;
 > +	}
-> +	if (!soc)
+> +
+> +	/* Check min and max nanoseconds limits now. */
+> +
+> +	if (period_ns < priv->period_ns_min + 1) {
+> +		period_ns =3D priv->period_ns_min + 1;
+
+If period_ns_min cannot get configured, the name is wrong.
+
+> +		return 1;
+
+You still need to setup *wfhw before returning 1.
+
+> +	}
+> +
+> +	if (period_ns > priv->period_ns_max) {
+> +		dev_dbg(dev, "%s() period_ns %llu\n", __func__, period_ns);
 > +		return -EINVAL;
+
+-EINVAL is wrong here. A too big request is supposed to be capped to
+period_ns_max.
+
+> +	}
 > +
-> +	chip =3D devm_pwmchip_alloc(dev, soc->npwm, sizeof(*pc));
->  	if (IS_ERR(chip))
->  		return PTR_ERR(chip);
-> =20
->  	chip->ops =3D &airoha_pwm_ops;
->  	pc =3D pwmchip_get_drvdata(chip);
-> +	pc->soc =3D soc;
-> =20
->  	pc->regmap =3D device_node_to_regmap(dev_of_node(dev->parent));
->  	if (IS_ERR(pc->regmap))
-> @@ -597,12 +667,33 @@ static int airoha_pwm_probe(struct platform_device =
-*pdev)
->  	return 0;
->  }
-> =20
-> +static const struct airoha_pwm_soc_data en7581_pwm_soc_data =3D {
-> +	.npwm =3D AIROHA_PWM_MAX_CHANNELS,
+> +	/*
+> +	 * Setting prescaler here, same function returns correct divided rate
+> +	 * to calculate period and duty_cycle counts later on.
+> +	 */
+> +	rate =3D priv->rate;
+> +	ret =3D pwm_mcf_calc_prescaler(period_ns, &rate, &prescaler);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * Minimal resolution in ns would be a number.reminder, so using a
+> +	 * mul_u64_u32_div operation, as period_ns * rate / NSEC_PER_SEC.
 
-EN7581_PWM_NUM_CHANNELS?
+I don't understand that comment, even when considering
+s/reminder/remainder/
 
-> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID,
-> +	.flash_en_mask =3D AIROHA_PWM_GPIO_FLASH_EN,
+> +	 */
+> +	val =3D mul_u64_u32_div(period_ns, rate, NSEC_PER_SEC);
+> +	dev_dbg(dev, "%s() period val (count) %u\n", __func__, val);
+> +
+> +	half_period =3D val >> 1;
+> +
+> +	duty =3D mul_u64_u32_div(wf->duty_length_ns, rate, NSEC_PER_SEC);
+> +	dev_dbg(dev, "%s() duty val (count) %u\n", __func__, duty);
+> +
+> +	*wfhw =3D (typeof(*wfhw)){
+> +		.enable =3D 1,
+> +		.prescaler =3D prescaler,
+> +		.init =3D -half_period,
+> +		.val0 =3D 0,
+> +		.val1 =3D half_period - 1,
+> +		.val2 =3D -half_period,
+> +		.val3 =3D -half_period + duty,
+> +	};
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_mcf_round_waveform_fromhw(struct pwm_chip *chip,
+> +					 struct pwm_device *pwm,
+> +					 const void *_wfhw,
+> +					 struct pwm_waveform *wf)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	const struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned long rate;
+> +
+> +	if (wfhw->enable) {
+> +		rate =3D priv->rate >> wfhw->prescaler;
+> +
+> +		*wf =3D (typeof(*wf)){
+> +			.period_length_ns =3D
+> +				DIV_ROUND_UP_ULL((u64)(-wfhw->init << 1)
+> +				* NSEC_PER_SEC, rate),
+> +			.duty_length_ns =3D
+> +				DIV_ROUND_UP_ULL((u64)(wfhw->val3 - wfhw->init)
+> +				* NSEC_PER_SEC, rate),
+
+That is only true with val1 =3D -wfhw->init - 1
+
+> +		};
+> +	} else {
+> +		*wf =3D (typeof(*wf)){
+> +			.period_length_ns =3D 0,
+> +			.duty_length_ns =3D 0,
+
+No need to specify .duty_length_ns here.
+
+> +		};
+> +	}
+> +
+> +	dev_dbg(dev, "pwm#%u: INIT: %04x, VAL0: %04x, VAL1: %04x, VAL2: %04x\n",
+> +		pwm->hwpwm, wfhw->init, wfhw->val0, wfhw->val1, wfhw->val2);
+> +	dev_dbg(dev, "VAL3 %04x @%lu -> %lld/%lld [+%lld]\n", wfhw->val3, rate,
+> +		wf->duty_length_ns, wf->period_length_ns, wf->duty_offset_ns);
+
+=46rom the nice ASCII art in pwm_mcf_round_waveform_tohw() returning
+duty_offset_ns =3D 0 always looks wrong.
+
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_mcf_read_waveform(struct pwm_chip *chip, struct pwm_devic=
+e *pwm,
+> +				 void *_wfhw)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned int val, ch;
+> +	int ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_read(priv->map, MCF_PWM_MCR, &val);
+> +	if (ret)
+> +		goto read_rw_exit;
+> +
+> +	wfhw->enable =3D FIELD_GET(MCF_PWM_MCR_RUN, val) & BIT(ch);
+> +
+> +	if (wfhw->enable) {
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_INIT, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->init =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL0, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val0 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL1, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val1 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL2, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val2 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_VAL3, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->val3 =3D (s16)val;
+> +		ret =3D pwm_mcf_regmap_read(priv->map, ch, MCF_PWM_SM_CR1, &val);
+> +		if (ret)
+> +			goto read_rw_exit;
+> +		wfhw->prescaler =3D FIELD_GET(MCF_PWM_SM_CR1_PRSC, val);
+> +	}
+> +
+> +read_rw_exit:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_write_waveform(struct pwm_chip *chip, struct pwm_devi=
+ce *pwm,
+> +				  const void *_wfhw)
+> +{
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	const struct pwm_mcf_waveform *wfhw =3D _wfhw;
+> +	unsigned int ch, val;
+> +	int ret;
+> +
+> +	ch =3D pwm->hwpwm;
+> +
+> +	if (!wfhw->enable) {
+> +		if (pwm->state.enabled)
+> +			pwm_mcf_disable(chip, pwm);
+> +
+> +		return 0;
+> +	}
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Be sure MCF LDOK is cleared before finally load any value. */
+> +	ret =3D pwm_mcf_clear_mcr_ldok(chip, pwm);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_INIT, wfhw->init=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL0, wfhw->val0=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL1, wfhw->val1=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL2, wfhw->val2=
+);
+> +	if (ret)
+> +		goto out;
+> +	ret =3D pwm_mcf_regmap_write(priv->map, ch, MCF_PWM_SM_VAL3, wfhw->val3=
+);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* Force independent mode (using sub-ch A only). */
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR2,
+> +				      MCF_PWM_SM_CR2_IND);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* Set reload fixed at full cycle as more accurate mode. */
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR1,
+> +				      MCF_PWM_SM_CR1_FULL);
+> +	if (ret)
+> +		goto out;
+> +
+> +	val =3D FIELD_PREP(MCF_PWM_SM_CR1_PRSC, wfhw->prescaler);
+> +	ret =3D pwm_mcf_regmap_set_bits(priv->map, ch, MCF_PWM_SM_CR1, val);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret =3D pwm_mcf_enable(chip, pwm);
+> +
+> +#ifdef DEBUG
+> +	pwm_mcf_dump_regs(chip, pwm);
+> +#endif
+> +	return ret;
+> +
+> +out:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pwm_mcf_init(struct pwm_chip *chip)
+> +{
+> +	struct device *dev =3D pwmchip_parent(chip);
+> +	struct pwm_mcf *priv =3D pwm_mcf_from_chip(chip);
+> +	int i, ret;
+> +
+> +	ret =3D clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * To fast-up operations, calculating here all the values that cannot
+> +	 * change after hw power on.
+> +	 */
+> +	ret =3D clk_rate_exclusive_get(priv->clk);
+> +	if (ret)
+> +		goto exit_init;
+> +
+> +	priv->rate =3D clk_get_rate(priv->clk);
+> +	if (priv->rate =3D=3D 0) {
+> +		ret =3D -EINVAL;
+> +		goto exit_init;
+> +	}
+> +
+> +	/*
+> +	 * Calculating fixed minimum/maximum nanosecs period possible,
+> +	 * considering the possible maximum prescaler value as 7 (fclk/128).
+> +	 */
+> +	priv->period_ns_min =3D div_u64(NSEC_PER_SEC, priv->rate) + 1;
+> +	priv->period_ns_max =3D mul_u64_u32_div(65535ULL, NSEC_PER_SEC,
+> +					      (priv->rate >> 7));
+> +
+> +	dev_dbg(dev, "%s() period limits: min %llu, max %llu\n",
+> +		__func__, priv->period_ns_min, priv->period_ns_max);
+> +
+> +	/*
+> +	 * Set independent mode for all submodules:
+> +	 * default is "complementary", and on apply only PWM "A" is used,
+> +	 * so in complementary mode, for safety reason (motor control with
+> +	 * a wrong complementary drive) the PWM is not started at all on RUN.
+> +	 */
+> +	for (i =3D 0, ret =3D 0; i < MCF_PWM_SUBMODS && ret =3D=3D 0; i++) {
+> +		ret =3D pwm_mcf_regmap_set_bits(priv->map, i, MCF_PWM_SM_CR2,
+> +					      MCF_PWM_SM_CR2_IND);
+> +	}
+> +
+> +exit_init:
+> +	clk_disable_unprepare(priv->clk);
+> +
+> +	return ret;
+> +}
+> +
+> +static const struct pwm_ops pwm_mcf_ops =3D {
+> +	.sizeof_wfhw =3D sizeof(struct pwm_mcf_waveform),
+> +	.round_waveform_tohw =3D pwm_mcf_round_waveform_tohw,
+> +	.round_waveform_fromhw =3D pwm_mcf_round_waveform_fromhw,
+> +	.read_waveform =3D pwm_mcf_read_waveform,
+> +	.write_waveform =3D pwm_mcf_write_waveform,
 > +};
 > +
-> +static const struct airoha_pwm_soc_data an7589_pwm_soc_data =3D {
-> +	.npwm =3D AN7589_PWM_NUM_CHANNELS,
-> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE,
-> +	.flash_en_reg =3D AIROHA_PWM_REG_GPIO_FLASH_EN,
+> +static int pwm_mcf_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct pwm_chip *chip;
+> +	struct pwm_mcf *priv;
+> +	void __iomem *regs;
+> +	int ret;
+> +
+> +	chip =3D devm_pwmchip_alloc(dev, MCF_PWM_SUBMODS, sizeof(*priv));
+> +	if (IS_ERR(chip))
+> +		return dev_err_probe(dev, PTR_ERR(chip),
+> +				     "Failed to allocate priv memory.\n");
+> +
+> +	priv =3D pwm_mcf_from_chip(chip);
+> +
+> +	regs =3D devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(regs))
+> +		return dev_err_probe(dev, PTR_ERR(regs),
+> +				     "Failed to get io regs\n");
+> +
+> +	priv->map =3D devm_regmap_init_mmio(dev, regs, &pwm_mcf_regmap_config);
+> +	if (IS_ERR(priv->map))
+> +		return dev_err_probe(dev, PTR_ERR(priv->map),
+> +				     "Failed mmio regmap init\n");
+> +
+> +	priv->clk =3D devm_clk_get(dev, "mcfpwm");
+> +	if (IS_ERR(priv->clk))
+> +		return dev_err_probe(dev, PTR_ERR(priv->clk),
+> +				     "Failed getting clock\n");
+> +
+> +	chip->ops =3D &pwm_mcf_ops;
+> +
+> +	ret =3D pwm_mcf_init(chip);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to initialize PWM\n");
+> +
+> +	ret =3D devm_pwmchip_add(dev, chip);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, ret, "Failed to register pwmchip\n");
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct platform_device_id pwm_mcf_ids[] =3D {
+> +	{ .name =3D "mcfpwm" },
+> +	{ }
 > +};
 > +
->  static const struct of_device_id airoha_pwm_of_match[] =3D {
-> -	{ .compatible =3D "airoha,en7581-pwm" },
-> +	{ .compatible =3D "airoha,en7581-pwm", .data =3D &en7581_pwm_soc_data },
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, airoha_pwm_of_match);
-> =20
-> +static const struct platform_device_id airoha_pwm_id_table[] =3D {
-> +	{
-> +		.name =3D "airoha-an7589-pwm",
-> +		.driver_data =3D (kernel_ulong_t)&an7589_pwm_soc_data,
+> +static struct platform_driver pwm_mcf_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "pwm-mcf",
 > +	},
-> +	{ /* sentinel */ }
+> +	.probe =3D pwm_mcf_probe,
+> +	.id_table =3D pwm_mcf_ids,
 > +};
-> +MODULE_DEVICE_TABLE(platform, airoha_pwm_id_table);
+> +module_platform_driver(pwm_mcf_driver);
 > +
->  static struct platform_driver airoha_pwm_driver =3D {
->  	.driver =3D {
->  		.name =3D "pwm-airoha",
-> @@ -610,6 +701,7 @@ static struct platform_driver airoha_pwm_driver =3D {
->  		.of_match_table =3D airoha_pwm_of_match,
->  	},
->  	.probe =3D airoha_pwm_probe,
-> +	.id_table =3D airoha_pwm_id_table,
-
-By introducing the id_table you make platform_match() stop match for
-devices with (strcmp(pdev->name, "pwm-airoha"). Did you check this
-doesn't matter? Please mention that change in the commit log.
-
->  };
->  module_platform_driver(airoha_pwm_driver);
-> =20
+> +MODULE_DESCRIPTION("mcf54415 Motor Control Pulse Width Modulation driver=
+");
+> +MODULE_LICENSE("GPL");
+> +MODULE_AUTHOR("Angelo Dureghello <adureghello@baylibre.com>");
 
 Best regards
 Uwe
 
---gsqawekepdgi3ae6
+--festxwceb6xoebyw
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRSMYACgkQj4D7WH0S
-/k72dQf/TVVkdz+Ws6Pxqc0fVnmRWTs/zHCLWmhI3eM7gzuYLixd8qUZ/3WZ1cVd
-5MUslAhlWl2Og6A7gQSyVxoX7f8OcfDc9wM1/PvNZ9mj35zWL2K+ES0J6y6jWa87
-pUqQKiz7rb57n3C9GrylG7Oldn8F575PnyfkTwy037YttAnvhlXClJhaxiTof5bK
-TEtn/aHX20Uo2bF6yx8tVYDx2ALwuMQxN1DLlZj8Ddr7dbXHfq4gZv6q2LpMeRFy
-e7PX+fT1Tf4fxrRb60mmhNXxIglYkX/IzWq5r1kdh1Okbc84PN0vH4eweAtGZW+4
-p8ZRFdf0eVLwwTzk1I6bB18xLmOCsg==
-=nBho
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRb3gACgkQj4D7WH0S
+/k768Qf/TtlhLFsb4NshWZsHfT1byRB3wtQdHC34I2KHI2GBNHB6Tb0ZanCTHaVX
++Pk4yncjgIDF8RcgqN3XGER7aWb3dxgEMveJ80bw/RYjeiw60J7Bf+7t5rZo045P
+QzSnBaEEFAWENLIiUM08KlP+IX3tJMLUIr18tiVA5FdvgZHDXVQPVCGKU6i4myTz
+kfzjzP+gYLlnH0tQufC0sFx9Zbr4dB0yKbJl+cnP4CX22A83Iz3Fw4qrAgpwTT2N
+5BRLqjPWt/R/nKtXBiUU3LBAh/jqHl2maYNnK4lCNtBlRU3Gdd/bNWER5JaXqb1a
+PSwPP0CbjZI0fBL0RPe8ua+rQOxt2w==
+=CrAl
 -----END PGP SIGNATURE-----
 
---gsqawekepdgi3ae6--
+--festxwceb6xoebyw--
