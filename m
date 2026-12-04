@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379559;
-	b=VDFw3z1K2kROZW2jerk8n169Po8RynqkTAtYubGKyMFbIrbQce4W9uMOXxXY8hq8zeCh
-	 /q4Sy3Zoi9ufa4/YGODXZnXIzSJDxQ7YSMo1f+ZduT4nLLLQvkz0ZLh3IIyDjrIwzj+/j
-	 UMuIsLP5euwaQuceWXraCDpHMnlUPXDmuAoUhSBVwzyVZCf7Aq+rYn9Fd1GDP4yBpabRr
-	 MCDsFQlVOVbbwHC7xzVAmB4hvJEHAXm5YPAzO8YC6XmxVpe0Loi3a671W1pvyMNf5S4Zv
-	 JkI34bitgDa4CGFTqx0Ie9+nMFox1Dqha2J1i4cgOGk6IBKgoLmV/L2hgWBojDslEJw==
+	t=1796406672;
+	b=G1eD3tUq0M2prPPY7ESD8WqaZuheFKGOylHpuXWXYk0qPa2Se3seIfoZYgGqziFPRd8N
+	 oMqzbWYge28cZL0Hz+vcJrml+ibViEFFedRO8ZFQO/K8TN992ZqyuaR6FC5ge9nr7qMbP
+	 drtpWmG1i/GvGQw7NYY9t1dzJL7kcJrSuB2favMAmVmxQHxkdGfEA3Z1YswTD9OB0Qbr5
+	 vguuBnvXnE0FfEgYIYGZRlur3phKQBtjgLUra/llmFsFdM6IGPXDtWPSf7Q+K9ntdjTXm
+	 KF9igEY0slWGO8QjnH0zNqrkj8Vpjgbb3hXY3cJz1vgnx6wSvRd/SHi7TZ5tGGu4W9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379559;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=Qe5cQpFf/JcTz2yHOIQKfrBBER9fblI4CwLzYBpvCgs=;
-	b=M71B3Ei5JYqSLdSNpEBivZvyk5+pMKemzYZqy9BBLhzsSy/qGyBq/rva7CgcPB4M0Odv
-	 yh14TLoD2DrUdjGvA+gYzd9PzrnIwqqziKz9dUX242baJRK1Oi/HpXzYK3rCI39iwe3NV
-	 lqMwXoIjfc55IjytRSyg5c1VLAsYNw0FpIuN/Wf8vT98HA/RYZVyg98irwRrF4AEkpxVh
-	 b6zeFHlSL+wvwcljC0/uoI2T4CXaNC8HCYO6STKIg9CkLHaxiaeG0ORSxZJhGvdaLkL6R
-	 7WuvMaAhexDJbC74g+zzLmwIHMLTQYZp2NpPq2y3gDCZJesj021BfeFBWY1GwsBdEpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406672;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=;
+	b=XBfoSsoG/4N+BNEdd8F8yopqMPiQgZsTtIJi8Imk5vImlxH1ZI777Uk7uIPHa28zO24g
+	 5rCmtlqf6YQVVLMEcteVVzb2cjRnuFBOJw7AXz0nnNhLSy1q/kRFt2Z3IegCWuGkqZOEy
+	 5ofx1Cm4bM/RxdHtHQWCOvM0rn0C9l5Adnsh1xPpbSwyPpi1HklTFL/IF5fUa43lsXbt9
+	 fSDbAXXffcvn4tjczjNUBdZBdKHX3E5YZfcFUUCu8YZqHeuHytFvAiOhg3JgkO5qHEGLc
+	 zi8Apce5+f+sN14gM09Mv1F2BR+HtxP1aMspkpho5HO+5m+2Ed9hWVoJaU5T7f+UNmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OB4EKLD7;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hpztJ3C0;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0347E606A32D
-	for <linux-pwm@vger.kernel.org>; Fri,  4 Dec 2026 10:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0347E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE75606A322
+	for <linux-pwm@vger.kernel.org>; Fri,  4 Dec 2026 17:51:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE75606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OB4EKLD7
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261204101916euoutp028c2a666ac10adf81568195bd8742f5bf~uBbBOqnd32567625676euoutp02n
-	for <linux-pwm@vger.kernel.org>; Fri,  4 Dec 2026 10:19:16 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261204101916euoutp028c2a666ac10adf81568195bd8742f5bf~uBbBOqnd32567625676euoutp02n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796379556;
-	bh=Qe5cQpFf/JcTz2yHOIQKfrBBER9fblI4CwLzYBpvCgs=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=OB4EKLD7q/euFEGdRkl48N4cUWELikXBbMWkOxqysAhVhG/NKatDT2X6n6FFQIE2D
-	 BVAnA/sSZLm14DFpfym8SL9S6GxGnDYUrzVKh4PFuLV1f1PSDpdJYcR6j7T8RP4HWK
-	 R7KiLu2uSBRdQxThooC6sWrhxiF173EISARDmmhU=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261204101915eucas1p2a0be0c5790d1ce9b85ef882fcb984d0e~uBbAuyLo40718507185eucas1p2a;
-	Fri,  4 Dec 2026 10:19:15 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261204101914eusmtip1837df1bf986e696a3d380b52df09662b~uBbABVIu02039720397eusmtip1I;
-	Fri,  4 Dec 2026 10:19:14 +0000 (GMT)
-Message-ID: <16b23dbc-f929-4e29-b7c9-0418aa0d8915@samsung.com>
-Date: Fri, 4 Dec 2026 11:19:14 +0100
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hpztJ3C0
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso14053225e9.1
+        for <linux-pwm@vger.kernel.org>; Fri, 04 Dec 2026 09:51:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796406669; x=1797011469; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=;
+        b=hpztJ3C0Vj0YVQHkjxGC5H0lyDXTn2mX1nyNDh4Fm3JCsaAnIro6xUia9g9lLHogaO
+         15qJy+GW613fVXj+dTJ+kpivYNcGD0eavkYPerT9Hph9k4RNgQAPyIjR1HARu9qD+56R
+         vA3IuHFUpgBHp6vwPRJNpp3lTTx+g8XHca9iDFZsA9uRkL/lTsiI0pefrSuYBQPxh9Ea
+         kizfg6NQueffEVQ2B2OqFl6LFw4+Mc0b7/5RRAF0qilhHjGygavIlAqEvyc4D4q5EBcm
+         xJFUyk9FQZ8tSTMzg0/OPnePh175Pj0b3jRL2SdA8bdVL4FaoOVmByk/JfUiwee3kk8A
+         MIWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796406669; x=1797011469;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=;
+        b=ulUBc0rV3P5W0zMXqFaEmNuP0wyWcVF9DvcEc1enmGKBg8EXKd+iitjsRkT0c6AVlE
+         ZYItqorPsGqYSc6GyFYanhIWb0RMTn/P6xsAz4hZho989+mUVqRvTDmNJunMvBvo/Pdm
+         yQksjbsBYff68wUWyAHSASqcpFVwN6ipo15UrKh902To8LqedQ0mHwd3+qhjezJiu640
+         jhwBX5g7bCX0Czr/igFa1kFcPLBA0F0yoaOc6hEhj95KZ8h8ekGxYIXfVQpjDErVjMFL
+         z/ZyU7+O6NERueGFqVRYIhcSjSo8Lsuhe5XTUZLcwy9D6G/DACk3Vgn3kTovRzKb4jLs
+         RNyw==
+X-Forwarded-Encrypted: i=1; AL+hErFmrETkTnBgMI81zFPWqR82VNVcpX+BvWA9Dh1p6FlzKmlhfaCNw7yNuUaRFoCX+ZneBioFjHcnVAw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z86oMRawO5ld1pCsXQpSWroSj5yws6oAIGD7Bs8+PpIyaRueK9G
+	2tc1S7jcXkj1Jvn7q1zRgPWlVytNzpFZaN1pvX0xKwcCAOltQhb0uaX1u+fX07cr88s=
+X-Gm-Gg: AZFdTZcxbb5d6cOkyqIM8g2aNS0+eukp8bZSZYMyww5YmScjtgNPOJrUBt1PfSZ8Vfo
+	M/yKpMMjP6h5tLsmF8v6Kjfdnq/otZqg9dw78hVYhOucHmYv/5y0jQ4dfaAMCcNW6iRacoDmRIC
+	DOkFXye52DYg3L+qh5KLE9w+pgGZyZBzlSlXdvyRmknpWrqs6WK71AZcBcf/z4vkqBZ93OTQDeF
+	L0yXXvvux25mFqNIF6xw+xkZsDMtPPxUnQpApMcq4+x7dxFXC+AwQPEl72zhGFpn5sa0y/0OPGy
+	Clpt7xljOGO7nBEcj79kVn4HwtoXRhX7CLGk3tUdaCHPD1RH0ONnjMv0T7Y718D4H0SpJ/RlVuP
+	k30+rUFVD9aGnp5C2dCRpY2UmesgWpGdbc8BG6weBnR9E2rpeDMQZrtUmT+sE+ostxGkKM3NTZR
+	N3qHfy6dmd47jSjbupnfPrSoBCENCKVQiG1N9TWlW+EqcmCOXwvOAOJeqDlYc4HpZyrLY87Qj9q
+	XY8B4Z7gucJjvkb/ZBCNgMeEdr/NDkoCOPZyUi4mI1G1mwkczbXRatyHQe8WkmnJM8+KDTuhWF+
+	FSnVkZGq9YZeiY4DMeNnRKRopChGzj53bZVA7n/r2pITkHDQqOVK0dqpTnabExsejAiF7EyBohU
+	4eiXCHzRoX7eQYPdS
+X-Received: by 2002:a05:600c:b8d:b0:4a1:cfa7:e968 with SMTP id 5b1f17b1804b1-4bbeb8b8b6bmr55368415e9.21.1796406669723;
+        Fri, 04 Dec 2026 09:51:09 -0800 (PST)
+Received: from localhost (p200300f65f125a0859527fc260e5ded0.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:5952:7fc2:60e5:ded0])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbea285a26sm66136965e9.7.2026.12.04.09.51.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:51:09 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Sean Young <sean@mess.org>,
+	linux-pwm@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v1 0/2] pwm: bcm2835: Convert to waveform
+Date: Fri,  4 Dec 2026 18:50:57 +0100
+Message-ID: <cover.1796406346.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -64,74 +101,37 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] rust: pwm: remove unsound Device::chip helper
-To: Franklin-Qi <yusq77@gmail.com>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?=
-	<ukleinek@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Danilo Krummrich
-	<dakr@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, Benno Lossin
-	<lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl
-	<aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Daniel Almeida
-	<daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?=
-	<work@onurozkan.dev>, linux-pwm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org, stable@vger.kernel.org
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <20261203104241.101453-1-yusq77@gmail.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261204101915eucas1p2a0be0c5790d1ce9b85ef882fcb984d0e
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261203104315eucas1p11120dbb54f34d4c9685d7ab8c7482a9d
-X-EPHeader: CA
-X-CMS-RootMailID: 20261203104315eucas1p11120dbb54f34d4c9685d7ab8c7482a9d
-References: <CGME20261203104315eucas1p11120dbb54f34d4c9685d7ab8c7482a9d@eucas1p1.samsung.com>
-	<20261203104241.101453-1-yusq77@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=764; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=nSNOGxh136bVYPq1Tk/O1QdRUWR/I3dIdRRZgF98B4A=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEv2Brc2jmYHmItmff76BkfGkCRwTo3N29LErz 0jpc/jjtQOJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxL9gQAKCRCPgPtYfRL+ ThjlB/0XO+Yx5JfZKFw6Cab6xr+9F81dZMa59BYDeYJ6b6gNmcHQc6Ao1V0QgoT1wVJTvYnb4VV DYIkvMnD7E92BRZKtdD9AcVG4m5Kg3WGOni6J42yhSPgDVwPLveNjTVtu64/zK/sLVXgArF2F0a e7IcsdUXapyRKwuN6rTPBSH+VaIWM8nhrayM/e3CZCbq/PfCP3YI0wbsWxQM6fQ7ihRnMgn6LJp KXJ0BzzDrPMtY0jl+wRv6fTPxiKes+TQJlGPrvty5N2DBoWw8Cc+zxQCmOEZ5Q7tj3WQRlIdbVa N27fQukx4AKq9FNIYHwei7Y14r1pA9ZqgEmkZHGRcQ5IJ9kB
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+I have these patches sitting in my worktree for a while now. I didn't
+retest all the corner cases on hardware since I worked on the changes,
+but the behaviour was ok back then.
+
+Maybe the waveform parts in the core will see more usage with this
+popular platform converted to it.
+
+The nice side-effect of this conversion is that libpwm now works on the
+Raspberry Pi.
+
+Testing and feedback very welcome.
+
+Best regards
+Uwe
+
+Uwe Kleine-König (2):
+  pwm: bcm2835: Adapt register naming to BCM2835 manual
+  pwm: bcm2835: Convert to waveform
+
+ drivers/pwm/pwm-bcm2835.c | 242 +++++++++++++++++++++++++++++---------
+ 1 file changed, 184 insertions(+), 58 deletions(-)
 
 
+base-commit: d323c02b23e6fb5fa793da658ca11a50d9dfbee5
+-- 
+2.47.3
 
-On 12/3/26 11:42, Franklin-Qi wrote:
-> Device::chip::<T>() is a safe API that forges &Chip<T> for an
-> arbitrary PwmOps type, after which Chip::drvdata() reinterprets the
-> chip private allocation as &T. Callers can therefore type-confuse
-> drvdata from safe Rust; with a larger forged T this is a slab
-> out-of-bounds read under KASAN.
-> 
-> PwmOps callbacks already receive a correctly typed &Chip<Self>, and
-> there are no in-tree callers of Device::chip. Remove the helper.
-> 
-> Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
-> Cc: stable@vger.kernel.org
-> Closes: https://protect2.fireeye.com/v1/url?k=3652ee8d-69cec7a7-365365c2-000babe598f7-dc98ce25927ae971&q=1&e=ba59e968-118c-455b-8b55-8c64346ad041&u=https%3A%2F%2Fgithub.com%2FRust-for-Linux%2Flinux%2Fissues%2F1274
-> 
-> Signed-off-by: Franklin-Qi <yusq77@gmail.com>
-> ---
->  rust/kernel/pwm.rs | 8 --------
->  1 file changed, 8 deletions(-)
-> 
-> diff --git a/rust/kernel/pwm.rs b/rust/kernel/pwm.rs
-> index 8aa47304bec3..4cb5a15d0d8e 100644
-> --- a/rust/kernel/pwm.rs
-> +++ b/rust/kernel/pwm.rs
-> @@ -101,14 +101,6 @@ pub fn hwpwm(&self) -> u32 {
->          unsafe { (*self.as_raw()).hwpwm }
->      }
->  
-> -    /// Gets a reference to the parent `Chip` that this device belongs to.
-> -    pub fn chip<T: PwmOps>(&self) -> &Chip<T> {
-> -        // SAFETY: `self.as_raw()` provides a valid pointer. (*self.as_raw()).chip
-> -        // is assumed to be a valid pointer to `pwm_chip` managed by the kernel.
-> -        // Chip::from_raw's safety conditions must be met.
-> -        unsafe { Chip::<T>::from_raw((*self.as_raw()).chip) }
-> -    }
-> -
->      /// Gets the label for this PWM device, if any.
->      pub fn label(&self) -> Option<&CStr> {
->          // SAFETY: self.as_raw() provides a valid pointer.
-
-Thanks, good catch.
-I don't think this needs Cc: stable, as there are no in-tree users.
-
-Reviewed-by: Michal Wilczynski <m.wilczynski@samsung.com>
