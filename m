@@ -1,22 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411261;
-	b=T0RH63tgPKzAVYCQr/C8qmSLlC+eErkVgq+SyH9cW/mc4E1iCRNUib2gfDsgn7D3+n1P
-	 Fpqw0SOgnpNMJQlY6FadNIkF6HOIPJ3QTx76q91+lB9qPm0ldhaLoHfZ62VE3A6pezg15
-	 90+DLs3xlQxCIfKgiLpf0rtCaOKJEntLwPlmJjaAsHtbyXF9bw5KIiJgojNDjSzhKbPec
-	 oGQ4DlVYbF166llEqwBaIwjkXChRMeZ7vaX5t0iLiaq3hIaSkQp5u0OERTzC95gA4xv5H
-	 gBhPGIf9Wuknn3ejB1P+bza+EsjeeUGaUF35AmpVw7nW9xbZeACH2IUR+nIzmBZ7eWg==
+	t=1796413150;
+	b=ODAhJSM+RaMd2g26xhwhK2SbjHRXAQRVaDbc6M42MAtGVGHlr56x1FoUgQaSz3Afj5dJ
+	 nBA50k4bI4Yjygmvy9vm+egyWmyGF2gqXs9aa0TpY1cm71B7UjWL+vA/3Bv2BQVcG3bcO
+	 ZlJmfXNCzwdj3JAhYicsUb02dFMD8ZmIxrXsNnVPzeIM/lQ3WLRr3bqHZNvUTnE/AjT0q
+	 7g54CCMFHiirGBTmjGhrPXx1uRyqhtL6dDD4hDruxiie2ckQpNsK96sYXhPA48VkTeAdu
+	 DoXLTOwvFxrVdTTYaCDIepWtOTwoIfDt4UVNu97Vz4EFRE984P7+CJ7pwzGybL9t/bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411261;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fi0kHWckHbcooIkY2jU0GrdmuNFYVAQ1taGiM/AYW6g=;
-	b=oqeU8z3Yz2zE7SPww+fuu5lAwNtg3uKIvByu3/rMdXRezm3wyNxCLjqx5CiMqvFsAmzP
-	 60nttJIM07TFr9jrLzSS+c8nP79lZbOyJuNEWDHrK6iE+P+xYTgBZtCiqXUkLDW7D445V
-	 nE3eD1Q7wUAEJp9M5J1I4Dsafp6ad7JCzz6WnUGONVT5qCXMPRKfrYzFZ2K68F7Ay4FzR
-	 HfLT0ueiNQb3MIXxHNOQsV1eJMLYCGqmrIva7rnS/YR9gmLgAlkmeiFSNTq3bjQKPk9DC
-	 WK1MomaxXylnxC1u8G/umuspYKS0Zb6vitY1lZkjITgiC+4g/XE0yjchQ7OeKGA140A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413150;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=5PsxgDPBDnJcsE5g0Rae6RoCPjSOQuIcJ+v1LzngbIg=;
+	b=uYO7rrjDH+4WaV+YIqjgKE4F8xCetk2Il1rHKLwaMCiDTyA8zwlBV6OkIdMjuBB04nqD
+	 5yQbl1qGlxSIk8eFy/NGyjd3XFTgYbTackXPZqFs1JjEqlzSTAl70JCm2TQvjQrDQxACX
+	 zBvxCujUNoPhkjNd6Wh8LE1/hCJjNXkjFPPFXboQUN2Cv1KxAisnMv5WH5rG/pUVJXUzD
+	 8ee28Jap6WC7uhlMQdd825FBRQDqDn3UCzZnCj6hFfW0OYAxCajo6tqWNcntKShgtCMc0
+	 sDNu6x4LVGsa4DHQe1qaFTwqbHdU5Fyc3eW0iKAS2jriwt0k91Zp/rQDl11hkS5QlYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=phrozen.org;
 	spf=pass smtp.mailfrom=phrozen.org;
@@ -25,19 +24,42 @@ Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4745606A322;
-	Fri,  4 Dec 2026 19:07:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4745606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99596606A322;
+	Fri,  4 Dec 2026 19:39:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99596606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1400:b6fc:d47b:9d03:18f3:eea3]
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+Received: from [2a04:4540:1400:b6fc:7b90:6b35:724f:c910] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xZYd4-00Cj9q-0y;
-	Fri, 04 Dec 2026 20:07:34 +0100
-Message-ID: <22814a98-1beb-4763-baf6-753df1e02f33@phrozen.org>
-Date: Fri, 4 Dec 2026 20:07:33 +0100
+	id 1xZZ7Y-00Cjpq-2i;
+	Fri, 04 Dec 2026 20:39:04 +0100
+From: John Crispin <john@phrozen.org>
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH v2 2/3] mfd: add Airoha GPIO system controller driver
+Date: Fri,  4 Dec 2026 20:38:56 +0100
+Message-Id: <20261204193857.3801624-3-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204193857.3801624-1-john@phrozen.org>
+References: <20261204193857.3801624-1-john@phrozen.org>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -47,52 +69,118 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Christian Marangi
- <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, lei.dong@airoha.com,
- Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org,
- mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com,
- Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-References: <20261201194434.3132187-1-john@phrozen.org>
- <20261201194434.3132187-4-john@phrozen.org> <axE-SRESi4pZFykp@monoceros>
-Content-Language: en-GB
-From: John Crispin <john@phrozen.org>
-In-Reply-To: <axE-SRESi4pZFykp@monoceros>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Uwe,
+The GPIO system controller of the AN7589 holds the pin controller and
+the PWM controller. The pin controller is a child node. The PWM
+controller has no node, so register it as an MFD cell.
 
-On Thu, Dec 03, 2026 at 11:47:36AM +0100, Uwe Kleine-König wrote:
-> > The AN7589 PWM controller has no device tree node of its own. The GPIO
-> > system controller MFD driver registers it as a cell. Match the cell by
-> > name and use the device tree node of the parent, which is the PWM
-> > provider.
->
-> Why do we have this difference? And why is the PWM's parent device the
-> PWM provider?
+Signed-off-by: John Crispin <john@phrozen.org>
+---
+Changes in v2:
+- Drop <linux/mod_devicetable.h> (Uwe).
 
-This comes from the DT side. Conor did not want a child node for the
-PWM since it has no resources of its own [1], and asked for #pwm-cells
-on the system controller node with the driver probed through
-mfd_add_devices() [2]. I put that into the commit message for v2.
+ MAINTAINERS                      |  1 +
+ drivers/mfd/Kconfig              | 11 +++++++++
+ drivers/mfd/Makefile             |  1 +
+ drivers/mfd/airoha-gpio-sysctl.c | 42 ++++++++++++++++++++++++++++++++
+ 4 files changed, 55 insertions(+)
+ create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
 
-[1] https://lore.kernel.org/r/20261113-fame-smock-6ea3b8fadcd0@spud
-[2] https://lore.kernel.org/r/20261117-illicitly-translate-2d16b1279df9@spud
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 857ad039c997..196b0be1ab8b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22334,6 +22334,7 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+ F:	Documentation/devicetree/bindings/pinctrl/airoha,an7589-pinctrl.yaml
+ F:	Documentation/devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml
++F:	drivers/mfd/airoha-gpio-sysctl.c
+ F:	drivers/pinctrl/airoha/pinctrl-airoha.c
+ F:	drivers/pinctrl/airoha/pinctrl-an7589.c
+ 
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 81b5cb566996..65afbb32ad16 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -32,6 +32,17 @@ config MFD_ADP5585
+ 	  the core APIs _only_, you have to select individual components like
+ 	  the GPIO and PWM functions under the corresponding menus.
+ 
++config MFD_AIROHA_GPIO_SYSCTL
++	tristate "Airoha GPIO system controller"
++	select MFD_CORE
++	depends on ARCH_AIROHA || COMPILE_TEST
++	depends on OF
++	help
++	  Say yes here to add support for the GPIO system controller of the
++	  Airoha AN7589 SoC. The block holds the pin controller and the PWM
++	  controller. This driver registers the PWM controller, you have to
++	  select the PWM driver under the corresponding menu.
++
+ config MFD_ALTERA_A10SR
+ 	bool "Altera Arria10 DevKit System Resource chip"
+ 	depends on ARCH_INTEL_SOCFPGA && SPI_MASTER=y && OF
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 0697f8bbb65f..02e01adbc261 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -200,6 +200,7 @@ obj-$(CONFIG_AB8500_CORE)	+= ab8500-core.o ab8500-sysctrl.o
+ obj-$(CONFIG_MFD_TIMBERDALE)    += timberdale.o
+ obj-$(CONFIG_PMIC_ADP5520)	+= adp5520.o
+ obj-$(CONFIG_MFD_ADP5585)	+= adp5585.o
++obj-$(CONFIG_MFD_AIROHA_GPIO_SYSCTL)	+= airoha-gpio-sysctl.o
+ obj-$(CONFIG_MFD_KEMPLD)	+= kempld-core.o
+ obj-$(CONFIG_MFD_INTEL_QUARK_I2C_GPIO)	+= intel_quark_i2c_gpio.o
+ obj-$(CONFIG_LPC_SCH)		+= lpc_sch.o
+diff --git a/drivers/mfd/airoha-gpio-sysctl.c b/drivers/mfd/airoha-gpio-sysctl.c
+new file mode 100644
+index 000000000000..40b3251200f3
+--- /dev/null
++++ b/drivers/mfd/airoha-gpio-sysctl.c
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Airoha GPIO system controller
++ *
++ * Copyright (C) 2026 John Crispin <john@phrozen.org>
++ */
++
++#include <linux/array_size.h>
++#include <linux/mfd/core.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++
++static const struct mfd_cell an7589_gpio_sysctl_cells[] = {
++	MFD_CELL_NAME("airoha-an7589-pwm"),
++};
++
++static int airoha_gpio_sysctl_probe(struct platform_device *pdev)
++{
++	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_NONE,
++				    an7589_gpio_sysctl_cells,
++				    ARRAY_SIZE(an7589_gpio_sysctl_cells),
++				    NULL, 0, NULL);
++}
++
++static const struct of_device_id airoha_gpio_sysctl_of_match[] = {
++	{ .compatible = "airoha,an7589-gpio-sysctl" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, airoha_gpio_sysctl_of_match);
++
++static struct platform_driver airoha_gpio_sysctl_driver = {
++	.probe = airoha_gpio_sysctl_probe,
++	.driver = {
++		.name = "airoha-gpio-sysctl",
++		.of_match_table = airoha_gpio_sysctl_of_match,
++	},
++};
++module_platform_driver(airoha_gpio_sysctl_driver);
++
++MODULE_AUTHOR("John Crispin <john@phrozen.org>");
++MODULE_DESCRIPTION("Airoha GPIO system controller driver");
++MODULE_LICENSE("GPL");
+-- 
+2.34.1
 
-> > +#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE    GENMASK(3, 0)
->
-> What is bit 3 for en7581? If it's reserved and reads as zero, you can
-> set it to GENMASK(3, 0) unconditionally.
-
-Sadly not, on the EN7581 bit 3 is the enable bit of the channel
-(AIROHA_PWM_GPIO_FLASH_EN, one line above).
-
-The rest is fixed in v2, which I will send tomorrow.
-
-	John
