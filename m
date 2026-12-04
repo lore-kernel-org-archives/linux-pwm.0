@@ -1,84 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406672;
-	b=G1eD3tUq0M2prPPY7ESD8WqaZuheFKGOylHpuXWXYk0qPa2Se3seIfoZYgGqziFPRd8N
-	 oMqzbWYge28cZL0Hz+vcJrml+ibViEFFedRO8ZFQO/K8TN992ZqyuaR6FC5ge9nr7qMbP
-	 drtpWmG1i/GvGQw7NYY9t1dzJL7kcJrSuB2favMAmVmxQHxkdGfEA3Z1YswTD9OB0Qbr5
-	 vguuBnvXnE0FfEgYIYGZRlur3phKQBtjgLUra/llmFsFdM6IGPXDtWPSf7Q+K9ntdjTXm
-	 KF9igEY0slWGO8QjnH0zNqrkj8Vpjgbb3hXY3cJz1vgnx6wSvRd/SHi7TZ5tGGu4W9w==
+	t=1796406673;
+	b=u22aijnlFoOurTCgGjosWTzMEfivVV0EzMl5x1JDAUAsq12FH56Wpo5Il97iExBqbzzd
+	 +VHITtOEOsdNTTGRwuatZFBUqx9XbUoGasYdJX9G3nJXJXZahXqAk19iKFaURY/JHp2nt
+	 0umDH3I8i9B/9BrHRH/h5WWbD+9UuLXTg0n40r/A56disw4IVRKnt7/kHc6lt9N03pkN+
+	 3bUlcJvaE0+jEYxC/1Ncl5IFoSOkpQOfLb2g3ckXljQCMjD+yTMM8vrBKBArsRKTPOJ1+
+	 soIitCYfS7zbQPpzdxtsjvGLPNMpEXeaXabb7qRSDmzrN1JquzKQv5Dkw9XM8LHtxaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406673;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=;
-	b=XBfoSsoG/4N+BNEdd8F8yopqMPiQgZsTtIJi8Imk5vImlxH1ZI777Uk7uIPHa28zO24g
-	 5rCmtlqf6YQVVLMEcteVVzb2cjRnuFBOJw7AXz0nnNhLSy1q/kRFt2Z3IegCWuGkqZOEy
-	 5ofx1Cm4bM/RxdHtHQWCOvM0rn0C9l5Adnsh1xPpbSwyPpi1HklTFL/IF5fUa43lsXbt9
-	 fSDbAXXffcvn4tjczjNUBdZBdKHX3E5YZfcFUUCu8YZqHeuHytFvAiOhg3JgkO5qHEGLc
-	 zi8Apce5+f+sN14gM09Mv1F2BR+HtxP1aMspkpho5HO+5m+2Ed9hWVoJaU5T7f+UNmw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=dOEiB9dspLfvtkPwzN2jYNkg0ffhSSa9tg6gafYOZdg=;
+	b=sp49gIhFrfnlSrgZb7xM+7VPji9HYcMamvx003iMwBCeEp71Xlik5DPHuWMHo1+EiihE
+	 ZF/R5ZSGWrK+oOoqOpQX9KuHt42LCdJxMKVQ0wP3t8B5Bed4N/0V0vcHzVWXNV1ndnFhG
+	 YEHe3Sf8JNJDpUZ5giCFOh+Hpt0Ceb0dcJssyPcRl1pFk2h/3x8tmj0aHV2FQomg5fHWk
+	 NZcIkvEODWK4xj30JL752De8z14C/DX9diBmFXROlAmaL73VcaKvK0xUy8/ytlslyLt4Z
+	 Ifl/69hIc7yBJ30j6Zgt/HqCBP/ngGdqb3yz5E6iQ2X7E0Gaw2wMTAomTmcrXHzEzhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hpztJ3C0;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aG6nGVSx;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE75606A322
-	for <linux-pwm@vger.kernel.org>; Fri,  4 Dec 2026 17:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE75606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08F7606A322
+	for <linux-pwm@vger.kernel.org>; Fri,  4 Dec 2026 17:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08F7606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hpztJ3C0
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso14053225e9.1
-        for <linux-pwm@vger.kernel.org>; Fri, 04 Dec 2026 09:51:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aG6nGVSx
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso470787f8f.1
+        for <linux-pwm@vger.kernel.org>; Fri, 04 Dec 2026 09:51:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796406669; x=1797011469; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=;
-        b=hpztJ3C0Vj0YVQHkjxGC5H0lyDXTn2mX1nyNDh4Fm3JCsaAnIro6xUia9g9lLHogaO
-         15qJy+GW613fVXj+dTJ+kpivYNcGD0eavkYPerT9Hph9k4RNgQAPyIjR1HARu9qD+56R
-         vA3IuHFUpgBHp6vwPRJNpp3lTTx+g8XHca9iDFZsA9uRkL/lTsiI0pefrSuYBQPxh9Ea
-         kizfg6NQueffEVQ2B2OqFl6LFw4+Mc0b7/5RRAF0qilhHjGygavIlAqEvyc4D4q5EBcm
-         xJFUyk9FQZ8tSTMzg0/OPnePh175Pj0b3jRL2SdA8bdVL4FaoOVmByk/JfUiwee3kk8A
-         MIWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796406669; x=1797011469;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=baylibre.com; s=google; t=1796406671; x=1797011471; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=;
-        b=ulUBc0rV3P5W0zMXqFaEmNuP0wyWcVF9DvcEc1enmGKBg8EXKd+iitjsRkT0c6AVlE
-         ZYItqorPsGqYSc6GyFYanhIWb0RMTn/P6xsAz4hZho989+mUVqRvTDmNJunMvBvo/Pdm
-         yQksjbsBYff68wUWyAHSASqcpFVwN6ipo15UrKh902To8LqedQ0mHwd3+qhjezJiu640
-         jhwBX5g7bCX0Czr/igFa1kFcPLBA0F0yoaOc6hEhj95KZ8h8ekGxYIXfVQpjDErVjMFL
-         z/ZyU7+O6NERueGFqVRYIhcSjSo8Lsuhe5XTUZLcwy9D6G/DACk3Vgn3kTovRzKb4jLs
-         RNyw==
-X-Forwarded-Encrypted: i=1; AL+hErFmrETkTnBgMI81zFPWqR82VNVcpX+BvWA9Dh1p6FlzKmlhfaCNw7yNuUaRFoCX+ZneBioFjHcnVAw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86oMRawO5ld1pCsXQpSWroSj5yws6oAIGD7Bs8+PpIyaRueK9G
-	2tc1S7jcXkj1Jvn7q1zRgPWlVytNzpFZaN1pvX0xKwcCAOltQhb0uaX1u+fX07cr88s=
-X-Gm-Gg: AZFdTZcxbb5d6cOkyqIM8g2aNS0+eukp8bZSZYMyww5YmScjtgNPOJrUBt1PfSZ8Vfo
-	M/yKpMMjP6h5tLsmF8v6Kjfdnq/otZqg9dw78hVYhOucHmYv/5y0jQ4dfaAMCcNW6iRacoDmRIC
-	DOkFXye52DYg3L+qh5KLE9w+pgGZyZBzlSlXdvyRmknpWrqs6WK71AZcBcf/z4vkqBZ93OTQDeF
-	L0yXXvvux25mFqNIF6xw+xkZsDMtPPxUnQpApMcq4+x7dxFXC+AwQPEl72zhGFpn5sa0y/0OPGy
-	Clpt7xljOGO7nBEcj79kVn4HwtoXRhX7CLGk3tUdaCHPD1RH0ONnjMv0T7Y718D4H0SpJ/RlVuP
-	k30+rUFVD9aGnp5C2dCRpY2UmesgWpGdbc8BG6weBnR9E2rpeDMQZrtUmT+sE+ostxGkKM3NTZR
-	N3qHfy6dmd47jSjbupnfPrSoBCENCKVQiG1N9TWlW+EqcmCOXwvOAOJeqDlYc4HpZyrLY87Qj9q
-	XY8B4Z7gucJjvkb/ZBCNgMeEdr/NDkoCOPZyUi4mI1G1mwkczbXRatyHQe8WkmnJM8+KDTuhWF+
-	FSnVkZGq9YZeiY4DMeNnRKRopChGzj53bZVA7n/r2pITkHDQqOVK0dqpTnabExsejAiF7EyBohU
-	4eiXCHzRoX7eQYPdS
-X-Received: by 2002:a05:600c:b8d:b0:4a1:cfa7:e968 with SMTP id 5b1f17b1804b1-4bbeb8b8b6bmr55368415e9.21.1796406669723;
-        Fri, 04 Dec 2026 09:51:09 -0800 (PST)
+        bh=dOEiB9dspLfvtkPwzN2jYNkg0ffhSSa9tg6gafYOZdg=;
+        b=aG6nGVSx20X9UAWTcw6Eb6x7x5V/FSbJYleYwxUNgJM8KLQr4rwhXqgIKqtNzQnbYV
+         6/wIV6UZYyBmqANesQtcsJ6W/FCaRh0hAXWzQb3FzHhbWndeqCeybnTccisK+i/OOhWZ
+         mPVR858TRLZS9tyt3zv6IQ5RvkGuJ61bC/LnkwKJvJ5qm1aJr4NdhxZgMKQAz/lVV4Ue
+         DKNIpSuMb6bh27JQYltNjxFolkbLwbwJUHd6KCkUHo9Nzj7Bz3fNiLQ+qPt+PesJ5uCW
+         bPcnykgsHKzYMMNrBdWVBXtXp5kqqgVG9mcC6d0zGtOgO5mmbEIcgF9L/3ua8jH2rIds
+         ZO3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796406671; x=1797011471;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dOEiB9dspLfvtkPwzN2jYNkg0ffhSSa9tg6gafYOZdg=;
+        b=JKx70pQuBwalMq4k/vhaK6BxRfCeosDQVrtI0P+yIr11IVD6Qq9wXkg5CtpVjNc9TT
+         K73aCvDIni+a8ofRMgfnzqwUTOGl0xv7++mlGK/evnQU9VkKLSPQ3oRRZa8Nl40qY1kq
+         U3y4etEVNYn2OL0FDkZbtmZPkLrD677PAyn4lEuu6CiKvGPkUwYXyxf1jDaiepKaMKsY
+         OYIGsiR1fFaLQTrl3SqhrgiG4FjTevdMUcjEb8vC+mFrAT8cT6cc482c12gPUQxSxIhf
+         VymYaII709/0ZRGnAmUqD4W1pv15Gpi5LX6OrTQD85+Hpw1BLlrX11nGMwsRc0jRw2qL
+         +ecw==
+X-Forwarded-Encrypted: i=1; AL+hErFRLZluHDPyfBGZ/POlsKag3C6bLIXwMPp/m5UzHJLdSGgRqVYMdr01HMScTO4Azvg+hoF6o52/rvg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkAg0nA09pVyTKs8/REDnHDIB85Un++rUjpcSMB4mFnBt8H7Zb
+	ukNgqJllOVfHA/xnQHpe8gtP7AcPqonGe2dgcE8xYIjDSBEv5DvlJNHizJm2I6OBG8g=
+X-Gm-Gg: AZFdTZcR16FbzN0CuNqVKkauk3+qpKDS7qFZeB1qFUr/jurTMSMZnzhpBLXsRZKbhaE
+	9SOP7xwmAYJP1Rk9onqcdcEiUgKNInIbFTZymrzqwxI3YjHH7GAvBLwJCYYFasxm+yEsHpDhhDv
+	LNNObuKQlpSxop2PAg8QjAnhSMnyc2Yr6ShUkRvnp47nScuvbzdAjbR82SZFZvNVJTrvrUfqJzt
+	w1R/f+cTMgUGqicJ1EMRqvkVL0SOobZ1DwQWwFgzkQUU4mPnQeyuRvz5c1+jXW2D8m1Va9bnEB2
+	6ri1oxcso4H/5CKexzP/NgLXGUA4y3Vtk8n/ifp5bOL1cCxCuba9EyWiaKVNHkh1qR07t7eTStk
+	1QNYHf8L/SQRlxvZrLvx4YOSj1ezdFUT6mQ7oEVlLmoa2vfkpR8f14QwICLj0Zms6mBFzGyc1eP
+	CKLTeJ3EzQ9+wtVgoUFfbQaHvTkWIBoTtSpn0MhvCPUY7n9VvfJPQRSILGpO754fKqo60VE6JQ6
+	FD913I4LdjMsSJHL+0dUYyND/D9fQoUmNMEXrq2J8M3dGm7yd+WmdwE03ZK8I0BoO3VPDn+i145
+	YMlie+iwsCeysc5jdGa4MqfzCzafia3aD+hSuDexPbkuqhTNZ9K719rRagTW086Qv8CryPo2UL7
+	+oRzjBTZc5H9QuxQoGlRrA4Dh1mLfwqHIy5HZHA==
+X-Received: by 2002:a05:6000:144d:b0:4d4:24e9:68de with SMTP id ffacd0b85a97d-4d424e96915mr663925f8f.57.1796406671180;
+        Fri, 04 Dec 2026 09:51:11 -0800 (PST)
 Received: from localhost (p200300f65f125a0859527fc260e5ded0.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:5952:7fc2:60e5:ded0])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbea285a26sm66136965e9.7.2026.12.04.09.51.09
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d1738cfa05sm6828377f8f.35.2026.12.04.09.51.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:51:09 -0800 (PST)
+        Fri, 04 Dec 2026 09:51:10 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Florian Fainelli <florian.fainelli@broadcom.com>,
 	Ray Jui <rjui@broadcom.com>,
@@ -88,10 +90,12 @@ Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
 	linux-pwm@vger.kernel.org,
 	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v1 0/2] pwm: bcm2835: Convert to waveform
-Date: Fri,  4 Dec 2026 18:50:57 +0100
-Message-ID: <cover.1796406346.git.u.kleine-koenig@baylibre.com>
+Subject: [PATCH v1 1/2] pwm: bcm2835: Adapt register naming to BCM2835 manual
+Date: Fri,  4 Dec 2026 18:50:58 +0100
+Message-ID:  <33eb5c9e51151f3c965e9702e613d859b7ab44f9.1796406346.git.u.kleine-koenig@baylibre.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796406346.git.u.kleine-koenig@baylibre.com>
+References: <cover.1796406346.git.u.kleine-koenig@baylibre.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -102,36 +106,125 @@ List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=764; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=nSNOGxh136bVYPq1Tk/O1QdRUWR/I3dIdRRZgF98B4A=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEv2Brc2jmYHmItmff76BkfGkCRwTo3N29LErz 0jpc/jjtQOJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxL9gQAKCRCPgPtYfRL+ ThjlB/0XO+Yx5JfZKFw6Cab6xr+9F81dZMa59BYDeYJ6b6gNmcHQc6Ao1V0QgoT1wVJTvYnb4VV DYIkvMnD7E92BRZKtdD9AcVG4m5Kg3WGOni6J42yhSPgDVwPLveNjTVtu64/zK/sLVXgArF2F0a e7IcsdUXapyRKwuN6rTPBSH+VaIWM8nhrayM/e3CZCbq/PfCP3YI0wbsWxQM6fQ7ihRnMgn6LJp KXJ0BzzDrPMtY0jl+wRv6fTPxiKes+TQJlGPrvty5N2DBoWw8Cc+zxQCmOEZ5Q7tj3WQRlIdbVa N27fQukx4AKq9FNIYHwei7Y14r1pA9ZqgEmkZHGRcQ5IJ9kB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4177; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=2XHPyvsucfeW6r+gtzKNWriAWe4vaysSd+3aoNZuocU=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEv2E1G1LRA5EdpLqpeZMbpRcYmHxZhQXLfXFA rO7HBMEM8mJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxL9hAAKCRCPgPtYfRL+ TjeDB/9aOOiTHXT/rinr3uldvruHICjbuaBQyMn0cLCjPkIZ9CAUm43deKUfvy1ZvC1lvJDASGM 325z1cQTi+PqXSxusfzNUIedbUVnCLZDtjdD0UHuzNxhkvByB+Nr3ylev7JHkTgFcmaUrVkErfp zAqa07ZrnEKbV4qAxXGL1iSBarlo7XFZrzJ1DXUHFRSHblHs8bP+rbyyXranDOH0kUS6T06Wybq FcD+wzYLEZG9hfvCacuvLM47JTqMT5A1d8lfzeVdsYhpg5vNi46HsSba+LlE2AoxZLBNNmbSD3T /Xl2PBl2LIHyjzdcoh8to07QDgBu67FLN1cGRyoXnrlUFfWe
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Use a common prefix "BCM2835_PWM_REG_" for the registers and the full
+register name for the fields of the respective registers. Note that the
+registers are numbered starting at 1, so there is some explicit +1 and
+-1 involved that cancels out however.
 
-I have these patches sitting in my worktree for a while now. I didn't
-retest all the corner cases on hardware since I worked on the changes,
-but the behaviour was ok back then.
+Also add some description for the registers and a link to the manual.
 
-Maybe the waveform parts in the core will see more usage with this
-popular platform converted to it.
+There is no change in behaviour intended apart from a minor optimisation
+where BCM2835_PWM_REG_CTL_PWEN(n) and BCM2835_PWM_REG_CTL_POLA(n) are
+not cleared again after the whole channel's control byte was already
+cleared a few lines above.
 
-The nice side-effect of this conversion is that libpwm now works on the
-Raspberry Pi.
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+---
+ drivers/pwm/pwm-bcm2835.c | 56 +++++++++++++++++++++++----------------
+ 1 file changed, 33 insertions(+), 23 deletions(-)
 
-Testing and feedback very welcome.
-
-Best regards
-Uwe
-
-Uwe Kleine-König (2):
-  pwm: bcm2835: Adapt register naming to BCM2835 manual
-  pwm: bcm2835: Convert to waveform
-
- drivers/pwm/pwm-bcm2835.c | 242 +++++++++++++++++++++++++++++---------
- 1 file changed, 184 insertions(+), 58 deletions(-)
-
-
-base-commit: d323c02b23e6fb5fa793da658ca11a50d9dfbee5
+diff --git a/drivers/pwm/pwm-bcm2835.c b/drivers/pwm/pwm-bcm2835.c
+index a4fbf9cfc6f7..2d1b7cf3e16b 100644
+--- a/drivers/pwm/pwm-bcm2835.c
++++ b/drivers/pwm/pwm-bcm2835.c
+@@ -1,8 +1,13 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+  * Copyright 2014 Bart Tanghe <bart.tanghe@thomasmore.be>
++ *
++ * The hardware is (a bit sparsely) described in the document
++ * "BCM2835 ARM Peripherals". Currently it's available at
++ * https://pip.raspberrypi.com/documents/RP-008249-DS
+  */
+ 
++#include <linux/bits.h>
+ #include <linux/clk.h>
+ #include <linux/err.h>
+ #include <linux/io.h>
+@@ -11,17 +16,26 @@
+ #include <linux/platform_device.h>
+ #include <linux/pwm.h>
+ 
+-#define PWM_CONTROL		0x000
+-#define PWM_CONTROL_SHIFT(x)	((x) * 8)
+-#define PWM_CONTROL_MASK	0xff
+-#define PWM_MODE		0x80		/* set timer in PWM mode */
+-#define PWM_ENABLE		(1 << 0)
+-#define PWM_POLARITY		(1 << 4)
++/*
++ * CTL Register has 32 bits, each byte holds bits for one channel
++ */
++#define BCM2835_PWM_REG_CTL	0x000
++#define BCM2835_PWM_REG_CTL_MASK(n)	GENMASK(((n) - 1) * 8 + 7, ((n) - 1) * 8)
++#define BCM2835_PWM_REG_CTL_PWEN(n)	BIT(((n) - 1) * 8)
++#define BCM2835_PWM_REG_CTL_POLA(n)	BIT(((n) - 1) * 8 + 4)
++#define BCM2835_PWM_REG_CTL_MSEN(n)	BIT(((n) - 1) * 8 + 7)
+ 
+-#define PERIOD(x)		(((x) * 0x10) + 0x10)
+-#define DUTY(x)			(((x) * 0x10) + 0x14)
++/*
++ * RNG Register has 32 bits and holds the period length in clk ticks
++ */
++#define BCM2835_PWM_REG_RNG(n)	(0x010 + 0x10 * ((n) - 1))
++#define BCM2835_PWM_REG_RNG_MIN		0x2
++
++/*
++ * DAT Register has 32 bits and holds the duty length in clk ticks
++ */
++#define BCM2835_PWM_REG_DAT(n)	(0x014 + 0x10 * ((n) - 1))
+ 
+-#define PERIOD_MIN		0x2
+ 
+ struct bcm2835_pwm {
+ 	void __iomem *base;
+@@ -67,33 +81,29 @@ static int bcm2835_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	period_cycles = DIV_ROUND_CLOSEST_ULL(state->period * pc->rate, NSEC_PER_SEC);
+ 
+ 	/* don't accept a period that is too small */
+-	if (period_cycles < PERIOD_MIN)
++	if (period_cycles < BCM2835_PWM_REG_RNG_MIN)
+ 		return -EINVAL;
+ 
+-	writel(period_cycles, pc->base + PERIOD(pwm->hwpwm));
++	writel(period_cycles, pc->base + BCM2835_PWM_REG_RNG(pwm->hwpwm + 1));
+ 
+ 	/* set duty cycle */
+ 	val = DIV_ROUND_CLOSEST_ULL(state->duty_cycle * pc->rate, NSEC_PER_SEC);
+-	writel(val, pc->base + DUTY(pwm->hwpwm));
++	writel(val, pc->base + BCM2835_PWM_REG_DAT(pwm->hwpwm + 1));
+ 
+ 	/* set polarity */
+-	val = readl(pc->base + PWM_CONTROL);
++	val = readl(pc->base + BCM2835_PWM_REG_CTL);
+ 
+-	val &= ~(PWM_CONTROL_MASK << PWM_CONTROL_SHIFT(pwm->hwpwm));
+-	val |= PWM_MODE << PWM_CONTROL_SHIFT(pwm->hwpwm);
++	val &= ~BCM2835_PWM_REG_CTL_MASK(pwm->hwpwm + 1);
++	val |= BCM2835_PWM_REG_CTL_MSEN(pwm->hwpwm + 1);
+ 
+-	if (state->polarity == PWM_POLARITY_NORMAL)
+-		val &= ~(PWM_POLARITY << PWM_CONTROL_SHIFT(pwm->hwpwm));
+-	else
+-		val |= PWM_POLARITY << PWM_CONTROL_SHIFT(pwm->hwpwm);
++	if (state->polarity != PWM_POLARITY_NORMAL)
++		val |= BCM2835_PWM_REG_CTL_POLA(pwm->hwpwm + 1);
+ 
+ 	/* enable/disable */
+ 	if (state->enabled)
+-		val |= PWM_ENABLE << PWM_CONTROL_SHIFT(pwm->hwpwm);
+-	else
+-		val &= ~(PWM_ENABLE << PWM_CONTROL_SHIFT(pwm->hwpwm));
++		val |= BCM2835_PWM_REG_CTL_PWEN(pwm->hwpwm + 1);
+ 
+-	writel(val, pc->base + PWM_CONTROL);
++	writel(val, pc->base + BCM2835_PWM_REG_CTL);
+ 
+ 	return 0;
+ }
 -- 
 2.47.3
 
