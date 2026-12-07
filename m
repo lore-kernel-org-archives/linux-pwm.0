@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630069;
-	b=FT5iC9BFoUBkTKijR5ggbRgcyBu3yylbe3UYfTtplU2OmrZEpw3bGPTDYUCr4GecI6k0
-	 lXfVCmTWJsKIX53lqSLIpwGNL9oNjcdFFT/mRn2sFzsf0pOseC7xHT0hqYp32tkxQnexM
-	 gIN8gyApOMc53hj8hKsVgIGde42Bmc+avgKbvZ+Ws8Qr/Dn50L6ok3gWw8F4AUdjR+BL1
-	 ceFoCL+5y8pQWbj7oC4fU2+YlL1L37tCZ1faewtcpF/mGg7tqgzW+zqY1BGQCg8shND5R
-	 hkWioAzFmcbX4VUqNK/cSnu+TTExIn+WmE/gnFVr5PJXyO+5yxLwdVuC5PeQNosS3LQ==
+	t=1796635329;
+	b=1aAPnpL04Y0gEn9oVAA/3gA+Mc9H6D7He938wDTFi45/BbPNwgt5z5znY/ULqFF/DU3b
+	 2TI57ADS5KM37PQ2rTDw7EUSc8eXSmzR3O+waKXN7iTmxObeMFEOsPnMtYOJ6EvtfCumo
+	 s2jbzvRhXLlOgPKoz0XlQCu/xfacUxCNLFAT2sxJ0m2g9I1vsjBKnMmT/PQ62QMr1oqE3
+	 rAJ3nY9LydQXKOLU00DiukiDeSfuVALMmqJDcWHrvlxUznZ4vkSVWoW95leLCEBZlbjY4
+	 jwOUf1+g9nM1B0rRZ0+8iZKX7hTeynkHkO54Yix7rTu9pfYoWwvAZSwxn+1zTapWYLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630069;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NCSQH31DnxcyxV/uoH6QmiS3gE56UlqTR/3a0xOMZIA=;
-	b=1O2o0Wiu2g4k18FCDxb63qD4d2QBmR1D0R00IsPObiI3tVMEg2xSyaxSZFv+eUqgkDZo
-	 LOhTAGDAAsVmvrTy3RdFSHE8h9MzdcL1bMByS1mB91mir8TEbgsavEfwAW5UZLPFaYvQG
-	 K7owUEexouxgV7MhZv/T091wINnMZ9BrvDz7/+wZhqBsptsMqwQtGJlcH/OhzXrKXgr1Z
-	 CjvTfynStQESgFh34LWJOTcSq16sEzRm62MswP2vZLHfOhzIIkjSEMLQxpYJjFnW9hKG9
-	 1A/45WjMxevOfhvBeM9cFSoNyKuSdUKg10hVRQPSMMCiMvxAHU3G9m0CYRal/vdaFoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635329;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=NmC8FfX6tYBXcn63LbFDkoeZcm//V5gYgXIvu25EifQ=;
+	b=fWgcHJPL5UVTPDCsiu+QWUrk3Wt3zBq+KSIrxMs6+dKC9Bo9oXjwh6jHE8ayXP+SC82x
+	 +y8W0SEhN4H5Bmd+RaYdXcf0+kEvGiGy8dcib6Lp7vQfEOIy36AVICfcvLIFgTFYH7Aas
+	 o8lKZk034T0u6yVkZrSOMZicMywEft/TXTr69U0hbi2n/ya4aeFRPFgu90WdoXPv9mKUL
+	 gac0FVBVmeQXw1d0Pl+L0x4Qs5gn3zCV7Nxnyri5Wuh+Sbsf4c8Lwp3YoSsxzPgmE/kSf
+	 Qq/WgOyYqBuIAuCeSIKQP7+wPP1nfFFEM0KlipxWnrGSpVfcu/HphBIHevG66A0nkzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2nm3YMK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 179A7606A31D;
-	Mon,  7 Dec 2026 07:54:28 +0000 (UTC)
+	dmarc=pass header.from=eswincomputing.com;
+	spf=pass smtp.mailfrom=eswincomputing.com;
+	dkim=fail reason="signature verification failed" header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=BY3u0xTb;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3087D606A31D;
+	Mon,  7 Dec 2026 09:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3087D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eswincomputing.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eswincomputing.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2nm3YMK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1F4DF1F0093B;
-	Mon,  7 Dec 2026 07:54:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796630068;
-	bh=NCSQH31DnxcyxV/uoH6QmiS3gE56UlqTR/3a0xOMZIA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S2nm3YMKrUqNQEUn+JQjJI5BId+DxEVSuZdQ7by5Y54zN/xbCfuvWikfh6e0NvCV/
-	 gCWY6LRkhsqu1UlJFiXATYKhqRs8R04wrBsIKobox3+8htwuQmbNajy+E4pTs4wRVU
-	 38sM35dVf2NMURqGrcgLgMdesap8lbt+ivdzbQSp4Qbge7CLqFyhQQBYQsDjiAkf91
-	 z6o4wBQVoh6GlspcXXbFCyrCM9dD6jIcoIHaTaa2zBj/UivoefCbOrATtdrqLAuww9
-	 SRXtJkKGNA2lEjfd1uZwaw3pw7H7zZMUCvQuORt8e5NnmgJqmV1qtR2MLThw3nbyXw
-	 ecDIPyBctLJrA==
-Date: Mon, 7 Dec 2026 08:54:26 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Michal Wilczynski <m.wilczynski@samsung.com>, 
-	Franklin-Qi <yusq77@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-pwm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] rust: pwm: remove unsound Device::chip helper
-Message-ID: <axZl23rMEu3edcNG@monoceros>
-References: <CGME20261203104315eucas1p11120dbb54f34d4c9685d7ab8c7482a9d@eucas1p1.samsung.com>
- <20261203104241.101453-1-yusq77@gmail.com>
- <16b23dbc-f929-4e29-b7c9-0418aa0d8915@samsung.com>
- <CANiq72kvA9MMAo-Bt43Q75OKMXQQpMKHc4Uozh=SSc1hkxJypQ@mail.gmail.com>
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=BY3u0xTb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=eswincomputing.com; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=8WWhddPCVROqrPcnFnS3r7VoYtLYAu/YJQPr
+	t0Gv8PM=; b=BY3u0xTbkqCDnrEpYV3J/Byk2H3PKs4cQORYvdwUrFWrIL3kmjaP
+	GDFX3szYmiw/HakbK+JayTWjRClCi/u8QWaPMetzBJEA8JWBnTPsP32zAh1mUXdY
+	ayqDn/89aKS038lriqz+1HwCSja+0EV2UVEp+aaj1iXWSxsQGTWyJsU=
+Received: from dongxuyang$eswincomputing.com ( [10.12.96.14] ) by
+ ajax-webmail-app2 (Coremail) ; Mon, 7 Dec 2026 17:21:36 +0800 (GMT+08:00)
+Date: Mon, 7 Dec 2026 17:21:36 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xuyang Dong" <dongxuyang@eswincomputing.com>
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	ben-linux@fluff.org, ben.dooks@codethink.co.uk,
+	linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, p.zabel@pengutronix.de,
+	daniel.lezcano@kernel.org, tglx@kernel.org,
+	ningyu@eswincomputing.com, linmin@eswincomputing.com,
+	xuxiang@eswincomputing.com, wangguosheng@eswincomputing.com,
+	pinkesh.vaghela@einfochips.com
+Subject: Re: Re: [PATCH v14 0/5] Update designware pwm driver
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.2-cmXT6 build
+ 20241203(6b039d88) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-72143050-eaf5-4703-89e0-86624513b4ce-eswincomputing.com
+In-Reply-To: <axGhJdm_G2F2m-7E@monoceros>
+References: <20260730111425.1680-1-dongxuyang@eswincomputing.com>
+ <axGhJdm_G2F2m-7E@monoceros>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -66,54 +72,31 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="bmeg7hksmcvp7yhf"
-Content-Disposition: inline
-In-Reply-To: <CANiq72kvA9MMAo-Bt43Q75OKMXQQpMKHc4Uozh=SSc1hkxJypQ@mail.gmail.com>
+Message-ID: <21b20c23.13f7.1a24fcf036a.Coremail.dongxuyang@eswincomputing.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:TQJkCgCnYhygehZroNEDAA--.1499W
+X-CM-SenderInfo: pgrqw5xx1d0w46hv4xpqfrz1xxwl0woofrz/1tbiAQEOAmsVjjssX
+	wAAs0
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-
---bmeg7hksmcvp7yhf
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] rust: pwm: remove unsound Device::chip helper
-MIME-Version: 1.0
-
-On Sun, Dec 06, 2026 at 03:01:14PM +0100, Miguel Ojeda wrote:
-> On Fri, Dec 4, 2026 at 11:19=E2=80=AFAM Michal Wilczynski
-> <m.wilczynski@samsung.com> wrote:
-> >
-> > I don't think this needs Cc: stable, as there are no in-tree users.
->=20
-> Yeah, it is not a big worry, but in general, we do our best to
-> backport soundness issues where possible/reasonable:
->=20
->   https://lore.kernel.org/rust-for-linux/20261020163358.176088-1-ojeda@ke=
-rnel.org/
-
-OK, I applied the patch to
-
-https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-=
-next
-
-with Michal's R-b and kept the stable tag.
-
-Best regards
-Uwe
-
---bmeg7hksmcvp7yhf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWZi4ACgkQj4D7WH0S
-/k4JCAf/c4ZnNe8xKB3mCt/ytvDMCpfRKNmG+FicKlwJg8xHij6tUKtua5+9rfSy
-2XvD/kNjahUjH+k9SR1yedLevVHYJEYhJ1OOabP5/RYjSmpW9FdlZu5XpCr0Rzc0
-nlwc/Gfm428D6fNbk9neMKBqWhjZmH//DIjKP8OB9XyAdC9LLWIEenbAtdj6IVTH
-SdW8E3IKUmmN7/yclCwDlLUhmkag+VLq3s/cVa6Xu+eh6EGBH2EFfI/FqxjX3sbb
-CdUkPEsaZdiUF1+jht1OLzpjw8orQdMpWKjV/hRexuP++eZu5q6X1QO2kTS+cuSt
-qhjTb43khUTMU4Onkev7yvJnXcXgqw==
-=MPzD
------END PGP SIGNATURE-----
-
---bmeg7hksmcvp7yhf--
+PiAKPiBPbiBUaHUsIEp1bCAzMCwgMjAyNiBhdCAwNzoxNDoyNVBNICswODAwLCBkb25neHV5YW5n
+QGVzd2luY29tcHV0aW5nLmNvbSB3cm90ZToKPiA+IFh1eWFuZyBEb25nICg1KToKPiA+ICAgZHQt
+YmluZGluZ3M6IHB3bTogZHdjOiBEb2N1bWVudCBvcHRpb25hbCByZXNldHMgcHJvcGVydHkKPiA+
+ICAgZHQtYmluZGluZ3M6IHB3bTogZHdjOiBBZGQgZXN3aW4gY29tcGF0aWJsZQo+ID4gICBwd206
+IGR3YzogYWRkIG9mL3BsYXRmb3JtIHN1cHBvcnQKPiA+ICAgZHQtYmluZGluZ3M6IHRpbWVyOiBk
+d2M6IFVwZGF0ZSByZXNldHMgcHJvcGVydHkgaXRlbXMKPiA+ICAgY2xvY2tzb3VyY2U6IGR3X2Fw
+Yl90aW1lcjogVXNlIHJlc2V0IGFycmF5IEFQSSB0byBoYW5kbGUgYWxsIHJlc2V0cwo+IAo+IFBh
+dGNoZXMgMS0zIGFyZSByZWxhdGVkIHRvIFBXTSBhbmQgcGF0Y2hlcyA0IGFuZCA1IGFib3V0IGNs
+b2Nrc291cmNlLgo+IEFyZSB0aGVzZSBvcnRob2dvbmFsIHNldHMsIGkuZS4gY2FuIHBhdGNoZXMg
+NCBhbmQgNSBnbyB2aWEgY2xvY2tzb3VyY2UKPiBpbmRlcGVuZGFudCBvZiB0aGUgZmlyc3QgdGhy
+ZWUgcGF0Y2hlczsgb3IgaXMgdGhlcmUgYSBkZXBlbmRlbmN5Pwo+IAoKSGkgVXdlLAoKWWVzLCB0
+aGV5IGFyZSBvcnRob2dvbmFsOiBubyBzaGFyZWQgZmlsZXMsIG5vIGNvZGUgb3IgYmluZGluZwpj
+cm9zcy1yZWZlcmVuY2VzLCBzbyBwYXRjaGVzIDQtNSBjYW4gZ28gdmlhIHRoZSBjbG9ja3NvdXJj
+ZSB0cmVlCmluZGVwZW5kZW50bHkgb2YgcGF0Y2hlcyAxLTMuCgpQbGVhc2Uga2VlcCA0IGFuZCA1
+IHRvZ2V0aGVyIGFuZCBpbiBvcmRlciB0aG91Z2g6IHBhdGNoIDUgcmVsaWVzIG9uCnRoZSBiaW5k
+aW5nIHVwZGF0ZSBpbiBwYXRjaCA0LgoKVGhleSB3ZXJlIGJ1bmRsZWQgaW50byBvbmUgc2VyaWVz
+IG9ubHkgYmVjYXVzZSBib3RoIGhhbmRsZSB0aGUgdHdvCnJlc2V0IGlucHV0cyAocHJlc2V0biBh
+bmQgdGltZXJfTiByZXNldG4pIG9mIHRoZSBzYW1lIERXIGFwYiB0aW1lcnMKSVAuCgpCZXN0IHJl
+Z2FyZHMsClh1eWFuZyBEb25nCgo=
