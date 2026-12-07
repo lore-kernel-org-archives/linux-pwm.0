@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636620;
-	b=x5QhK2/9szTx/OiKZoNmPyKX7L3YfP7DKT4ehc/xQj91W31iIR80Qq964zJYcMKeNTZB
-	 NEW0w+4w1xlMRD/CAECmwhJjD/EdjCr36QUabPHtyPiqqvnjQgM+zqUMiHo5g3GdJiIEz
-	 ArUYUtC7EIpjS5bRD9KeMygG65B5vihhpBxVZYhgBv3DbNr7Nsi8NeVgZDtk2REY7D4eF
-	 1O0letzRaVOLprsnNEukMgDYsfaIKu6TQ+G8M2gQA+TUxHZpJhLLOIvuQAnPn9pAJydBn
-	 53yVXEe7lHk0CvjkYiM5sBMVpm3HlAH3G9i9YSfe+rm4PHS5e417BIbxsyfZ+6TIHkw==
+	t=1796641010;
+	b=J7yOnDiKo1x8jjcYDfSnIVyShtvlYS0jacnyJdJYnhU1VI7gD4eMtfoXwPvCEl2wtZkZ
+	 iadS7JclrI/bfA53QsPPPSICqBNUej8+HjcaNKwcezFH3eyrBU7vOG+Ui1zjEiG77vbKI
+	 pmNIRKw1wG7IcUr+UQd5Ucbbr87QyhviMf5rgeLTr1LQO8YgozJ8Meb5yo0nxLtRX9/mK
+	 H05ftZJRss3/6QOYFfPQoCUoXBJr5pVR/WlZM5iuxCcJ7UeOqckk6vZDDPsIZNMX3xEF0
+	 U3146VuN3WxF6DfB54dytY5bOTVKzexjc1JmxL9+UQ1HRhdFvGh2IIW5llGzDEJo5vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641010;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aLj5lUi5ocg5hNbhy+ReTN//w7rVCGfQZIZgRGzaFa0=;
-	b=hTpPiu6m/u32CEt1BE8DdQ65OsEspDdxke9CJnMnLvz7SZ1UFyxTzDrFEdz2z5AIY1rp
-	 j3/UbZuCDOd73iGSgDfBEBw0MTEhNIln5OZvFZPODlK4O8zW/8Xeyp9YzeB2T8Gt03eue
-	 5reRPHIxIjOII/4ptsFqQJ9wAKMvMdQSuoPJmfywS1T56f1FxCRf5RsV/ytgujd92DgCa
-	 wqeZZghs/f4IGrpjLQeWcT06iXaIyiFqn+mSlhEymm79IXkVrb9YQCkxsUEhrk+7Wridc
-	 ZSfZhiuSOGTHvbim+UrelDmgoeYLisrGZ10h/roLfV8EV0oswsOci347KhPdQ2fBvmQ==
+	bh=1CS9xBRjfGBWGoP3zr7c724N8iQBmMedmuVLRs+3Ylk=;
+	b=vsQQNemtkfWYK9Ms4/vXMOOqZj+9ObfzWnO9kScr570QeeB/IG7wVCYFOON/LwJ5Bbjp
+	 VxiKZXV8W2/WJYkX+n1BD69dcXC24xwmppHYF6eGrj4xQnWpUcTJmaTM2+Ast0q4Z4nUf
+	 W3hBBJgEbyD4/hRwBMdhC0WGlX9Q7B6f68C+aM9wW1xvbNQa5BXvH5FJVCBvKy4LlpHk+
+	 PS3Uu2DLj/6AC74bghPE9JCLWD1ffLPS0YpVa3VU/oqIwEAhumNOi7zCvOGVIGMjnjgqh
+	 J/PTC4XKNlKN2mOVZGDwI/ZKszaZSx0H4UqwUN/R6RHpVJELk0OnJMJrVhYpfviVQdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCESU7aE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8y0bcO0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5CE67606A33C;
-	Mon,  7 Dec 2026 09:43:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A5AB606A31D;
+	Mon,  7 Dec 2026 10:56:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCESU7aE
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 789C31F00A15;
-	Mon,  7 Dec 2026 09:43:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8y0bcO0
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2CD921F0093B;
+	Mon,  7 Dec 2026 10:56:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796636620;
-	bh=aLj5lUi5ocg5hNbhy+ReTN//w7rVCGfQZIZgRGzaFa0=;
+	s=k20260515; t=1796641009;
+	bh=1CS9xBRjfGBWGoP3zr7c724N8iQBmMedmuVLRs+3Ylk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LCESU7aEySzlz/EsqnC1PE8Oqzm1KiVkTKNkTLQASM6VQKwLEEW9voYkRUMyRvfgg
-	 VWZ7JvLWzgua5c19nXCJ9QhqUB9TyjH4SDxEj9gfY+GVxiTrWJooAuQjkzeESf6Pec
-	 tSghN5ahyl68OgQN4+bgwS/aVs4Mx2NrJJ1f9AZRH0Zj7NbAZBwFo6aZgShdK5wv2F
-	 aRaoa1zwL8sDNCjLX9kdVYB9O12d+j9X4sbLtN+3wkoAcWsNcjkw/FB3w8V1bMyY1s
-	 PKjF8cZLrHLEh7XDRJb71No3qA1s+BCkpvkJHXhkBwwzbUNJLri345j1WxDvzTWbAB
-	 eKezUDPTzsBJw==
-Date: Mon, 7 Dec 2026 10:43:37 +0100
+	b=l8y0bcO0DjC0baCSHDaxXh+EZkxpH1RY/0sD6SkOe3fUCeq77X4udXgp5agoZLK0r
+	 XjRBmRpcTh2JiuJu6N/F0U70Tq6qGDOzmfHF/xBS+L5u3n/5YGPjL3PbTnuNPo/cZC
+	 OHZa476ecnrgvF9tfiw2FxiOxSDFDMg3vqYRYOfqImnBTmRin0PwEU+oiS8JfZ/tEa
+	 VOhFkWcy8yOFeTNwpBRs6Hu/Nm3LXoYN8O5esqOXdCRYId99GoYjGgw/YaVdWES472
+	 HJxr4leOnPc/VE5SPlV9+1zhdr70MWr8YwpWIZTFj0JvuPfGaE+PrTEbt3ONWa7kKX
+	 VNGXfJxFz4FSA==
+Date: Mon, 7 Dec 2026 11:56:46 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] pwm: atmel: Fix arithmetic overflows for long periods
-Message-ID: <axZ1nSdytIz_DzXC@monoceros>
-References: <20261016161221.16553-1-kmehltretter@gmail.com>
- <20261027022755.52912-1-kmehltretter@gmail.com>
+To: Nicolae-Daniel Deaconescu <Nicolae-daniel.Deaconescu@analog.com>
+Cc: Sergiu Cuciurean <sergiu.cuciurean@analog.com>, 
+	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: adc: add ltc2387 driver
+Message-ID: <axaJhgMUbT7X-7NF@monoceros>
+References: <20261027134409.76824-1-Nicolae-daniel.Deaconescu@analog.com>
+ <20261027134409.76824-3-Nicolae-daniel.Deaconescu@analog.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -60,232 +61,361 @@ List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4qrjm3evmwouozed"
+	protocol="application/pgp-signature"; boundary="6zzszq7qhgjcq2rv"
 Content-Disposition: inline
-In-Reply-To: <20261027022755.52912-1-kmehltretter@gmail.com>
+In-Reply-To: <20261027134409.76824-3-Nicolae-daniel.Deaconescu@analog.com>
 
 
---4qrjm3evmwouozed
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+--6zzszq7qhgjcq2rv
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3] pwm: atmel: Fix arithmetic overflows for long periods
+Subject: Re: [PATCH 2/2] iio: adc: add ltc2387 driver
 MIME-Version: 1.0
 
-On Tue, Oct 27, 2026 at 03:27:55AM +0100, Karl Mehltretter wrote:
-> atmel_pwm_calculate_cprd_and_pres() first multiplies the requested
-> period by the clock rate in a u64 and only then divides by
-> NSEC_PER_SEC. The product can overflow even when the quotient and the
-> resulting hardware configuration are representable.
->=20
-> For example, at 12 MHz a 1600 s period has 19.2 billion clock cycles
-> and fits with prescaler 3, but the intermediate product exceeds U64_MAX.
-> It wraps and the driver programs a period of about 62.8 s instead. This
-> remains broken after changing fls() to fls64(). The duty-cycle
-> calculation has the same overflow.
->=20
-> Use mul_u64_u64_div_u64() for both conversions and use fls64() when
-> deriving the prescaler. The multiply/divide result cannot overflow if
-> the clock rate is at most NSEC_PER_SEC, so hold the clock rate exclusive
-> and validate it at probe time.
->=20
-> The reverse conversion in atmel_pwm_get_state() can overflow too: it
-> multiplies CPRD or CDTY by NSEC_PER_SEC and then shifts the u64 by the
-> prescaler. Convert the scaled clock ticks with the overflow-safe,
-> round-up helper instead. Explicitly saturate values that cannot be
-> represented by the u64 nanosecond API, rather than relying on the
-> architecture-specific helper's quotient-overflow behaviour.
+Hello,
 
-The commit log is too detailed IMHO.=20
-=20
-> Fixes: a9d887dc1c60 ("pwm: Convert period and duty cycle to u64")
-> Cc: stable@vger.kernel.org
-> Reported-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
-> Link: https://lore.kernel.org/r/atnHHaOwTkI78_tc@monoceros
-> Suggested-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
-> Assisted-by: LLM
-> Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-> ---
-> Changes in v3:
-> - Use mul_u64_u64_div_u64() for the period conversion as suggested by
->   Uwe, and for the analogous duty-cycle conversion.
-> - Fix the corresponding overflow in the get_state() conversion and
->   explicitly saturate results that cannot be represented in nanoseconds.
-> - Hold the clock rate exclusive and validate the rate bound required by
->   the arithmetic.
-> - Rebase onto v7.3-rc7.
->=20
-> Testing:
-> - Built an ARM zImage with clang 22.1.8 and W=3D1.
-> - Passed 14 host boundary tests, 53 oracle-checked SAM9X75 QEMU boots,
->   and all 20 PWM device-model qtests.
-> - Passed 89/89 checks on a physical SAM9X75, including overflow cases.
->   A 69.175-second period measured 69.210 seconds between interrupts; no
->   kernel errors were found.
->=20
->  drivers/pwm/pwm-atmel.c | 46 +++++++++++++++++++++++++++++------------
->  1 file changed, 33 insertions(+), 13 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-atmel.c b/drivers/pwm/pwm-atmel.c
-> index 86918523d8..db7a14c66a 100644
-> --- a/drivers/pwm/pwm-atmel.c
-> +++ b/drivers/pwm/pwm-atmel.c
-> @@ -23,6 +23,7 @@
->  #include <linux/delay.h>
->  #include <linux/err.h>
->  #include <linux/io.h>
-> +#include <linux/math64.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
-> @@ -183,19 +184,18 @@ static int atmel_pwm_calculate_cprd_and_pres(struct=
- pwm_chip *chip,
->  					     unsigned long *cprd, u32 *pres)
->  {
->  	struct atmel_pwm_chip *atmel_pwm =3D to_atmel_pwm_chip(chip);
-> -	unsigned long long cycles =3D state->period;
-> +	unsigned long long cycles;
-
-I suggest to make cycles u64 to match the return value of
-mul_u64_u64_div_u64().
-
->  	int shift;
-> =20
->  	/* Calculate the period cycles and prescale value */
-> -	cycles *=3D clkrate;
-> -	do_div(cycles, NSEC_PER_SEC);
-> +	cycles =3D mul_u64_u64_div_u64(state->period, clkrate, NSEC_PER_SEC);
-> =20
->  	/*
->  	 * The register for the period length is cfg.period_bits bits wide.
->  	 * So for each bit the number of clock cycles is wider divide the input
->  	 * clock frequency by two using pres and shift cprd accordingly.
->  	 */
-> -	shift =3D fls(cycles) - atmel_pwm->data->cfg.period_bits;
-> +	shift =3D fls64(cycles) - atmel_pwm->data->cfg.period_bits;
-> =20
->  	if (shift > PWM_MAX_PRES) {
->  		dev_err(pwmchip_parent(chip), "pres exceeds the maximum value\n");
-> @@ -218,12 +218,23 @@ static void atmel_pwm_calculate_cdty(const struct p=
-wm_state *state,
->  {
->  	unsigned long long cycles =3D state->duty_cycle;
-> =20
-> -	cycles *=3D clkrate;
-> -	do_div(cycles, NSEC_PER_SEC);
-> +	cycles =3D mul_u64_u64_div_u64(cycles, clkrate, NSEC_PER_SEC);
->  	cycles >>=3D pres;
-
-To make this match the calculation above, please make this
-
-	u64 cycles;
-
-	cycles =3D mul_u64_u64_div_u64(state->duty_cycle, clkrate, NSEC_PER_SEC);
-
-> +
->  	*cdty =3D cprd - cycles;
->  }
-> =20
-> +static u64 atmel_pwm_ticks_to_ns(u64 ticks, unsigned long rate)
+On Tue, Oct 27, 2026 at 03:44:09PM +0200, Nicolae-Daniel Deaconescu wrote:
+> +static int ltc2387_set_sampling_freq(struct ltc2387_dev *ltc, int freq)
 > +{
-> +	u64 max_ticks;
-> +
-> +	max_ticks =3D mul_u64_u64_div_u64(U64_MAX, rate, NSEC_PER_SEC);
-> +	if (ticks > max_ticks)
-> +		return U64_MAX;
+> +	unsigned long long ref_clk_period_ns;
+> +	struct pwm_waveform clk_gate_wf =3D { }, cnv_wf =3D { };
+> +	unsigned long long period_cycles;
 
-I agree to David's feedback here that max_ticks should be calculated
-only once.
+u64?=20
+
+> +	int ret, clk_en_time;
+> +	u32 rem;
+> +
+> +	if (freq <=3D 0 || freq > ltc->ref_clk_rate)
+> +		return -EINVAL;
+> +
+> +	ref_clk_period_ns =3D DIV_ROUND_UP(NSEC_PER_SEC, ltc->ref_clk_rate);
+> +
+> +	cnv_wf.duty_length_ns =3D ref_clk_period_ns;
+> +
+> +	/*
+> +	 * The goal here is that the PWM is configured with a minimal period not
+> +	 * less than 1 / freq (with freq measured in Hz).
+> +	 *
+> +	 * When a period P (measured in ns) is passed to pwm_apply_state(), the
+> +	 * actually implemented period is:
+> +	 *
+> +	 *      round_down(P * R / NSEC_PER_SEC) / R
+> +	 *
+> +	 * (measured in s) with R =3D ltc->ref_clk_rate. So we have:
+> +	 *
+> +	 *        round_down(P * R / NSEC_PER_SEC) / R =E2=89=A5 1 / freq
+> +	 *      =E2=9F=BA round_down(P * R / NSEC_PER_SEC) =E2=89=A5 R / freq
+> +	 *
+> +	 * With the LHS being integer this is equivalent to:
+> +	 *
+> +	 *        round_down(P * R / NSEC_PER_SEC) =E2=89=A5 round_up(R / freq)
+> +	 *      =E2=9F=BA P * R / NSEC_PER_SEC =E2=89=A5 round_up(R / freq)
+> +	 *      =E2=9F=BA P =E2=89=A5 round_up(R / freq) * NSEC_PER_SEC / R
+> +	 */
+> +
+> +	cnv_wf.period_length_ns =3D
+> +		div_u64_rem((u64)DIV_ROUND_UP(ltc->ref_clk_rate, freq) * NSEC_PER_SEC,
+> +			    ltc->ref_clk_rate, &rem);
+> +	if (rem)
+> +		cnv_wf.period_length_ns +=3D 1;
+
+cnv_wf.period_length_ns =3D DIV64_U64_ROUND_UP((u64)DIV_ROUND_UP(ltc->ref_c=
+lk_rate, freq) * NSEC_PER_SEC,
+					     ltc->ref_clk_rate);
+
+and drop rem?
 
 > +
-> +	return mul_u64_u64_div_u64_roundup(ticks, NSEC_PER_SEC, rate);
+> +	/* Gate the active period of the clock (see page 10-13 for both LTC's) =
+*/
+> +	if (ltc->lane_mode =3D=3D TWO_LANES)
+> +		clk_en_time =3D DIV_ROUND_UP_ULL(ltc->device_info->resolution, 4);
+> +	else
+> +		clk_en_time =3D DIV_ROUND_UP_ULL(ltc->device_info->resolution, 2);
+> +
+> +	clk_gate_wf.duty_length_ns =3D ref_clk_period_ns * clk_en_time;
+> +	clk_gate_wf.duty_offset_ns =3D LTC2387_T_FIRSTCLK_NS;
+> +
+> +	if (cnv_wf.period_length_ns < clk_gate_wf.duty_length_ns)
+> +		cnv_wf.period_length_ns =3D clk_gate_wf.duty_length_ns + ref_clk_perio=
+d_ns;
+> +
+> +	clk_gate_wf.period_length_ns =3D cnv_wf.period_length_ns;
+> +
+> +	if (clk_gate_wf.duty_offset_ns >=3D clk_gate_wf.period_length_ns)
+> +		div64_u64_rem(clk_gate_wf.duty_offset_ns,
+> +			      clk_gate_wf.period_length_ns,
+> +			      &clk_gate_wf.duty_offset_ns);
+> +
+> +	ret =3D pwm_set_waveform_might_sleep(ltc->cnv, &cnv_wf, false);
+> +	if (ret < 0)
+> +		return ret;
+
+There is an implementation gap in the pwm core. The issue is that an
+inverted flag from devicetree is ignored. (This is just a note here,
+it's on my todo list.) So there are surprises if that flag is used in
+the device tree.
+
+> +	ret =3D pwm_set_waveform_might_sleep(ltc->clk_gate, &clk_gate_wf, false=
+);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	period_cycles =3D mul_u64_u32_div(cnv_wf.period_length_ns,
+> +					ltc->ref_clk_rate, NSEC_PER_SEC);
+> +	if (!period_cycles)
+> +		return -EINVAL;
+> +
+> +	ltc->sampling_freq =3D DIV_ROUND_CLOSEST_ULL(ltc->ref_clk_rate,
+> +						   period_cycles);
+> +
+> +	return 0;
 > +}
 > +
->  static void atmel_pwm_update_cdty(struct pwm_chip *chip, struct pwm_devi=
-ce *pwm,
->  				  unsigned long cdty)
->  {
-> @@ -352,24 +363,22 @@ static int atmel_pwm_get_state(struct pwm_chip *chi=
-p, struct pwm_device *pwm,
->  	if (sr & (1 << pwm->hwpwm)) {
->  		unsigned long rate =3D clk_get_rate(atmel_pwm->clk);
->  		u32 cdty, cprd, pres;
-> -		u64 tmp;
-> +		u64 ticks;
-> =20
->  		pres =3D cmr & PWM_CMR_CPRE_MSK;
-> =20
->  		cprd =3D atmel_pwm_ch_readl(atmel_pwm, pwm->hwpwm,
->  					  atmel_pwm->data->regs.period);
-> -		tmp =3D (u64)cprd * NSEC_PER_SEC;
-> -		tmp <<=3D pres;
-> -		state->period =3D DIV64_U64_ROUND_UP(tmp, rate);
-> +		ticks =3D (u64)cprd << pres;
-> +		state->period =3D atmel_pwm_ticks_to_ns(ticks, rate);
-> =20
->  		/* Wait for an updated duty_cycle queued in hardware */
->  		atmel_pwm_wait_nonpending(atmel_pwm, pwm->hwpwm);
-> =20
->  		cdty =3D atmel_pwm_ch_readl(atmel_pwm, pwm->hwpwm,
->  					  atmel_pwm->data->regs.duty);
-> -		tmp =3D (u64)(cprd - cdty) * NSEC_PER_SEC;
-> -		tmp <<=3D pres;
-> -		state->duty_cycle =3D DIV64_U64_ROUND_UP(tmp, rate);
-> +		ticks =3D (u64)(cprd - cdty) << pres;
-> +		state->duty_cycle =3D atmel_pwm_ticks_to_ns(ticks, rate);
-> =20
->  		state->enabled =3D true;
->  	} else {
-> @@ -487,6 +496,7 @@ static int atmel_pwm_probe(struct platform_device *pd=
-ev)
->  {
->  	struct atmel_pwm_chip *atmel_pwm;
->  	struct pwm_chip *chip;
-> +	unsigned long rate;
->  	int ret;
-> =20
->  	chip =3D devm_pwmchip_alloc(&pdev->dev, 4, sizeof(*atmel_pwm));
-> @@ -507,6 +517,16 @@ static int atmel_pwm_probe(struct platform_device *p=
-dev)
->  		return dev_err_probe(&pdev->dev, PTR_ERR(atmel_pwm->clk),
->  				     "failed to get prepared PWM clock\n");
-> =20
-> +	ret =3D devm_clk_rate_exclusive_get(&pdev->dev, atmel_pwm->clk);
+> +static int ltc2387_setup(struct iio_dev *indio_dev)
+> +{
+> +	struct ltc2387_dev *ltc =3D iio_priv(indio_dev);
+> +	struct device *dev =3D indio_dev->dev.parent;
+> +
+> +	if (device_property_present(dev, "adi,use-two-lanes"))
+> +		ltc->lane_mode =3D TWO_LANES;
+> +
+> +	return ltc2387_set_sampling_freq(ltc, 15 * MHz);
+> +}
+> +
+> +static int ltc2387_read_raw(struct iio_dev *indio_dev,
+> +			    const struct iio_chan_spec *chan,
+> +			    int *val, int *val2, long info)
+> +{
+> +	struct ltc2387_dev *ltc =3D iio_priv(indio_dev);
+> +
+> +	switch (info) {
+> +	case IIO_CHAN_INFO_SAMP_FREQ:
+> +		*val =3D ltc->sampling_freq;
+> +		return IIO_VAL_INT;
+> +	case IIO_CHAN_INFO_SCALE:
+> +		/* Referred to the SMA input, so divided by the front-end gain. */
+> +		*val =3D ltc->vref_mv * 2 * 1000;
+> +		*val2 =3D ltc->gain_milli << chan->scan_type.realbits;
+> +		return IIO_VAL_FRACTIONAL;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static int ltc2387_write_raw(struct iio_dev *indio_dev,
+> +			     struct iio_chan_spec const *chan,
+> +			     int val, int val2, long info)
+> +{
+> +	struct ltc2387_dev *ltc =3D iio_priv(indio_dev);
+> +
+> +	switch (info) {
+> +	case IIO_CHAN_INFO_SAMP_FREQ:
+> +		return ltc2387_set_sampling_freq(ltc, val);
+> +
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static void ltc2387_pwm_disable(void *data)
+> +{
+> +	pwm_disable(data);
+> +}
+> +
+> +static void ltc2387_regulator_disable(void *data)
+> +{
+> +	regulator_disable(data);
+> +}
+> +
+> +static void ltc2387_clk_disable(void *data)
+> +{
+> +	clk_disable_unprepare(data);
+> +}
+> +
+> +static const struct iio_info ltc2387_info =3D {
+> +	.read_raw =3D ltc2387_read_raw,
+> +	.write_raw =3D ltc2387_write_raw,
+> +};
+> +
+> +static const struct of_device_id ltc2387_of_match[] =3D {
+> +	{
+> +		.compatible =3D "lltc,ltc2387-16",
+> +		.data =3D &ltc2387_infos[ID_LTC2387_16]
+> +	}, {
+> +		.compatible =3D "lltc,ltc2387-16-x4",
+> +		.data =3D &ltc2387_infos[ID_LTC2387_16_X4]
+> +	}, {
+> +		.compatible =3D "lltc,ltc2387-18",
+> +		.data =3D &ltc2387_infos[ID_LTC2387_18]
+> +	}, {
+> +		.compatible =3D "lltc,ltc2387-18-x4",
+> +		.data =3D &ltc2387_infos[ID_LTC2387_18_X4]
+> +	}, {
+> +		.compatible =3D "adi,adaq23875",
+> +		.data =3D &ltc2387_infos[ID_ADAQ23875]
+> +	}, {
+> +		.compatible =3D "adi,adaq23876",
+> +		.data =3D &ltc2387_infos[ID_ADAQ23876]
+> +	}, {
+> +		.compatible =3D "adi,adaq23878",
+> +		.data =3D &ltc2387_infos[ID_ADAQ23878]
+> +	},
+> +	{}
+
+{ } is more common than {}
+
+> +};
+> +MODULE_DEVICE_TABLE(of, ltc2387_of_match);
+> +
+> +static int ltc2387_probe(struct platform_device *pdev)
+> +{
+> +	struct iio_dev			*indio_dev;
+> +	struct ltc2387_dev		*ltc;
+> +	int				ret;
+> +
+> +	indio_dev =3D devm_iio_device_alloc(&pdev->dev, sizeof(*ltc));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	ltc =3D iio_priv(indio_dev);
+> +
+> +	ltc->vref =3D devm_regulator_get_optional(&pdev->dev, "vref");
+> +	if (!IS_ERR(ltc->vref)) {
+> +		ret =3D regulator_enable(ltc->vref);
+> +		if (ret) {
+> +			dev_err(&pdev->dev, "Can't enable vref regulator\n");
+> +			return ret;
+> +		}
+> +		ret =3D regulator_get_voltage(ltc->vref);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ltc->vref_mv =3D ret / 1000;
+> +		ret =3D devm_add_action_or_reset(&pdev->dev,
+> +					       ltc2387_regulator_disable,
+> +					       ltc->vref);
+> +		if (ret)
+> +			return ret;
+> +	} else {
+> +		if (PTR_ERR(ltc->vref) !=3D -ENODEV)
+> +			return PTR_ERR(ltc->vref);
+> +
+> +		ltc->vref_mv =3D LTC2387_VREF; /* Internal vref is used */
+> +	}
+> +
+> +	ltc->ref_clk =3D devm_clk_get(&pdev->dev, NULL);
+> +	if (IS_ERR(ltc->ref_clk))
+> +		return PTR_ERR(ltc->ref_clk);
+> +
+> +	ret =3D clk_prepare_enable(ltc->ref_clk);
 > +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret,
-> +				     "failed to get exclusive PWM clock rate\n");
+> +		return ret;
 > +
-> +	rate =3D clk_get_rate(atmel_pwm->clk);
-> +	if (!rate || rate > NSEC_PER_SEC)
+> +	ret =3D devm_add_action_or_reset(&pdev->dev, ltc2387_clk_disable,
+> +				       ltc->ref_clk);
+> +	if (ret)
+> +		return ret;
+> +	ltc->ref_clk_rate =3D clk_get_rate(ltc->ref_clk);
+> +
+> +	ltc->clk_gate =3D devm_pwm_get(&pdev->dev, "clk_gate");
+> +	if (IS_ERR(ltc->clk_gate))
+> +		return PTR_ERR(ltc->clk_gate);
+> +
+> +	ret =3D devm_add_action_or_reset(&pdev->dev, ltc2387_pwm_disable,
+> +				       ltc->clk_gate);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ltc->cnv =3D devm_pwm_get(&pdev->dev, "cnv");
+> +	if (IS_ERR(ltc->cnv))
+> +		return PTR_ERR(ltc->cnv);
+> +
+> +	ret =3D devm_add_action_or_reset(&pdev->dev, ltc2387_pwm_disable,
+> +				       ltc->cnv);
+> +
+
+No empty line between assignment and error checking please.
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	ltc->device_info =3D device_get_match_data(&pdev->dev);
+> +	if (!ltc->device_info)
+> +		return -EINVAL;
+> +
+> +	ltc->gain_milli =3D ltc->device_info->default_gain_milli;
+> +	device_property_read_u32(&pdev->dev, "adi,gain-milli", &ltc->gain_milli=
+);
+> +	if (!ltc->gain_milli)
 > +		return dev_err_probe(&pdev->dev, -EINVAL,
-> +				     "invalid PWM clock rate %lu Hz\n", rate);
+> +				     "adi,gain-milli must be nonzero\n");
 > +
+> +	indio_dev->channels =3D ltc->device_info->channels;
+> +	indio_dev->num_channels =3D ltc->device_info->num_channels;
+> +	indio_dev->dev.parent =3D &pdev->dev;
+> +	indio_dev->name =3D ltc->device_info->name;
+> +	indio_dev->info =3D &ltc2387_info;
+> +
+> +	ltc->back =3D devm_iio_backend_get(&pdev->dev, NULL);
+> +	if (IS_ERR(ltc->back))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(ltc->back),
+> +				     "failed to get IIO backend\n");
+> +
+> +	ret =3D devm_iio_backend_request_buffer(&pdev->dev, ltc->back, indio_de=
+v);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_iio_backend_enable(&pdev->dev, ltc->back);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* axi_ltc2387 has a single capture channel carrying every scan element=
+=2E */
+> +	ret =3D iio_backend_chan_enable(ltc->back, 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D ltc2387_setup(indio_dev);
+> +	if (ret < 0) {
+> +		dev_err(&pdev->dev, "\nltc2387 setup failed\n");
+> +		return ret;
+> +	}
+> +
+> +	return devm_iio_device_register(&pdev->dev, indio_dev);
+> +}
+> +
+> +static struct platform_driver ltc2387_driver =3D {
+> +	.probe          =3D ltc2387_probe,
+> +	.driver         =3D {
+> +		.name   =3D "ltc2387",
+> +		.of_match_table =3D ltc2387_of_match,
+> +	},
+> +};
 
-Store rate in atmel_pwm_chip. This also has the advantage that
-clk_get_rate() currently is the only sleeping function call in .apply()
-(unless I missed something, I only skimmed quickly) allowing to set
-chip->atomic.
+Aligning =3D in struct initializers typically diverges over time (or
+results in patches that have to touch more lines than semantically
+necessary). Here the alignment is broken from the start which makes it
+pointless in my opinion. If you ask me, just use a single space before
+each =3D.
 
-Also note that you should call clk_get_rate() only on an enabled clock.
 
-With all these addtions the patch probably needs splitting.
-
-Best regards
-Uwe
-
---4qrjm3evmwouozed
+--6zzszq7qhgjcq2rv
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWf8YACgkQj4D7WH0S
-/k7VKgf/SIaKhsCb2w8bhh5olzZmEhI/fxlurHTK/yXzkLQQzttFl3i0X6vk+T0j
-wigrfxhnNtedSClPRo50slNjLDvD4cODG7WhzH134hQWh/HtI34X6CM8HK0GYnZr
-vsbloWkDnPDr41zOh6xBQij9wo5rN07BEty5swBpG+DYwpLSmpZD88EgMPDtDsK3
-+PbaKv+nm5jiyw11HwLlS6jNK5K5TMGHqV+Xfz27jTzjTYJqs/Lq8W8jBa9RwVle
-UVWu/BVzeG2cxgEfaVgcGd51ujxI4WXxOTnnI7xWCUTk/SAb+GOGmLR+SdElGD9S
-ioSGQHJZ/vSgl9jD0yXFONoBjRC2zA==
-=sYsP
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsWkOwACgkQj4D7WH0S
+/k5N/Qf/X0/H2uvzWK3pB0wfSb4FIPMxIYMb6XOCg6T3lk2OwSMGT0EIaFTGnir0
+RzTjHGzfj2ccNI/UsEfpngW9KHqzTp5+OHgZUDN0b2klZMDIwNMZvkHB10Ovcrhv
+tRGnp7W6GNlZJK1mRf0xf6rzKLUuCzhTe1E1fhhRM+zODRemns8pbY8ecUD+0oEF
+2Ze/aHOno5f/gBqwzw0+R09+SsNrw2joWW4KO+sHRSWfazJ64Sf0b7hzNFBczJvz
++cEyb71/qV4SVW6w+ZEmOWx3pv/KfRoc3WW0U8Rsr6NOBCUohdGeEjy7U2V8rQHJ
+PNVx473PkApEcXxWThw6b8tFBRW0DQ==
+=1q13
 -----END PGP SIGNATURE-----
 
---4qrjm3evmwouozed--
+--6zzszq7qhgjcq2rv--
