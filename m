@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794402;
-	b=BvcxoQjEg0QtlH9apyNyxA9V+essmtDvfy14fedui2mS3IcIxpoavfclJ6FlGdH1sYQx
-	 DOVxo96amje+S0xm6wiJfFuJpFQJAkQdeZjyacTtyGF4QxST9TGPGlZOvtEZfi9gBKiiT
-	 j69EKTgJU0sxNkGjtIlM0YpqY5YohxrWBC5bm1hjfPXQEZwsNFf9Ev5eWzdfwjkOk6Zg5
-	 HWeVKPcr8YVQaCGgYBD4XBWsqF7JqS7RX0+hkpFBRM0Lefa6fiWCn9n2nlnrC1nfdwY42
-	 v9/NeZrM+C/rhnWixtz0DD4U4xoyFN4LXJFU6RlFbjJuolDy7a2y6NCGmc+PSJfdxDQ==
+	t=1796794579;
+	b=tlPnIAoCZiPZj6mpMiIYUmrQywqyXhvSf8I7m2i7xeeTyz8cZS93GF5TSRJcqD1ykZNm
+	 tE44gSavD3rO9boevnjTVehIJfejeytm4n6af8x4R6aCnxutLSOrS2tyMwIbYfXyU8WlB
+	 7QDLk8FPzvIsy2x5wwOfa/V3jrHsGVMnxwgkXUaS3VKZjr0KlMQj3MTPBirGfgN5l9ERU
+	 q5JdVKcvIjDFzqt+lF15y2y5clEglCqCVv5Pm3o5DzChXFA/5lQlNj+0aBz5vYctoon7E
+	 FrYQm2ALeCqPIlcVFrxly2R3HFkcImAKpIovDVWWobg4tD4CzbN5XLOd4oTQHdroiLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794579;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TPO5KAX7ih0WOD43Pd5t/GvWvCIe11pc/hNuIGL9CUc=;
-	b=UjEjnQlFRYfyS59JuTC5Y1FMsrqkg2OtgI4qDgLrwseO3JgQLtoEaQXgxGwVMmpqpFjA
-	 lxhv+a6yy/NiUbF7JfbImRGuF5YXDyE9xchdYfN/+c2eSYlZ5/sWv/5O+D/aLzvBarrcT
-	 ffWpujdusjZbGqi2ivtIKJsVjIns1G+Vj4QgV18tim4YRn3JOpDX831QXzCvgp2MAA/A0
-	 otjnl0NTo11Ym7TSmJ2TZPR/RcxVNkIYzW8uL96G/gFLqLsdIpUO9C6quslqiu0LT02BL
-	 vZbXpwe6hZnAZMUCEs5JKWmBBP690V4QQFHqHZwxQCFBuBCpRCqhFai4AOFEtHLvsaw==
+	bh=pdeEq5kORyFEmLAawvym+x6kt4fMT3g93hkonW6gzNk=;
+	b=VKsdirvcl46GrxhY1kZ93MiAzycI+IWAJnyXN9kukIPCQEhBbj4iHBEko6+8weRjESnb
+	 P5FGKjso0Hzs6ILv6eKDvl1vnwIxTFvAKyZdVF2vJpa5EBUzwh/MFQusW81GvYsZSigns
+	 TPtBHZW1RC4IjEfNs0WJsaelkSTHSOegtewO/87dp7LZOv9cIwf4i+0awA2wL2Xcw1I+M
+	 Q0T3HgFXMpAigBSCqMIQdOXiD84TV7mmu+d6vZWLUXyZhvPSn7lWgrrR9GGY5HcyjgVZY
+	 1bnQy597epKWfgoSYDy5mcUXBmDs5D96QHIPL3/hVCPh3/B1/kYJ+cR/ax3xlxnI+FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iktygkny;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gktuIxRD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23138606A31D
-	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 05:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC580606A31D
+	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 05:36:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iktygkny
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A5E1F0092B;
-	Wed,  9 Dec 2026 05:33:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gktuIxRD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8951F0092B;
+	Wed,  9 Dec 2026 05:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796794401;
-	bh=TPO5KAX7ih0WOD43Pd5t/GvWvCIe11pc/hNuIGL9CUc=;
+	s=k20260515; t=1796794578;
+	bh=pdeEq5kORyFEmLAawvym+x6kt4fMT3g93hkonW6gzNk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iktygknyi7m6hkAs1yL9NcWioGEAYm0E6MU/2IGBnFzF/MPEfwYJwVfLTdJvrQ+w7
-	 G+jyaH3uGcSuF9FKAbW3+is4iQue8+3NsZtzyUCheltyBNIz9+RhqJJUzXWxJeAUb6
-	 MYsfKCMFrZ/rjdtBj+fdq0r/2gToqowuFWVnwxveKrZlqOE+ORF29OsFcq/yOzrzGV
-	 q4U0TNm8ZNNP3CjShwpl1FUqpTmc5snpcmY0YSetDNQ3Nb9IWMQ3MTwF47wFBDwAGv
-	 V3qCRvCWDMDi+JL1H6dznNzA5aSoC14JlQ3WneSH+vymDGiZ591NWPkTKettBzrTzH
-	 JD0GXrvhmUzeA==
-Message-ID: <sashiko-outbox-258074@kernel.org>
+	b=gktuIxRDsCcrwFrhacTHDiIyplLhtF9Tj0xIXS3akfEXBbdTGzquynvnk6qQ253lG
+	 EMt0OzCDACbAoTKtcMwO9xSXYHi/7oDRTegDYlDLnVk6/rgDcEHBkMu0uUEFR7lg6t
+	 pCWBw3Fn8iIuKx6piomjO04Jb+KV2dvrThnnH9GCmGMyukZJlzNXWY7pkUCdAk8Pxj
+	 tirHVjZuwkG+EcNHD4KbDCRfYJ2taAidHqkHEeGiV6urJ1NeQJup+fZa1tvMiKC4zi
+	 Y15EuRG5XXl1Y24vl6Moy8PnHEiuyxL6iVY9NPWRS6ZrKEI09rs40sCjfAlE/QxGPr
+	 mG1CBn3s+wHxA==
+Message-ID: <sashiko-outbox-258075@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/5] clocksource: timer-cadence-ttc: Refactor common
- TTC resource setup
+Subject: Re: [PATCH v2 2/5] clocksource: timer-cadence-ttc: Allow deferred
+ probing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Meher Thanmaiee" <meherthanmaiee.vanukuri@amd.com>
 Cc: linux-pwm@vger.kernel.org
-In-Reply-To: <20261209-cadence-ttc-pwm-v2-3-824c712006e4@amd.com>
+In-Reply-To: <20261209-cadence-ttc-pwm-v2-2-824c712006e4@amd.com>
 References: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
- <20261209-cadence-ttc-pwm-v2-3-824c712006e4@amd.com>
+ <20261209-cadence-ttc-pwm-v2-2-824c712006e4@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
@@ -61,99 +61,152 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 05:33:21 +0000
+Date: Wed, 09 Dec 2026 05:36:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] clocksource: race on initialized flag and sched_clock in
-  ttc_timer_probe()
-- [Low] clocksource: duplicate dev_err_probe() on ttc_init_common()
-  failure
+- [Medium] clocksource: timer-cadence-ttc: concurrent probe race on
+  initialized flag
+- [Low] clocksource: timer-cadence-ttc: spurious pr_err() on deferred
+  clock probe
+- [Low] clocksource: timer-cadence-ttc: missing Fixes trailer for
+  deferred probe fix
 --
 
-commit 6c7d0cd52bb3aaebc7b243303798fa8e3143cb4c
+commit ccf5ab28f06384d73e9c4c7263aaf72bee8dac47
 Author: Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
 
-clocksource: timer-cadence-ttc: Refactor common TTC resource setup
+> clocksource: timer-cadence-ttc: Allow deferred probing
+>
+> The TTC timer probe calls of_clk_get(), which can return -EPROBE_DEFER
+> when the clock provider is not yet available. The existing
+> builtin_platform_driver_probe() uses one-shot probing and cannot retry
+> a deferred probe.
+>
+> Replace it with builtin_platform_driver() to retain the probe callback
+> for deferred-probe retries. Remove the __init annotations from
+> ttc_timer_probe(), ttc_setup_clocksource(), and ttc_setup_clockevent()
+> so these functions remain available after initialization.
+>
+> Move the initialized flag assignment to after clocksource and
+> clockevent registration succeeds so that a retried probe does not see
+> initialized =3D true and return early before the timer is configured.
+>
+> platform_driver_probe() implicitly sets suppress_bind_attrs. Preserve
+> this restriction explicitly because the driver has no remove callback,
+> and unbinding could release the register mapping while the clocksource,
+> clockevent, sched_clock, and IRQ handler still use it.
+>
+> Signed-off-by: Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
 
-This commit factors the TTC MMIO mapping and timer-width property
-parsing out of ttc_timer_probe() into a ttc_init_common() helper,
-switching from devm_of_iomap() to devm_platform_ioremap_resource() and
-using shared width and channel-offset macros.
+[Severity: Low]
+This looks like a bug fix for deferred probing of the TTC timer.  Should th=
+is
+include:
+
+  Fixes: f5ac896b6a23 ("clocksource/drivers/cadence-ttc: Use ttc driver as =
+platform driver")
 
 > diff --git a/drivers/clocksource/timer-cadence-ttc.c b/drivers/clocksourc=
 e/timer-cadence-ttc.c
-> index aeee95b3d8766..5efcedd70af78 100644
+> index 8be13d344007f..aeee95b3d8766 100644
 > --- a/drivers/clocksource/timer-cadence-ttc.c
 > +++ b/drivers/clocksource/timer-cadence-ttc.c
 
 [ ... ]
 
-> @@ -463,38 +463,46 @@ static int ttc_setup_clockevent(struct clk *clk,
+> @@ -463,7 +463,7 @@ static int __init ttc_setup_clockevent(struct clk *cl=
+k,
 >  	return err;
 >  }
 > =20
-> +static int ttc_init_common(struct platform_device *pdev,
-> +			   void __iomem **base, u32 *timer_width)
-> +{
-> +	*base =3D devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(*base))
-> +		return PTR_ERR(*base);
-> +
-> +	*timer_width =3D TTC_DEFAULT_TIMER_WIDTH;
-> +	device_property_read_u32(&pdev->dev, "timer-width", timer_width);
-> +
-> +	return 0;
-> +}
-> +
->  static int ttc_timer_probe(struct platform_device *pdev)
+> -static int __init ttc_timer_probe(struct platform_device *pdev)
+> +static int ttc_timer_probe(struct platform_device *pdev)
 >  {
-> -	unsigned int irq;
-> +	struct device_node *timer =3D pdev->dev.of_node;
+>  	unsigned int irq;
 >  	void __iomem *timer_baseaddr;
->  	struct clk *clk_cs, *clk_ce;
->  	static int initialized;
-> +	unsigned int irq;
-> +	u32 timer_width;
->  	int clksel, ret;
-> -	u32 timer_width =3D 16;
-> -	struct device_node *timer =3D pdev->dev.of_node;
-> =20
+> @@ -476,8 +476,6 @@ static int __init ttc_timer_probe(struct platform_dev=
+ice *pdev)
 >  	if (initialized)
 >  		return 0;
-
-[Severity: Medium]
-Can concurrent probes for multiple TTC devices race on initialized and
-corrupt sched_clock state?
-
-Commit "clocksource: timer-cadence-ttc: Allow deferred probing"
-replaced builtin_platform_driver_probe() (which forces synchronous
-probing) with builtin_platform_driver().  With driver_async_probe=3D* on
-a SoC with multiple cdns,ttc nodes, two devices can probe concurrently.
-
-Both probes observe initialized =3D=3D 0, overwrite ttc_sched_clock_val_reg,
-and call sched_clock_register() concurrently while registering duplicate
-timers.  Because sched_clock_register() only disables local IRQs,
-concurrent calls corrupt global sched_clock state.
-
-Serializing ttc_timer_probe() with a static mutex or setting
-PROBE_FORCE_SYNCHRONOUS on ttc_timer_driver would prevent the race.
-
 > =20
-> +	ret =3D ttc_init_common(pdev, &timer_baseaddr, &timer_width);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret,
-> +				     "failed to map timer registers\n");
+> -	initialized =3D 1;
+> -
+>  	/*
+>  	 * Get the 1st Triple Timer Counter (TTC) block from the device tree
+>  	 * and use it. Note that the event timer uses the interrupt and it's the
 
 [Severity: Low]
-Does this log a duplicate error when devm_platform_ioremap_resource()
-fails?
+Now that ttc_timer_probe() supports deferred probing, will the of_clk_get()
+error paths log spurious errors whenever the clock provider is not ready ye=
+t?
 
-devm_platform_ioremap_resource() already calls dev_err_probe() on every
-error path via __devm_ioremap_resource(), so wrapping the return value
-here emits a second message and couples the caller log text to MMIO
-mapping inside ttc_init_common().  Returning ret directly avoids both.
+Both IS_ERR(clk_cs) and IS_ERR(clk_ce) paths call pr_err() unconditionally
+even on -EPROBE_DEFER.  Switching them to dev_err_probe() avoids the log no=
+ise
+and records the deferral reason.
+
+Similarly, irq_of_parse_and_map() returns 0 on failure and is turned into
+-EINVAL, so a deferred interrupt controller will fail permanently instead of
+propagating -EPROBE_DEFER as platform_get_irq() would.
+
+[ ... ]
+
+> @@ -522,6 +520,8 @@ static int __init ttc_timer_probe(struct platform_dev=
+ice *pdev)
+>  	if (ret)
+>  		goto put_clk_ce;
+> =20
+> +	initialized =3D 1;
+> +
+>  	pr_info("%pOFn #0 at %p, irq=3D%d\n", timer, timer_baseaddr, irq);
+> =20
+>  	return 0;
+> @@ -541,9 +541,11 @@ static const struct of_device_id ttc_timer_of_match[=
+] =3D {
+>  MODULE_DEVICE_TABLE(of, ttc_timer_of_match);
+> =20
+>  static struct platform_driver ttc_timer_driver =3D {
+> +	.probe =3D ttc_timer_probe,
+>  	.driver =3D {
+>  		.name	=3D "cdns_ttc_timer",
+>  		.of_match_table =3D ttc_timer_of_match,
+> +		.suppress_bind_attrs =3D true,
+>  	},
+>  };
+> -builtin_platform_driver_probe(ttc_timer_driver, ttc_timer_probe);
+> +builtin_platform_driver(ttc_timer_driver);
+
+[Severity: Medium]
+Can concurrent probes now race on the static initialized flag and global
+sched_clock state?
+
+builtin_platform_driver_probe() forced PROBE_FORCE_SYNCHRONOUS, serializing
+probes.  Switching to builtin_platform_driver() drops that guarantee, and
+moving initialized =3D 1 to the end of ttc_timer_probe() widens the race wi=
+ndow
+across blocking setup calls.
+
+On multi-TTC SoCs booted with driver_async_probe=3D* or
+driver_async_probe=3Dcdns_ttc_timer, two TTC devices can probe in parallel:
+
+CPU0                          CPU1
+ttc_timer_probe(ttc0)         ttc_timer_probe(ttc1)
+  if (initialized) /* 0 */      if (initialized) /* 0 */
+  ttc_setup_clocksource()       ttc_setup_clocksource()
+    sched_clock_register()        sched_clock_register()  <-- races on cd.s=
+eq
+
+Both probes see initialized =3D=3D 0, register duplicate timers, race on
+ttc_sched_clock_val_reg, and call sched_clock_register() concurrently across
+CPUs.  Because update_clock_read_data() only disables local IRQs, this can
+corrupt the cd.seq latch state.
+
+Serializing ttc_timer_probe() with a mutex or setting
+.probe_type =3D PROBE_FORCE_SYNCHRONOUS on ttc_timer_driver.driver would cl=
+ose
+this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-cadence-tt=
-c-pwm-v2-0-824c712006e4@amd.com?part=3D3
+c-pwm-v2-0-824c712006e4@amd.com?part=3D2
