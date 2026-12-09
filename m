@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794620;
-	b=EmNEa2gW0MiYCoMXtyNGnRiIWJKl7jiYVF4+ZC1WNkoM1p0xp8cOR2S+hedwS0d9yKt+
-	 jQvCWMuBsYXiF1Wzu+MNNXrV6hBUkYLbC8pNpdorad7wTxDAWEze7TyEJo40UBpIBN9k7
-	 8Vu8tUHyDFqpTW5DzM3s67LdZH3SGMEISH5dJjh7eXSotWGMcEWqzZQM/B2Tr2/b+O3Ie
-	 ax+5dAKP2bCtWy8kyKC842m/D+w2BUq+dBOJZfn+KboyTq1WAr4j+764J4ZfZb21FGRxj
-	 WLjbs/3U3zczP+mx6KR/elOVZgdzeS3usIZ+0t9AhQ4ddLFLU8K+h8s8JRnxpZ3aJqA==
+	t=1796810400;
+	b=ZK9F9hev7IilstWzpsSWC9yReMaN/1+cHRgKYYosrvPz2Fc/L9OajtPjnmvZ9KT+8chR
+	 PbT8RskJQE9YsD+BnumJIlle/dOowRVvIHuZws1sTbP4H27rSg+t9V79LhHQYQySDzEzV
+	 YEXBc0FipLAdbwlMbFL2uJ6wjIOr13OYmldFOq7lNSrX7UtTaJKBnxAPGCM8GF5KNYdPI
+	 JpP1Rdfzkqjt8BLUnTz2E2nsjA0VAkFb16l3e0JzRwmYkAkTsk+fHs6twSAcfshRn5iEt
+	 J+rUA07peOQy9odH6yfZnE8wi6S1n00FimugRqoY7PIUyYbzM9aqyAVzWIpk8xsgFpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794620;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=j8dPKhTCqaTqTm6AloKvAAcWyTdSkAISOZdF7Ikxpqc=;
-	b=EcHckNFGmJu5BzA3QyAGORY3PIBascf07frMWpk826rq/jGL2iQ1ofPm2f1CYxNosNoz
-	 PXgtYJMKyx0Ez2mDdI+9AMA0vrbgMw8OreCodkWgGoGDh5EALtt/QxKbc2hlrjr/nqbOO
-	 Qo/PEZI0s+2QXmDYgtJm8CFXaPWAjxwGNoyMX0ddGlvC1rCUGMvNs41ccmW66WmsxI7Iv
-	 ZFBABAcXdPhWRBy6o9uDeK278qzzys6JIMalXaUqbZ2DbI3DiOFqaTfeVw0DC6phxXau9
-	 SwnVfo77L4QtjjF3SQm3PeOd7czHTTofX91t+CJHcdWTP9PQM6ceux27iUoiCl2wsjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810400;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=xPcdz7vwPhYvEg+Xlwy6DHFfzHLTVXedz4vQKzaAhro=;
+	b=Vj7lBEkFx35vUd6aSO1G3g3oEHSHa0XtCkS/yB7CEZWAt/Lg+pedhpTBjFXtNFtCbdrY
+	 lrWBzWl5GdKbbqqjPO1H57kMfajCrIdQW7ALj4EbQ5MpN/+rVWPYvg4TX9ZD1T1cPg+e3
+	 F02B1U6oDGJHryT9Nq6MdKBmaQsD9zoV5ty6yQ671dh4OtIzvCRpulGo9pufcIXJXIQX2
+	 JWOv9E8qY+IZLtNsp7L6e8/dTu7uqBfCTut4azCfX9SqJYxklBup8bYllZnb7UF0zbV73
+	 xtHULsnqaWNjYJHl+1ToeXsRpF0QumPAeSw3we6ftOXYByMAafJUMxxcvo0av3JFIDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBoN7EHJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=mslogicmx.net;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=fxEFcPK5;
+	arc=none smtp.remote-ip=54.240.8.62
+Received: from a8-62.smtp-out.amazonses.com (a8-62.smtp-out.amazonses.com [54.240.8.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97889606A31D
-	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 05:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1176606A32D
+	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 09:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1176606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBoN7EHJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62DE11F00936;
-	Wed,  9 Dec 2026 05:37:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796794620;
-	bh=j8dPKhTCqaTqTm6AloKvAAcWyTdSkAISOZdF7Ikxpqc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hBoN7EHJEIzFJFAreiuEmGUMlcc89yoVe0y8ZhHhepTweVLiWbNkEFEi93xNGVcav
-	 0KLBnyzZPcfMKNYXs1kuQ47/3qnnRRkHqYl9D7uYgPYwAi86Wr8+EmGu/RvnM4jhdP
-	 pTkwId3d5meOls9F55wrlnw7st1JEG2D4eVA7YK9ciuZFZEDJDG1tCYoLD/KVVuCIs
-	 Qod6NVTHp1uDvqE0hfQDWzE4fKmOl4IQzhtnGFHJBNvPIEZgHn7xcisN4I5QovAGDG
-	 gxkgvkMV1Q/v+YY03cU1p0HfFQbcPgAvQuWPfqLppfZuYS2csGLEl96t21bzSsuzwk
-	 MbcXZlWINkvbw==
-Message-ID: <sashiko-outbox-258077@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/5] Add PWM support for Cadence TTC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Meher Thanmaiee" <meherthanmaiee.vanukuri@amd.com>
-Cc: linux-pwm@vger.kernel.org
-In-Reply-To: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
-References: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=fxEFcPK5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796810399;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=xPcdz7vwPhYvEg+Xlwy6DHFfzHLTVXedz4vQKzaAhro=;
+	b=fxEFcPK5+a9dik/voI9gEJMVGGG+UvOcumwPgNv6CD7Uupr8gT3xMjCRAHDNaSkl
+	uVZ/m0P4r+dswz+drAKCbkzbd11iNkjycp79BvkK7zdHoX/yjPJ7QarH6IXmAtW1WmM
+	J1yaQ1ckhWoowbEMorg0On2Jck3PS42CoBeBBWBI=
+From: Customer Billing <support@mslogicmx.net>
+To: linux-pwm@vger.kernel.org
+Subject: =?UTF-8?Q?About_your_AWS_account_(?=
+ =?UTF-8?Q?suspension_12_December)=E2=80=8B=E2=80=8B?=
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -59,22 +53,22 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 05:37:00 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010001a25a3edc62-237daa5f-de55-4d6d-a32b-443d74afdffd-000000@email.amazonses.com>
+Date: Wed, 9 Dec 2026 09:59:58 +0000
+Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
+X-SES-Outgoing: 2026.12.09-54.240.8.62
 
-Sashiko has finished reviewing this 5-patch series:
+Hello,
 
-- Patch 1: no issues found.
-- Patch 2 ("clocksource: timer-cadence-ttc: Allow deferred probing"): 3
-  potential issues (1 Medium, 2 Low)
-- Patch 3 ("clocksource: timer-cadence-ttc: Refactor common TTC..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 4 ("pwm: cadence: Add TTC PWM driver"): 6 potential issues (6
-  Medium)
-- Patch 5 ("clocksource: timer-cadence-ttc: Add PWM auxiliary-de..."): 4
-  potential issues (2 High, 2 Medium)
+We need to let you know that your AWS account will be suspended on 12 Decem=
+ber 2026 because a recent payment did not go through.
 
-Detailed reviews have been sent as separate replies to patches 2-5.
+Please sign in to your AWS console to settle the balance:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-cadence-tt=
-c-pwm-v2-0-824c712006e4@amd.com
+https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
+l.html?ref=3Dbilling&utm_medium=3Daccount-notice
+
+Kind regards,
+Customer Billing Team=E2=80=8D=E2=80=8B
