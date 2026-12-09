@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843794;
-	b=rBhRtxt6tm0dBjfj6EKqzYMnt32WnGQPgl0lRHxVwi1zaHSn/QRLDsM2ruTip79SSDKX
-	 S2c/Jr/pnCFvLdYan3L7jKRvQNQYsIlDAGlg5y1riU+OKlbe77iah0HFnaeiVUPF7sKEy
-	 RCAIGBCqMWt+niMc/t0iug/Yc+K3dynM3r3GmbZeT565g+47hgp65gG281ar9fJ6xIszT
-	 Er1LFcyPJ5eewrbSgnuLTpbul5KqunatIRTG0/Uy0hhhMziXaKOUEeVARykhPtFIy/P+5
-	 jpC7oiWTK+9Oy4IXIsPuHNlVY5hNNecv6qpDsoAazDtvPnAtes/UKHK50LjBnxFSBuA==
+	t=1796851892;
+	b=IrThseJcx9J5FEEtdzSH4RuH7PQaZzWDSUwseqd9qkLuY7qaFD8wAf5S7Eimk1fhfA4L
+	 mHSd0rTv0cmrbCk4AIjTG321L4JaOcwua+Z0OQJwbHO19Ew2KEGL5g66EBR+XrNTyG4qS
+	 NHtScUu1KQ81tpVpx84XTc68uIz2qpsZzUJjDopdTHrSKrCKlzL8vb8TthcA8L52O2S4I
+	 UvsdiIHFOk37DJqGBfYu/qyzQIh6719m9zo9od/0SOKFTrCBKYYZNQEudE3cMd0rG++bG
+	 bZkUgEjJ5Iy8qDEdeuDmoaQX5P675FaxXTZf3Ejy8BihThSBywnNTCwZ8+9QYkBXhrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843794;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ksbzAJkNh72tYc91OdyAAfdsXl10T1bHjmCmXsxMKOA=;
-	b=HaUdsZGbynfoluuzLhPqGY5swkJn3zpA0+if5u1JIQxMZ3YqiTplyrTngV/q2TiQju2V
-	 dKP98fGJ5uVQcNSP0D47FK9Z0eyehbAuNAsmytPn+u/RllD2s9MTMMc+T85tLdBb0RFEI
-	 Og99z32l4W0QmgGorqGE+ND5DcmTy6DWhf3rCbkDMhIdGVXABUSUsvsycItjE9MnVVmHX
-	 HwhfiDKM7OPrQ6BAUjCXetbeGlpcfSlXXprUDG/yLfTJ6gQYtMivEjMtam5w8DRvT5D2y
-	 ckes/x7DsScLaNRjkTGpn/jscpw+xezbr3HcJmAf5pPl9i4Lrk9WK+uk1OJQTG2f7XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851892;
+	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=BqSYRs2f5VRXMpg2qRxJlvbydcpasncl2tpAsLuInbA=;
+	b=lQ/FAtUegzi4vhwam54EJt3qoz5G20RBN16tb5iaCieYxuwkC+KrCMMeSvOD1QIUxA6P
+	 ck7mmIPaTBWd372Vs8t1DUkzpFJMZAkK6bMZ4YAbmvtlHFYANcJzyFEIk34zdZZt1why7
+	 h71tTk5ecyLdpMRNpNZn0TtXUEdTFJOn4gepJyrURtNhyaMQ8zK2TR4yZ1DmhlvgS7BMz
+	 aqUXzXdavnkDTHxdmrObBBWhubNXIkPnna51jXILKCRCENoLbOVsfWac6FYa0HKIGRCmQ
+	 5zmowhwpRByMvBLMwC5G2T3gFlGzqkmuye/wZEk5v9y9CKKgdAND2HBlD8UseDu/kDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pt+zgOuD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kGBZ3uBx;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDEA606A31A
-	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 19:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E1F606A31A;
+	Wed,  9 Dec 2026 21:31:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2E1F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pt+zgOuD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E9B1F0092B;
-	Wed,  9 Dec 2026 19:16:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843793;
-	bh=ksbzAJkNh72tYc91OdyAAfdsXl10T1bHjmCmXsxMKOA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Pt+zgOuDz4sDfLDtljRBbIfNpKgqOuCnRNPGkQ8Ar7+h3cuR3kiU0BFKEGqR2OyR3
-	 33AxBUCxfccN8R1OOEn3LJliOyCDTxVxtjikEfyp6axLwGI/Inm3awWhlt/j36+eCl
-	 jlrl57NCYoCgpyp61xy0oD+8nWFPyZZ802Z//ypNLy33DgUG6aONsWSJG/rp5o9fdu
-	 iQYxYkp4eP2NBjwd23DVe60uFOknJh68NjLDQhBQPa38Y8+BJjTenV4GyaSGUj0Q20
-	 JoBXvJkWaDbYiDgZWNTnwIujAtwfnvSMQWunzKqCMm674s2AYg3Ygxg+RGQRUDceX1
-	 +bi5W4aESLKhQ==
-Message-ID: <sashiko-outbox-259434@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 0/5] Clk improvements
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Daniel Almeida" <daniel.almeida@collabora.com>
-Cc: linux-pwm@vger.kernel.org
-In-Reply-To: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
-References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kGBZ3uBx
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jl8Cz0gMBzKmk7;
+	Wed, 09 Dec 2026 22:31:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796851887;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BqSYRs2f5VRXMpg2qRxJlvbydcpasncl2tpAsLuInbA=;
+	b=kGBZ3uBxMRjlluvlUIG7KgGQ1P/B277mMA/L/c6iw9WX7csiiQShkcHNg+JwY4Q9pHQhcr
+	0cAem4ybIcVxFn5DDloHJVOufUI+yPq7+hItdwgL1qRzQz3N/hIDKzU/gfyhjjlSaca5RZ
+	/Jg6Ypkz6S7EVgbAvpAz8Ld6QjAesn51TSTqxWcdQ1vsYfEEaqos52Y87Ip0lQJkeidyJK
+	MV4M911ojE+Rs8gB6pd1SDoDQ9G1uckfm6iBMiPPZ/rvs6ujDc19aS7/utqTZpVsXDCrMY
+	H09SP4jUU3SKPrQmpftB/Zg4DIUMogl0wEWM5hibGWf9mDBxqhEzpPtFb5Xqzw==
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -58,18 +59,52 @@ List-Subscribe: <mailto:linux-pwm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:16:33 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 22:31:21 +0100
+Message-Id: <DNGITYM44AOC.13HRWP5CDE3ZP@mailbox.org>
+Cc: <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-riscv@lists.infradead.org>,
+ <linux-pwm@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, "Boris Brezillon"
+ <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
+Subject: Re: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
+From: "Maurice Hieronymus" <mhi@mailbox.org>
+To: "Daniel Almeida" <daniel.almeida@collabora.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Viresh Kumar" <viresh.kumar@linaro.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Michal
+ Wilczynski" <m.wilczynski@samsung.com>, "Drew Fustini"
+ <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
+ <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Tamir Duberstein" <tamird@kernel.org>, "Alexandre Courbot"
+ <acourbot@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+ <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+In-Reply-To: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+X-MBO-RS-ID: 7e2778fc09fc7b3429c
+X-MBO-RS-META: 4hbewites4sgoqop1kckpp4rxz4zfqop
 
-Sashiko has finished reviewing this 5-patch series:
+On Wed Dec 9, 2026 at 7:58 PM CET, Daniel Almeida wrote:
+> Based on a patch by Maurice Hieronymus.
 
-- Patches 1, 2, and 4: no issues found.
-- Patch 3 ("rust: clk: use the type-state pattern"): 1 potential issue
-  (1 Low)
-- Patch 5 ("rust: clk: add `ExclusiveClk`"): 1 potential issue (1 Low)
+Sorry, your question on v6 got lost in my inbox. I'm happy with the
+Co-developed-by, so feel free to restore it:
 
-Detailed reviews have been sent as separate replies to patches 3 and 5.
+Co-developed-by: Maurice Hieronymus <mhi@mailbox.org>
+Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-clk-type-s=
-tate-v7-0-98ad23e9dc4d@collabora.com
+If it goes in as is, the "Based on a patch by" line is fine with me too.
+Thanks for carrying this forward.
+
+Best,
+Maurice
