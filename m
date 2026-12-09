@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812729;
-	b=Tdj2oPLh6aVqmkOCQm5RkOtRXDheJoOj3MGzgQ6gn3FAvXtPtTtTk2URZEVjo4erUmT0
-	 xdgNnngiwv8kE0lZ2Ug5vIQ3Q7ASQp/lyHIPXxOJ8gf0DKEbWAFVzIU+GyEQEK4DDMccU
-	 dP5S7Ul3ib/+aNRKWnZydJtlVAzPNF/euC8jIL7HTvS67s10ZW8LwpBqN/HuWKNc3T+Yg
-	 sYtsDwKXYs4JYo4c6x5oyj6uq9mGdNhI4rZ2DLvSTHoIZO1sk1RXa5fzGFIxbAdN9Y4bE
-	 /5d79fMnU64SYs+1PB4R3JKm/UxJ+K8KkLiNN1WU43AoTfpYn07TnSO9KpTzk12XBNg==
+	t=1796814596;
+	b=cVnvIHJh+rICyQl4iAgz4xZzwP6tLYJ5g3rsOktk0Y/6jHkm55us3izT79CNh0C6u9XI
+	 io4TI7b/Za2WGPDLglF69ZQJzz4ktLlVUD5G78IbKduhPqpLq0n5orG2EBmgnUIhwOcel
+	 //48mtaNQi/ZWizn+bAMt6VWQwgSymoP+a/Ki0GSJt9JkxFZ2zUi1axm0e+fXb/M/c/82
+	 SEEaE9Xtvjoksy4GjasE+8Phuds4/3b3sZ5DiFlBcR3D17ZezhCqNrmc4VYYsyP1tH1OX
+	 3yNxdv7b9hympbJPKsCswlX1a3sic6za41T4gyxgrX9LlzGp+peLFJADD9PEWGXZrKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812729;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XCw/TdrDgiVy6LpPF8xw/90nzsuI2oKiGhMnnRX23XE=;
-	b=33fOy8pZADN6I5ZZ+Ap3tCzTt7zrba4WVdr8fvNxsm1Q8Wj5aMJRbahoqlAvsEYTvgO0
-	 MFl2CGB0lk1eCvq7Y3tk+dXqlAhbaj9uXrRCVUdlomurUkmyzpevl86qa3dvLQj51Csnw
-	 rXqEwMc+/bHKS+SxOwr5zgEMrCUPWhIlv6zp/oaVdv1ArEUvPse0xqlGSUFp8YwtVjs3V
-	 PQlMP6VPAV/+ZqMnUgWBCUnB12Mz0XgDD0KTTLQq9B2fbfa/ufhjhhJ0ksqzk5ySBLMNK
-	 9KV7gInDFtSJIg7h4OV8g6H5tpbKSWj7E/LZzWy0/iagrydeKk7CdJ65U9/YHFQT/PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814596;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dDKKJGQUXCRPcv5+5NX+1CN+VSBliNekM/4FXnl29tM=;
+	b=HjJdBLb2jhpJHqW1Itn2Pf5jSE6aZYfClN0lhx1x9VJTp1HoM9GTHoNKQ/L6XDxjKo6h
+	 PvgFb9hvo0JeAsrumAhSFo3IAToxjhXI2bkpA0rCJYDiij6mUd5+XZ6Xngyll7Hk6EjG1
+	 Z7yyQL8lxAIWXXctowtHn6Ipt3AkQwyw5nUWnb7JLn1LYYfS8yTGg7gzvs+mhfVMMDC0z
+	 UE+Eu705FDnm/uAIJZLbq2JxcQG1QQPaPnELBw4WHoYdIy2B8i4xiu9GJYN17uQs0oNQQ
+	 +ylogh5uNNz4Y1scQ+xTnkMje04ls8l/k6+PPJGC7teZIXHleUbNmOnc2irSMkdg8fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZ0QwBBn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goOUiMHl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D69F606A682
-	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 10:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7638D606A31D;
+	Wed,  9 Dec 2026 11:09:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZ0QwBBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA86A1F0092B;
-	Wed,  9 Dec 2026 10:38:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goOUiMHl
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9EC441F0092B;
+	Wed,  9 Dec 2026 11:09:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812729;
-	bh=XCw/TdrDgiVy6LpPF8xw/90nzsuI2oKiGhMnnRX23XE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KZ0QwBBnk+oQBfy+CY4w1OxzvCo7Y68B4A3XSBiP//pNuxLWOihu/0PoApd1zPlN7
-	 01a3JuE23toSgIh/cKnw1t4x2/WBg1wvs5abZPUrFTULv7RWKaq1Vl+CJbqtmo9Qsm
-	 7KktDYHaTxUMa6lBd8pWIhX6cp/JCjYrppapul16/THh1uZMXgsh39+WJ+XL5j5qz2
-	 1xhSWlKdlN67G5XiYTna6I7l7q8uGp+vYrT3r+YoQXYgYV28xA9NzMNklvbdpcojNb
-	 mIo3Uq62Ri/Q4Hn2bTpp/qsssrNrN6ID5lFyiAKKSK1sWo56Hw+iDzYd58I/24J8Ss
-	 MS10WJBmVUO+w==
-Message-ID: <sashiko-outbox-258528@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/8] of: property: Make fw_devlink follow GPIO, PWM
- and clock nexus maps
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ernest Van Hoecke" <ernestvanhoecke@gmail.com>
-Cc: linux-pwm@vger.kernel.org
-In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
-References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796814596;
+	bh=dDKKJGQUXCRPcv5+5NX+1CN+VSBliNekM/4FXnl29tM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=goOUiMHlvbtRhSDBxnKA3j4s4E3jaj3sHWwt0xFRwDMgUgJtTH5DFrJ2/FkHxXLm3
+	 1d4L0GO08TkgIq5GaoJFHj3Lz2llz/VYxY/N0eKsaA9kZxuYcdsJRAexTwpRI22tPN
+	 IIt+sg0dXTCVFLfNGTtj9Lca7yFtpcSSUOsB1UswO92rlnpiw8fW/gcQ5pN+/lHAwk
+	 5jDO8+jAcYe0s3vAF5b0CDOE0eb53HnLSAqs2sPeQY1tlRLB+/Xbm1ESpKO+ygz1rB
+	 eOIldzGdJcoaHyCLbWFyDd/NS/nsFtrAx8CQgFX+a3BRRWoy450yzH4JxL512neR/z
+	 EUYdgiKLNT5nw==
+Date: Wed, 9 Dec 2026 12:09:53 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: shao.mingyin@zte.com.cn
+Cc: linux-pwm@vger.kernel.org, laurent.pinchart@ideasonboard.com, 
+	heiko@sntech.de, ben.dooks@codethink.co.uk, benjamin.larsson@genexis.eu, 
+	nuno.sa@analog.com, xiaoning.wang@nxp.com, linux-kernel@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH 1/5] pwm: dwc: Fix 32 bit overflow when computing
+ duty/period in get_state
+Message-ID: <axkv2KNlonRYKMKc@monoceros>
+References: <20261107000724697MsR-XmE4V-ADPPMr3wGom@zte.com.cn>
+ <20261107000730284ca-NSVCXNk7DyJtBYi6sH@zte.com.cn>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -60,21 +61,74 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:38:48 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="eyjmo7ido2dkyk24"
+Content-Disposition: inline
+In-Reply-To: <20261107000730284ca-NSVCXNk7DyJtBYi6sH@zte.com.cn>
 
-Sashiko has finished reviewing this 8-patch series:
 
-- Patches 1, 3, 4, 6, and 8: no issues found.
-- Patch 2 ("of: property: fw_devlink: Follow GPIO nexus maps"): 1
-  potential issue (1 Medium)
-- Patch 5 ("of: property: fw_devlink: Follow PWM nexus maps"): 1
-  potential issue (1 Medium)
-- Patch 7 ("of: property: fw_devlink: Follow clock nexus maps"): 1
-  potential issue (1 Medium)
+--eyjmo7ido2dkyk24
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 1/5] pwm: dwc: Fix 32 bit overflow when computing
+ duty/period in get_state
+MIME-Version: 1.0
 
-Detailed reviews have been sent as separate replies to patches 2, 5, and
-7.
+Hello,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-fw-devlink=
--nexus-ready-v4-0-f3b591e01f1e@toradex.com
+On Sat, Nov 07, 2026 at 12:07:30AM +0800, shao.mingyin@zte.com.cn wrote:
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
+>=20
+> dwc_pwm_get_state() computes duty and period with
+> "duty =3D (ld + 1) * dwc->clk_ns".  ld and ld2 are u32 and dwc->clk_ns is
+> an unsigned int, so the multiplication is carried out in 32 bit and wraps
+> modulo 2^32 before the (already truncated) result is assigned to the u64
+> duty/period variables.  For load counts above ~2^32 / clk_ns the reported
+> duty cycle and period are wrong.
+>=20
+> Cast the load counts to u64 before multiplying.
+>=20
+> Fixes: 4aff152d14c14 ("pwm: dwc: add PWM bit unset in get_state call")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+> ---
+>=20
+> diff --git a/drivers/pwm/pwm-dwc-core.c b/drivers/pwm/pwm-dwc-core.c
+> index 6dabec93a3c6..104393c499f0 100644
+> --- a/drivers/pwm/pwm-dwc-core.c
+> +++ b/drivers/pwm/pwm-dwc-core.c
+> @@ -137,11 +137,11 @@ static int dwc_pwm_get_state(struct pwm_chip *chip,=
+ struct pwm_device *pwm,
+>  	 * based on the timer load-count only.
+>  	 */
+>  	if (ctrl & DWC_TIM_CTRL_PWM) {
+> -		duty =3D (ld + 1) * dwc->clk_ns;
+> -		period =3D (ld2 + 1)  * dwc->clk_ns;
+> +		duty =3D ((u64)ld + 1) * dwc->clk_ns;
+> +		period =3D ((u64)ld2 + 1)  * dwc->clk_ns;
+
+I dropped the double space here and applied it to
+
+https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-=
+next
+
+Thanks
+Uwe
+
+--eyjmo7ido2dkyk24
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZNv8ACgkQj4D7WH0S
+/k574AgAnrpNZ0szjBu0h8FG/m3u+i21kb8cDJkMwow7jVBTjLj2YU1qxV5C0RCy
+CsAju1QjpO1yVFA7Ic0SrppOVcm6leIZIw1ea6CzADz381oSZPKSgAiVhgvc5/kj
+l7b7gFmpCLp0MgWWYR/AlTaSAISEyQ7oHPrSwvA3ZC9UZHu5SN8YHxVCTV1Ln5P5
+7u5WBMRHm59/g76X/mJdD6/IVU21V2eEdI0wCj4R7T3KMq/UzwKTXcHORwScaS1b
+2fxzO7Ik8nyrveYA+BPgfXtaAAcFm5SjUIjGirUpE6LIygfdehQ6g2zyPZuGUiqx
+vZjELjy8DKPzvhOtMlO7+e77SQkwnA==
+=hQ2N
+-----END PGP SIGNATURE-----
+
+--eyjmo7ido2dkyk24--
