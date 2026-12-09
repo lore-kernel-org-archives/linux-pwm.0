@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.65
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796793539;
-	b=Jj+RFkb5zcIVKrP+8xZsrF4XjfnbzuutADY/kVTque/H4WWA1gfNSaAgdVxB8R1Fq8hM
-	 EC/j7xcpobCfCS/nfdQBwl/ZudB1Q6KKtpkIT+TWzGQsuevOkTFTn8YjZCat6dKmx5JVV
-	 9PIla5veWu9BxenfAzxICRiOVWQXYo3Vk0O60FBNgSqTn1gVehG9GbTAE4Ws27EefGcKE
-	 EC0oSpuAbxD2p7EkSHkrha/lUzY4OeKuS57L63xbEMeHjlAQrNe1hOifNQ1Grraz/Ff4F
-	 KGORJkVFDwQpZpyTGICZ2bwlLfxLKU/+sXIMAMmAl3lR1TrLGuNduYActFcHy43GNAg==
+	t=1796793541;
+	b=kHsSX8ylMk5rFTwpL01CWvrdXpEOSgSpNChaxcjjeaMBuuEmfQI/PIeLs9dAM1w/y4BJ
+	 OzHIRocVKqKqMMU6HYI0FNt8Nyr4+MGJMgmANhtU2frX9iMG80pmABGq+ucAVFLV3auk/
+	 APruOhODfR1Wh0xVcbTRyzy37cmiKJVwjB6oxDNfvjzEVyEYwylkDSZTz4WlZezneUplq
+	 jnNdjkmYod42BE27gJrXVC4fyN7AzRtBHd5T1c+75EZ8DGl+N3dSSCqhjwGG9PrStjLjG
+	 T1jQcCgYMoF8Om8FYGRqe21V+onawHML3mqxoNdt9pb9O3VuML6XigSNIng5d2ntaIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793541;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -26,74 +26,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=T4c2TdZoLyMkuIIpag7lg53YbiNfK3LCXoTwalvUpQg=;
-	b=gcafYxsEARspsOmZDUpcVxb2mYrbsTY9OtZKvLzyKPSTGu8ADPc8SIXOZFAI8V36ELUc
-	 GLbNCco9/rCGUIMvtB2WUeoMc8wkV8ZT+KEFvMtTwLRu2PPR6dkp5Sns8MffzyqCLl5kz
-	 ky08d9T76Eat9JlqIZe5SEkvNi1nlmE77lNDu7wEfYgFfGHLmkBbzMQUY+x1G7iGETYtv
-	 y5p1u6SVWw7u6HWIzL+PXSQ7xOxmcAaEa0M419miKnICXdJtefklKxU2lIgpATY1+1Ou6
-	 Fj3GeIOs8Er9LwCgj6FRsVg8RTorm3kOO4Ro7W/lsXj/iimGD6vGvtKAezIOw3uIz0A==
+	bh=qjDUOyfCeG04VvRPAlBztosHf8PIbZwXPZwoOMRybWA=;
+	b=5oJ6n/b2F9+snFqNDMG3JuvrzjbOcVwoxFu1Yfz9vb3uq0lNHMYRWd1W/uBuSDRc26ld
+	 W0nGgdYY+sLZETATs4JXUisxDjpG8Gw3GCCI5JbR2vOsGJsUKYadAMG+9L3y6Tur3VBqA
+	 o4Ko3Cv3ugPfb6nmyfSpjWhXbdHbcq38PM6N9bQHGnstY89pBcMYaY+Pv0A2Kxi048LM7
+	 e2bUCUBHrp66V6B92NAboEMEX1J6egjVjCR/80dUwUXtG8v/bpvhSIw/ofKKMGx+qHEye
+	 BvAi/7i3gtDETyRIjBrbGg36Whxfx1vDuMHM1PMcNhysrXvD870e67dyvcfPGmvGWZQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QUHdWApo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.25
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012025.outbound.protection.outlook.com [52.101.43.25])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pojLt1TV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.65
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012065.outbound.protection.outlook.com [40.107.209.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81732606A32F;
-	Wed,  9 Dec 2026 05:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81732606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E6A606A33C;
+	Wed,  9 Dec 2026 05:19:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9E6A606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QUHdWApo
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pojLt1TV
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iZIdUUWBUOd1cg5u3ODccLeTFlq3mVwJP1hQsHHJDKxxSHjUA2pcA/sc/wZEwi9BBgKmn+nAmdbbd3PSyKnAcACU9gfgk9qPD32LQE3beh3AiWM7N0558AuMkZ5k4C1RREp135M81o7k7yyTeuRaWMRgHvZ1IdVo55EbqI6NzPhQEJY6cpxyYW/i321msYTEcCNPFFkaE9wFRy1iyg0/NtefXDKRMxWK+5PogY16xtU7VyBqEQnp9Csfm/bqLalEbfsjLzN/YYjANP0ClQtPUrzm9cA/bZk2UE8Qrysx/MCyW7G5z/0E2ecxkpGQ78hh6TS2UfOMrFGEuOUhVYVZbw==
+ b=Zf7DgnHKN/1Fow/ICskKDS9ndTjDwSsvhQLH9mfSnFXAx3Y7XEzeq9ul2MjZoNu7h5AT9Q4OJCHKBBkICGT95yl0BokhbCnqZUL+Jw+c5Rd2gD6K5ME6j4inf3DdaF2bSwuTjFHLj0p7H/47mGFJOMpC/1u7yIyZeRDFntauvQFL0oH+3eCvjHHDG2VEldxD1jeIVlw1573F1kzgX98GgbolyMdrrGHnfFsaOcIr0bw8P7CcBgmNquHBVHrUZRRKfyRUuOC00sk3evoW+zcXFTyK84cuEMj8QN4lIATDwrZvTMBJPfZVgbEezBiVARJuUU1egB2FZ9oRRzS8cmKkgg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=T4c2TdZoLyMkuIIpag7lg53YbiNfK3LCXoTwalvUpQg=;
- b=GFbt3FVdzS6M+GGAGu/9HJGmY0hwiF56UJ00/XoEvpVpzROUbuY/qsmmRAb+EMsP2w2trEYgavIv3jU1XpsBGSwL/SSe2idzDvr8hdOVMgF4MI/Js/PjjjvmJw5unEjTDczU5akXqZZ1ew6Q1AZIuYq88xaLlBUDdSKWkWWAjuKq7d+nMt3/oC4W4vf0Q6bUD+WDCbHzorh+fKxd8fgE7I5lHEu3nj5uCdU9w2RwQbPwuu1mSqjKUUt6ZVhLFt04vyi5ZJsU2H3aLkhheHLfu9VnVJ2e5sq1EQqXg7C/JXGZ1oBoFGfzC4hyGAib6qRhjk5zuuFb3DYQCIzFpPZjAQ==
+ bh=qjDUOyfCeG04VvRPAlBztosHf8PIbZwXPZwoOMRybWA=;
+ b=BI+mP8k6IV6iU/PF+o4MjjQHgGWIUf0OHJ2TvF16/TFnNFWhLxwWPM6ypcdTDd2BgA5JeiSwzOY9oxPiiBmY7NpGpJE19uUKNjKMGyLG226FlBLHn32jDv7vry8ZoV72yyndvUs9kwN1EBVKRhLOZdyJlHvZVUyd8+v7RECJlH4+nE+2zcuDAq6YX2ZppUkyyFCehhfAyaCAcLZr5Bp/TWYyqGK+vEj1q+OvPyKHAyr69CXCG9Vvq02OlDUUa0wZaogi2wVCPIzLY3+1mPNRwDHFAt+q9SdjlmfIIq5F2J1zgnD6Af5Miwa2E8S+S1T0H+0vI6gxhcr09p0MxUt2zQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=T4c2TdZoLyMkuIIpag7lg53YbiNfK3LCXoTwalvUpQg=;
- b=QUHdWApov6HqcCcu7apDSOe6qYjSX/skygP/6t5lHQDMp5LLdhMPy12vOGhJ/hxmE5E/h9ByNE+PxpRIyM9G25+7A361Ph0g9vWNy0F8Xs4IjqF5hbvCnKSvDJbFjJAPpW19exfLkD4FXcuAF+TLbm2bIoA2wWmDsEPC4MxsRjk=
-Received: from CH0P221CA0031.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:11d::13)
- by IA1PR12MB7520.namprd12.prod.outlook.com (2603:10b6:208:42f::8) with
+ bh=qjDUOyfCeG04VvRPAlBztosHf8PIbZwXPZwoOMRybWA=;
+ b=pojLt1TVbXpay2WohXSJyO+/NLVlFEbEvyKXaQagzixKvM8dhEXpcLaqmMtR67XtF7eFh0ojNqki7Hscsk9xpqcYLSoIJRBRhnYkSgtiuW9MpCNmhOrXl2zcJ6bbWiX4CUsTcph1uoO66/QKPuyYxs51hOBk0xF/cGX4vuPy9Hw=
+Received: from PH8P221CA0011.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:2d8::26)
+ by LV8PR12MB9668.namprd12.prod.outlook.com (2603:10b6:408:295::20) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Wed, 9 Dec
- 2026 05:18:53 +0000
-Received: from LV8PEPF0000005D.namprd02.prod.outlook.com
- (2603:10b6:610:11d:cafe::1f) by CH0P221CA0031.outlook.office365.com
- (2603:10b6:610:11d::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 05:18:53 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 05:18:57 +0000
+Received: from SJ1PEPF000037B8.namprd05.prod.outlook.com
+ (2603:10b6:510:2d8:cafe::3b) by PH8P221CA0011.outlook.office365.com
+ (2603:10b6:510:2d8::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 05:18:56 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- LV8PEPF0000005D.mail.protection.outlook.com (10.167.245.134) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SJ1PEPF000037B8.mail.protection.outlook.com (10.167.244.197) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:18:53 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:18:56 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 23:18:52 -0600
+ 2026 23:18:55 -0600
 Received: from xhdappanad40.xilinx.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 8 Dec 2026 23:18:49 -0600
+ Transport; Tue, 8 Dec 2026 23:18:52 -0600
 From: Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
-Subject: [PATCH v2 0/5] Add PWM support for Cadence TTC
-Date: Wed, 9 Dec 2026 10:48:40 +0530
-Message-ID: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
+Date: Wed, 9 Dec 2026 10:48:41 +0530
+Subject: [PATCH v2 1/5] clocksource: timer-cadence-ttc: Move register
+ definitions to shared header
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -104,133 +104,148 @@ List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIALDkGGsC/2WNyw6CMBBFf4XM2jFtIwiu+A/DokwHqQmPtLVqC
- P9uwbhyeZJzz13As7Ps4ZIt4Dhab6cxgTpkQL0eb4zWJAYlVCGFyJG04ZEYQyCcnwMq6qqyPVF
- RFS2k1ey4s6+9eG2+7B/tnSlsmc3orQ+Te++XUW7er37+q0eJAnOlq1yXJv3IWg/mSNMAzbquH
- yP8G8q+AAAA
-X-Change-ID: 20261005-cadence-ttc-pwm-2cf98b4c696b
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261209-cadence-ttc-pwm-v2-1-824c712006e4@amd.com>
+References: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
+In-Reply-To: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
 To: <michal.simek@amd.com>, <daniel.lezcano@kernel.org>,
 	<ukleinek@kernel.org>, <tglx@kernel.org>
 CC: <linux-pwm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<git@amd.com>, <linux-kernel@vger.kernel.org>,
 	<meherthanmaiee.vanukuri@amd.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796793529; l=4003;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796793529; l=3663;
  i=meherthanmaiee.vanukuri@amd.com; s=20261007; h=from:subject:message-id;
- bh=p9MqQ45zgutN4JzkzFh4eBm7ZnsPJqSrG7QxIcfLXkE=;
- b=96V3DYUj+1s3ZKiUjltiiYyUFsv2IPmVIrnqSsp8IacUWVF14/+8OVA76vGwU6PqiYiop3J3p
- J5OKMOtgDZvCJ6ahFk1GmrmkNNN53A0p0T4gHvB+VR2PjzzAqwlfBKf
+ bh=ELQML08KwY1xhEmLjIG6zMlOcrq6/pcu3ISZalL0C5E=;
+ b=TtzyNpV+n+0TUAf+VwxbGzWioGaD0uQxUQkJg/HhCeeCm47gx/8HFunqlvXscJ6TeRfdFXth9
+ qclm6TCtBKzBmc/tkGGDEg4du4oGpeoF5X721fy3OL4QwfgllCJ4sVl
 X-Developer-Key: i=meherthanmaiee.vanukuri@amd.com; a=ed25519;
  pk=m/+ON8/+ewj5VLb55p7J9gAopkLKj2mp7iobBZdhi0Y=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005D:EE_|IA1PR12MB7520:EE_
-X-MS-Office365-Filtering-Correlation-Id: c53a358f-3602-462a-25e3-08df55b3ea93
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B8:EE_|LV8PR12MB9668:EE_
+X-MS-Office365-Filtering-Correlation-Id: d58add45-5099-4f88-f3ec-08df55b3ec74
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|376014|82310400026|23010399003|56012099006|10067099003|261022113327099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|261028144727099003|261009223027099003|261102123227099003|261021121427099003|261026121527099003|6133799003|18002099003|11063799006|13003099007|3023799007;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|22082099003|18002099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261026140227099003|261022105027099003|261022075727099003|261021123027099003|10067099003|261009220027099003|261009221227099003|261009223027099003|261009221727099003|261009223327099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	z/mx9N62y7AStTzYRYUZpwin287663UjijhJj+LynQzU4udTaepHUvRFy+g8fzcoRsTu5s4pmfUPvhWhrbU8gb9IvDdPeaGH72flWFtbQL6w455QAEmdNCi5O2OJ1uYpO0Q1F0972AdWlj2VzOtZU2esS/Ky7+Xvg1KX96eMZlcQjYnvLJw4F8Nfetel5l6R1wBzSidL53ZXjtgR8OiUKjGmyX1pN2JpSWXCk+zEaiGTCGNyn8/ht7J2coSjvrFeTbKSWV0t9paTE5F5Aa42WGuwk/Urnwbh7GnnIs6ZfBO8zfUCqSdCAAlThlBrw4RxGBh76JkNLaOfWbMNNnRVVchb2ihYFg7niZGfrkxXeHwYcTc15CcZlZrFb6NQDhgkCLTUc6zRPQzLMQsAENJ/VdylJ+9nxn4Rh7Q/VpLcCCHJPRQLl7Q89WvRDRNgTp5lRgd6xrJyqjTLOYmFYJqK2EVryx139ld2sUu4KnCwl18+P5phG0MpsLp79XULtK8HzEY5+hZ4W7PMkB6pyiLYbnjrZ0gYiL4tFMutFUW3GeQGdFB+Y1GTGB4znmK+/CWSFtCrXaPcM67LASjZx5j8f5LbIFjXeuyXMx6P5Y3+Pbsej62L4+B9b7BaJ8agt7UiLFfG31E/xN2K6T+aykw5pZdaGpqcZCEpvyiCGuwkICs=
+	q15hyvVkFAzE6QB6V5LuBgPvbyD9LN23fNgVB5gH/HO0d/164zlZmrUu5AcBVp75VHPXYbqlOp5R0nBpt8eM0IzrUlahD+vcg9lCtUdrC7pSQga7M2LeciJRSILFP3EdQDm03kE8PI3gX5L8kkCy1w5IktmOJn46p2ctnHR8p4NBbVUPUFVO8bR5Y37QyXgkGgd9sittUI3qsTz/fT43TPboeJ0sBH1VF61tgBnjqipMsMb3bec/it76Ox+f9/8vAe0Hlb9nptMxBHau8sua34VtmrIHHOGr3lZyTZKnf6ZgoQjGD/C0GJdx96VsOJcDG8dIXiwCS7itXEjyv7/ky7ohwd8/RFqvR//qbrWMoU8evUZcGoBVS+ebQb2/0Q2yv0xwQWLIIX9Gb2vgiGHWAo0khaCFAaDk+cAlFRkQgBcXPJPRH8/sJ+iDr0UMDUmZMeFMwJMSB5ycIiRIf7QFnivkgBNNDky30YC9Fefw412WnnNtC6ljjetdcb5LWs0xflH+mg+QG1CFGFDkvRm4wyMu5UbDD0e4hjA0HbQ84ApCmoi7iVf8JTXQb41WCVxHCNWGojwTLL6mj2Ps0s10HWbGa8OksIiQWYO5LoQxZEvxRT+ocZ8xr1tjyz2ZLlmLf7BPQloGOKNmAktTJqs9sgr0UoZlz2Efyk9QzG4xBSjbjK0HciCIKSIQ2DJZM77JLssD3naABKAtWoe8gKHGWw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(82310400026)(23010399003)(56012099006)(10067099003)(261022113327099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003)(261009223027099003)(261102123227099003)(261021121427099003)(261026121527099003)(6133799003)(18002099003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(22082099003)(18002099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021123027099003)(10067099003)(261009220027099003)(261009221227099003)(261009223027099003)(261009221727099003)(261009223327099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	tPPmoJam97KBtb+VmaWV64H3Tl1MpXGnxp2/GEz+ge+m6RVCxaD6Q6ZR/PsQNcY1/IgyZi3w1LNBdWSC/iE2Vei+F7xZ6SJiWrcrGfbgd6qNVkR7CteO3XS6FVYb2X3jeI79KLyNkDbzjLSxLu78RGCYEXbDfqGxUIVcfAUQsJRkuzkg6/vfR6rQtkDaSMurDUOFSAlMshsA95Lf5xytgAtKqWroV0hVBzpAxcfqHpBT37oK6eDtzvwFs8tEpV+9HACo/zkTZvpzixWKzlTZF+3MyE/Z2rqH/ND3sTD2mmQJCOckJjCdFj+V+GuAH0N0+eEvIVb6Vh34lInY4UdltkObVTk6g25b/z7M76cPEQirhKQqvG1p1iNb6EVODDiiCpPJW1UimUpCzv4DWhK/iR8EUUpa3TB49WuMh2brsbFXkkEzIrbbQYR24rpPJ9Cl
+	pEzGGwl6THd8fmWhyQGItuIuAI4CvnB/nv1NQ8QRvMb10NXtzmd5mpAtm1YZ5RR72XrMZ2K3BrWHaB6Regdj5JyB3ZxDdcyTbBdgcJ563oTgS3kBXRx7V7WyTi0MNGqp9yZrkNkRlVQEj0KR6ZQ1zTswzo2jelPeKxfDkQLcxsQ0/5/1uzI95yvZtO8R4gYU6IiVLTYp/miPTv2wmmEXws70cktxbAvtGhqd6Ny2Fc71rp5vXtY3WLjBsCdPW2WEwqwuDHit+qMZxnhQzBu6WtghhBeY33WNVtUb0UG7tJOdKGN+xOIvV8XXHKhrOYLMHobCQdIR2w/fbZ6kMPBhckjK7hhYY9TUl1Oc6kHmg1UtH7JUkvq3xFqG1srJW9Mrug5+2VUXFNk+vcPmGy40OfhOq2WpQD2BG0zF25jHkMcBUMHNSOBc7TqTpJpGyRI3
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:18:53.2480
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:18:56.3113
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c53a358f-3602-462a-25e3-08df55b3ea93
+X-MS-Exchange-CrossTenant-Network-Message-Id: d58add45-5099-4f88-f3ec-08df55b3ec74
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF0000005D.namprd02.prod.outlook.com
+	SJ1PEPF000037B8.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7520
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9668
 
-The Cadence Triple Timer Counter (TTC) IP found on Xilinx Zynq,
-ZynqMP, and Versal SoCs provides three timer channels per instance.
-The existing TTC driver supports clocksource and clockevent use.
-This series adds support for using a TTC instance as a three-channel
-PWM controller, with the interval register defining the period and
-the match register determining the waveform transition.
+Move the Cadence TTC register offsets and existing bit-field definitions
+from timer-cadence-ttc.c into a new include/linux/timer-cadence-ttc.h
+header. While moving them, convert bit-mask definitions to use BIT()
+and GENMASK() macros.
 
-For TTC nodes containing #pwm-cells, the timer driver creates an
-auxiliary-bus child device instead of registering the instance as a
-clocksource/clockevent device. A separate PWM driver binds to the
-child and exposes the three channels through the PWM framework.
-This reuses the existing "cdns,ttc" compatible and #pwm-cells
-binding. Nodes without #pwm-cells continue to use the timer path.
-
-This reworks the earlier TTC PWM series by Mubin Sayyed [1] and
-is submitted as a new series because the driver integration has
-been redesigned. The earlier series called PWM probe code directly
-from the timer driver under a CONFIG_PWM_CADENCE guard, coupling
-the timer and PWM paths inside a single probe flow instead of
-using separate device binding. During review of that series, an
-auxiliary-bus device was suggested to separate the timer and PWM
-drivers. This series implements that approach.
-
-The first three patches prepare the TTC timer driver by moving shared
-register definitions into a common header, allowing deferred probing,
-and factoring out MMIO mapping and timer-width parsing. The remaining
-patches add the PWM driver and timer-side auxiliary-device support.
-
-PWM support is limited to TTC instances whose channels use the
-shared internal/reference clock. Instances configured to use an
-external channel clock are rejected at probe time.
-
-[1] https://lore.kernel.org/all/20250115113556.2832282-1-mubin.sayyed@amd.com/
+The shared header will be reused by subsequent patches adding PWM
+support for Cadence TTC.
 
 Signed-off-by: Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
 ---
-Changes in v2:
-- Patch 2: Explicitly set suppress_bind_attrs to preserve the existing
-  sysfs bind/unbind restriction. Update the commit message accordingly.
-- Patch 3: Restore the comment explaining the clockevent IRQ index and
-  wrap the clock-control register access for readability.
-- Patch 4: Convert the TTC PWM driver from the legacy apply/get_state
-  API to the waveform API, including duty-offset rounding, prescaler
-  handling, state readback and constant-output cases. Update the 
-  documented PWM limitations based on hardware validation and revise 
-  the commit message accordingly.
-- Patch 5: Warn when #pwm-cells is present but PWM support is disabled.
+ MAINTAINERS                             |  1 +
+ drivers/clocksource/timer-cadence-ttc.c | 18 +-----------------
+ include/linux/timer-cadence-ttc.h       | 28 ++++++++++++++++++++++++++++
+ 3 files changed, 30 insertions(+), 17 deletions(-)
 
-Link to v1:
-https://patch.msgid.link/20261007-cadence-ttc-pwm-v1-0-52a95a8d98b1@amd.com
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 65e8a4b5c90b..b25ad0c18ffd 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3922,6 +3922,7 @@ F:	drivers/edac/synopsys_edac.c
+ F:	drivers/i2c/busses/i2c-cadence.c
+ F:	drivers/i2c/busses/i2c-xiic.c
+ F:	drivers/mmc/host/sdhci-of-arasan.c
++F:	include/linux/timer-cadence-ttc.h
+ N:	zynq
+ N:	xilinx
+ 
+diff --git a/drivers/clocksource/timer-cadence-ttc.c b/drivers/clocksource/timer-cadence-ttc.c
+index 3c50d6892849..8be13d344007 100644
+--- a/drivers/clocksource/timer-cadence-ttc.c
++++ b/drivers/clocksource/timer-cadence-ttc.c
+@@ -18,6 +18,7 @@
+ #include <linux/sched_clock.h>
+ #include <linux/module.h>
+ #include <linux/of_platform.h>
++#include <linux/timer-cadence-ttc.h>
+ 
+ /*
+  * This driver configures the 2 16/32-bit count-up timers as follows:
+@@ -34,23 +35,6 @@
+  * obtained from device tree. The pre-scaler of 32 is used.
+  */
+ 
+-/*
+- * Timer Register Offset Definitions of Timer 1, Increment base address by 4
+- * and use same offsets for Timer 2
+- */
+-#define TTC_CLK_CNTRL_OFFSET		0x00 /* Clock Control Reg, RW */
+-#define TTC_CNT_CNTRL_OFFSET		0x0C /* Counter Control Reg, RW */
+-#define TTC_COUNT_VAL_OFFSET		0x18 /* Counter Value Reg, RO */
+-#define TTC_INTR_VAL_OFFSET		0x24 /* Interval Count Reg, RW */
+-#define TTC_ISR_OFFSET		0x54 /* Interrupt Status Reg, RO */
+-#define TTC_IER_OFFSET		0x60 /* Interrupt Enable Reg, RW */
+-
+-#define TTC_CNT_CNTRL_DISABLE_MASK	0x1
+-
+-#define TTC_CLK_CNTRL_CSRC_MASK		(1 << 5)	/* clock source */
+-#define TTC_CLK_CNTRL_PSV_MASK		0x1e
+-#define TTC_CLK_CNTRL_PSV_SHIFT		1
+-
+ /*
+  * Setup the timers to use pre-scaling, using a fixed value for now that will
+  * work across most input frequency, but it may need to be more dynamic
+diff --git a/include/linux/timer-cadence-ttc.h b/include/linux/timer-cadence-ttc.h
+new file mode 100644
+index 000000000000..4f2b85e0ff78
+--- /dev/null
++++ b/include/linux/timer-cadence-ttc.h
+@@ -0,0 +1,28 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Shared definitions for the Cadence Triple Timer Counter (TTC).
++ *
++ * Copyright (C) 2011 - 2013, Xilinx, Inc.
++ * Copyright (C) 2026, Advanced Micro Devices, Inc.
++ */
++
++#ifndef _LINUX_TIMER_CADENCE_TTC_H
++#define _LINUX_TIMER_CADENCE_TTC_H
++
++#include <linux/bits.h>
++
++/* Timer Register Offset Definitions of Timer 1 */
++#define TTC_CLK_CNTRL_OFFSET		0x00 /* Clock Control Reg, RW */
++#define TTC_CNT_CNTRL_OFFSET		0x0C /* Counter Control Reg, RW */
++#define TTC_COUNT_VAL_OFFSET		0x18 /* Counter Value Reg, RO */
++#define TTC_INTR_VAL_OFFSET		0x24 /* Interval Count Reg, RW */
++#define TTC_ISR_OFFSET			0x54 /* Interrupt Status Reg, RO */
++#define TTC_IER_OFFSET			0x60 /* Interrupt Enable Reg, RW */
++
++#define TTC_CNT_CNTRL_DISABLE_MASK	BIT(0)
++
++#define TTC_CLK_CNTRL_CSRC_MASK		BIT(5) /* clock source */
++#define TTC_CLK_CNTRL_PSV_MASK		GENMASK(4, 1)
++#define TTC_CLK_CNTRL_PSV_SHIFT		1
++
++#endif /* _LINUX_TIMER_CADENCE_TTC_H */
 
-To: Michal Simek <michal.simek@amd.com>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>
-To: Uwe Kleine-König <ukleinek@kernel.org>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-pwm@vger.kernel.org
-Cc: git@amd.com
-
----
-Meher Thanmaiee (5):
-      clocksource: timer-cadence-ttc: Move register definitions to shared header
-      clocksource: timer-cadence-ttc: Allow deferred probing
-      clocksource: timer-cadence-ttc: Refactor common TTC resource setup
-      pwm: cadence: Add TTC PWM driver
-      clocksource: timer-cadence-ttc: Add PWM auxiliary-device support
-
- MAINTAINERS                             |   2 +
- drivers/clocksource/Kconfig             |   5 +
- drivers/clocksource/timer-cadence-ttc.c | 212 +++++++++++++++++-----
- drivers/pwm/Kconfig                     |  13 ++
- drivers/pwm/Makefile                    |   1 +
- drivers/pwm/pwm-cadence.c               | 308 ++++++++++++++++++++++++++++++++
- include/linux/timer-cadence-ttc.h       |  74 ++++++++
- 7 files changed, 570 insertions(+), 45 deletions(-)
----
-base-commit: a90ee4305c4a5df72c11b31dacfdc76e00fcf78a
-change-id: 20261005-cadence-ttc-pwm-2cf98b4c696b
-
-Best regards,
---  
-Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
+-- 
+2.34.1
 
