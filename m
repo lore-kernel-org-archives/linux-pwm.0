@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794579;
-	b=tlPnIAoCZiPZj6mpMiIYUmrQywqyXhvSf8I7m2i7xeeTyz8cZS93GF5TSRJcqD1ykZNm
-	 tE44gSavD3rO9boevnjTVehIJfejeytm4n6af8x4R6aCnxutLSOrS2tyMwIbYfXyU8WlB
-	 7QDLk8FPzvIsy2x5wwOfa/V3jrHsGVMnxwgkXUaS3VKZjr0KlMQj3MTPBirGfgN5l9ERU
-	 q5JdVKcvIjDFzqt+lF15y2y5clEglCqCVv5Pm3o5DzChXFA/5lQlNj+0aBz5vYctoon7E
-	 FrYQm2ALeCqPIlcVFrxly2R3HFkcImAKpIovDVWWobg4tD4CzbN5XLOd4oTQHdroiLQ==
+	t=1796794620;
+	b=E+r0t2KpjdVxYO1iNCYkQesA3ILblc2AsWnyylNX8YeJsUUHT/TJMIcztoRvaGVok6Mm
+	 ZXdtCYskimgAmrIMUuXEmkUXSjAgVqMuqVGoZgrairzBvehrcDnAlB1hrxA1LbTNwHTUq
+	 uQs/+3J5AVVQvt7x3XFJy5m1mXCReulcNxEo9+lEGANa1vQhTqLvs1L1eSXIgnTXGQy7/
+	 SJi83lNmh8FHC5Jad2lihotZ9R9+7QRvWZNmmcjlRiMZ2ppjeRwoYzCKugvo/90GUr5yz
+	 qRy9P94W+HfQAJDCng7sjbT90jIXIiz9MMZ8B/VcyvBeaN+g6m0M/O32fcpKiC4mspw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794620;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pdeEq5kORyFEmLAawvym+x6kt4fMT3g93hkonW6gzNk=;
-	b=VKsdirvcl46GrxhY1kZ93MiAzycI+IWAJnyXN9kukIPCQEhBbj4iHBEko6+8weRjESnb
-	 P5FGKjso0Hzs6ILv6eKDvl1vnwIxTFvAKyZdVF2vJpa5EBUzwh/MFQusW81GvYsZSigns
-	 TPtBHZW1RC4IjEfNs0WJsaelkSTHSOegtewO/87dp7LZOv9cIwf4i+0awA2wL2Xcw1I+M
-	 Q0T3HgFXMpAigBSCqMIQdOXiD84TV7mmu+d6vZWLUXyZhvPSn7lWgrrR9GGY5HcyjgVZY
-	 1bnQy597epKWfgoSYDy5mcUXBmDs5D96QHIPL3/hVCPh3/B1/kYJ+cR/ax3xlxnI+FA==
+	bh=ThJfR2pz5nLSsKvcuReG+uWSZxanQqwrSfdHFFNLulM=;
+	b=AccgelG3m8hilVEVbRPVUU7r2R4WBN6xQhoG1a90CN9NeS8tHUS4KwTyR1gG/rHS5FaF
+	 TehJArRlGhykXJnWMi2fvarzgKXZNhds4t60v5/3yo7hLM0ykDlMLmzfkfLYOw1+GkEIF
+	 WCvqSLUsPjZN5DWny6BOHpSe11zMJpBdd0pnCyT03zn5YVH7MHNHYZFOnp6NJxpOC2YMa
+	 MZp3F1YR5poPPAJ9csigSHALRouAZXnV2nRUQccZKp+4xFK6vLCp7oGt9YXpCdJja3OUF
+	 dtBmPeCRmxBDeqZe7XFUYtuHkq9ZUg6kU/r9Fx2Hlg3eMNP4VUqfzNKLLWudxHKdBXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gktuIxRD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyfaROVU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC580606A31D
-	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 05:36:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F44606A31D
+	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 05:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gktuIxRD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8951F0092B;
-	Wed,  9 Dec 2026 05:36:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyfaROVU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9AD1F00936;
+	Wed,  9 Dec 2026 05:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796794578;
-	bh=pdeEq5kORyFEmLAawvym+x6kt4fMT3g93hkonW6gzNk=;
+	s=k20260515; t=1796794619;
+	bh=ThJfR2pz5nLSsKvcuReG+uWSZxanQqwrSfdHFFNLulM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gktuIxRDsCcrwFrhacTHDiIyplLhtF9Tj0xIXS3akfEXBbdTGzquynvnk6qQ253lG
-	 EMt0OzCDACbAoTKtcMwO9xSXYHi/7oDRTegDYlDLnVk6/rgDcEHBkMu0uUEFR7lg6t
-	 pCWBw3Fn8iIuKx6piomjO04Jb+KV2dvrThnnH9GCmGMyukZJlzNXWY7pkUCdAk8Pxj
-	 tirHVjZuwkG+EcNHD4KbDCRfYJ2taAidHqkHEeGiV6urJ1NeQJup+fZa1tvMiKC4zi
-	 Y15EuRG5XXl1Y24vl6Moy8PnHEiuyxL6iVY9NPWRS6ZrKEI09rs40sCjfAlE/QxGPr
-	 mG1CBn3s+wHxA==
-Message-ID: <sashiko-outbox-258075@kernel.org>
+	b=NyfaROVU80KRzRbeEtgfTpwvuRv6Eb+U0PRBM6AEaGE/dlbSdN/KEM8clpEBcdvD/
+	 VQMGMjoWTVfHKoKealxBH7/CGgRJrczNtEatZNv818HpjZ0zKnzENA2N837U2FlGZx
+	 KGej2K+/um5gWOIZyi3463iBge9kPmbJHe/czS/emPYRGdKp5kPq2lrQZp/mHz664f
+	 Hoktl4nscKxRHvxceqyeoZ2sp8F4TTjnN3idbXQzJY1mqLBdvdy95exKDaQcUcKTQI
+	 2W07LTG+qsVFHBXyX3pTkVhhrea8CrfDBLZOJ6O/wnhIEA6cL+xrYtjwQXXwZ8vwyN
+	 9DzqmvomUiDJQ==
+Message-ID: <sashiko-outbox-258076@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/5] clocksource: timer-cadence-ttc: Allow deferred
- probing
+Subject: Re: [PATCH v2 4/5] pwm: cadence: Add TTC PWM driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Meher Thanmaiee" <meherthanmaiee.vanukuri@amd.com>
 Cc: linux-pwm@vger.kernel.org
-In-Reply-To: <20261209-cadence-ttc-pwm-v2-2-824c712006e4@amd.com>
+In-Reply-To: <20261209-cadence-ttc-pwm-v2-4-824c712006e4@amd.com>
 References: <20261209-cadence-ttc-pwm-v2-0-824c712006e4@amd.com>
- <20261209-cadence-ttc-pwm-v2-2-824c712006e4@amd.com>
+ <20261209-cadence-ttc-pwm-v2-4-824c712006e4@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
@@ -61,152 +60,193 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 05:36:18 +0000
+Date: Wed, 09 Dec 2026 05:36:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] clocksource: timer-cadence-ttc: concurrent probe race on
-  initialized flag
-- [Low] clocksource: timer-cadence-ttc: spurious pr_err() on deferred
-  clock probe
-- [Low] clocksource: timer-cadence-ttc: missing Fixes trailer for
-  deferred probe fix
+- [Medium] pwm: cadence: off-by-one interval period and inverted duty in
+  waveform ops
+- [Medium] pwm: cadence: stale pre-lock clock rate and missing rate
+  validation
+- [Medium] pwm: cadence: missing select AUXILIARY_BUS in Kconfig breaks
+  bisect build
+- [Medium] pwm: cadence: stale TTC_CNT_CNTRL mode bits unhandled in
+  write and read
+- [Medium] pwm: cadence: devm_clk_rate_exclusive_get() locks Zynq-7000
+  CPU clock
+- [Medium] pwm: cadence: cdns_ttc_pwm_probe() uses clock rate cached
+  before locking
 --
 
-commit ccf5ab28f06384d73e9c4c7263aaf72bee8dac47
+commit 3502e10965943cd326aec8d2d92daabd9e14611d
 Author: Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
 
-> clocksource: timer-cadence-ttc: Allow deferred probing
->
-> The TTC timer probe calls of_clk_get(), which can return -EPROBE_DEFER
-> when the clock provider is not yet available. The existing
-> builtin_platform_driver_probe() uses one-shot probing and cannot retry
-> a deferred probe.
->
-> Replace it with builtin_platform_driver() to retain the probe callback
-> for deferred-probe retries. Remove the __init annotations from
-> ttc_timer_probe(), ttc_setup_clocksource(), and ttc_setup_clockevent()
-> so these functions remain available after initialization.
->
-> Move the initialized flag assignment to after clocksource and
-> clockevent registration succeeds so that a retried probe does not see
-> initialized =3D true and return early before the timer is configured.
->
-> platform_driver_probe() implicitly sets suppress_bind_attrs. Preserve
-> this restriction explicitly because the driver has no remove callback,
-> and unbinding could release the register mapping while the clocksource,
-> clockevent, sched_clock, and IRQ handler still use it.
->
-> Signed-off-by: Meher Thanmaiee <meherthanmaiee.vanukuri@amd.com>
+pwm: cadence: Add TTC PWM driver
 
-[Severity: Low]
-This looks like a bug fix for deferred probing of the TTC timer.  Should th=
-is
-include:
+This patch adds a PWM waveform driver for the Cadence Triple Timer Counter
+(TTC) binding to auxiliary devices created by the TTC timer driver, along
+with shared register definitions and helpers in timer-cadence-ttc.h.
 
-  Fixes: f5ac896b6a23 ("clocksource/drivers/cadence-ttc: Use ttc driver as =
-platform driver")
-
-> diff --git a/drivers/clocksource/timer-cadence-ttc.c b/drivers/clocksourc=
-e/timer-cadence-ttc.c
-> index 8be13d344007f..aeee95b3d8766 100644
-> --- a/drivers/clocksource/timer-cadence-ttc.c
-> +++ b/drivers/clocksource/timer-cadence-ttc.c
-
-[ ... ]
-
-> @@ -463,7 +463,7 @@ static int __init ttc_setup_clockevent(struct clk *cl=
-k,
->  	return err;
->  }
+> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+> index 7297760868790..a267a15a9685d 100644
+> --- a/drivers/pwm/Kconfig
+> +++ b/drivers/pwm/Kconfig
+> @@ -196,6 +196,19 @@ config PWM_BRCMSTB
+>  	  To compile this driver as a module, choose M Here: the module
+>  	  will be called pwm-brcmstb.c.
 > =20
-> -static int __init ttc_timer_probe(struct platform_device *pdev)
-> +static int ttc_timer_probe(struct platform_device *pdev)
->  {
->  	unsigned int irq;
->  	void __iomem *timer_baseaddr;
-> @@ -476,8 +476,6 @@ static int __init ttc_timer_probe(struct platform_dev=
-ice *pdev)
->  	if (initialized)
->  		return 0;
-> =20
-> -	initialized =3D 1;
-> -
->  	/*
->  	 * Get the 1st Triple Timer Counter (TTC) block from the device tree
->  	 * and use it. Note that the event timer uses the interrupt and it's the
-
-[Severity: Low]
-Now that ttc_timer_probe() supports deferred probing, will the of_clk_get()
-error paths log spurious errors whenever the clock provider is not ready ye=
-t?
-
-Both IS_ERR(clk_cs) and IS_ERR(clk_ce) paths call pr_err() unconditionally
-even on -EPROBE_DEFER.  Switching them to dev_err_probe() avoids the log no=
-ise
-and records the deferral reason.
-
-Similarly, irq_of_parse_and_map() returns 0 on failure and is turned into
--EINVAL, so a deferred interrupt controller will fail permanently instead of
-propagating -EPROBE_DEFER as platform_get_irq() would.
-
-[ ... ]
-
-> @@ -522,6 +520,8 @@ static int __init ttc_timer_probe(struct platform_dev=
-ice *pdev)
->  	if (ret)
->  		goto put_clk_ce;
-> =20
-> +	initialized =3D 1;
-> +
->  	pr_info("%pOFn #0 at %p, irq=3D%d\n", timer, timer_baseaddr, irq);
-> =20
->  	return 0;
-> @@ -541,9 +541,11 @@ static const struct of_device_id ttc_timer_of_match[=
-] =3D {
->  MODULE_DEVICE_TABLE(of, ttc_timer_of_match);
-> =20
->  static struct platform_driver ttc_timer_driver =3D {
-> +	.probe =3D ttc_timer_probe,
->  	.driver =3D {
->  		.name	=3D "cdns_ttc_timer",
->  		.of_match_table =3D ttc_timer_of_match,
-> +		.suppress_bind_attrs =3D true,
->  	},
->  };
-> -builtin_platform_driver_probe(ttc_timer_driver, ttc_timer_probe);
-> +builtin_platform_driver(ttc_timer_driver);
+> +config PWM_CADENCE
+> +	tristate "Cadence TTC PWM support"
+> +	depends on CADENCE_TTC_TIMER
 
 [Severity: Medium]
-Can concurrent probes now race on the static initialized flag and global
-sched_clock state?
+Should PWM_CADENCE select AUXILIARY_BUS?
 
-builtin_platform_driver_probe() forced PROBE_FORCE_SYNCHRONOUS, serializing
-probes.  Switching to builtin_platform_driver() drops that guarantee, and
-moving initialized =3D 1 to the end of ttc_timer_probe() widens the race wi=
-ndow
-across blocking setup calls.
+pwm-cadence.c uses module_auxiliary_driver(), which expands to
+__auxiliary_driver_register() and auxiliary_driver_unregister() without
+stubs when CONFIG_AUXILIARY_BUS=3Dn.  At this commit neither PWM_CADENCE nor
+CADENCE_TTC_TIMER selects AUXILIARY_BUS, so building with
+CONFIG_PWM_CADENCE=3Dy or m and CONFIG_AUXILIARY_BUS=3Dn fails at link/modp=
+ost
+time and breaks bisectability (even though commit "clocksource:
+timer-cadence-ttc: Add PWM auxiliary-device support" later adds the select
+to CADENCE_TTC_TIMER).
 
-On multi-TTC SoCs booted with driver_async_probe=3D* or
-driver_async_probe=3Dcdns_ttc_timer, two TTC devices can probe in parallel:
+[ ... ]
 
-CPU0                          CPU1
-ttc_timer_probe(ttc0)         ttc_timer_probe(ttc1)
-  if (initialized) /* 0 */      if (initialized) /* 0 */
-  ttc_setup_clocksource()       ttc_setup_clocksource()
-    sched_clock_register()        sched_clock_register()  <-- races on cd.s=
-eq
+> diff --git a/drivers/pwm/pwm-cadence.c b/drivers/pwm/pwm-cadence.c
+> new file mode 100644
+> index 0000000000000..7889bc79df908
+> --- /dev/null
+> +++ b/drivers/pwm/pwm-cadence.c
 
-Both probes see initialized =3D=3D 0, register duplicate timers, race on
-ttc_sched_clock_val_reg, and call sched_clock_register() concurrently across
-CPUs.  Because update_clock_read_data() only disables local IRQs, this can
-corrupt the cd.seq latch state.
+[ ... ]
 
-Serializing ttc_timer_probe() with a mutex or setting
-.probe_type =3D PROBE_FORCE_SYNCHRONOUS on ttc_timer_driver.driver would cl=
-ose
-this race.
+> +	wfhw->interval =3D min_t(u64, period_cycles >> shift, priv->max_count);
+> +
+> +	duty_cycles =3D mul_u64_u64_div_u64(wf->duty_length_ns, rate,
+> +					  NSEC_PER_SEC) >> shift;
+> +	duty_cycles =3D min_t(u64, duty_cycles, wfhw->interval);
+> +
+> +	offset_cycles =3D mul_u64_u64_div_u64(wf->duty_offset_ns, rate,
+> +					    NSEC_PER_SEC) >> shift;
+> +
+> +	/*
+> +	 * The rising edge occurs at the start of the period (WAVE_POL set)
+> +	 * or at interval - duty_cycles (WAVE_POL cleared). Select the latter
+> +	 * only if it does not exceed the requested offset.
+> +	 *
+> +	 * Use match =3D 0 for constant outputs to avoid a one-tick pulse
+> +	 * at the period boundary.
+> +	 */
+> +	if (duty_cycles && offset_cycles >=3D wfhw->interval - duty_cycles) {
+> +		wfhw->inverted =3D true;
+> +		wfhw->match =3D wfhw->interval - duty_cycles;
+> +	} else {
+> +		wfhw->match =3D duty_cycles;
+> +	}
+
+[Severity: Medium]
+Is wfhw->interval off by one for Cadence TTC interval mode?
+
+In interval mode, the counter counts 0 through interval inclusive before
+wrapping, giving (interval + 1) prescaled ticks per period.  Programming
+period_cycles >> shift without subtracting 1 causes the actual period to
+exceed period_length_ns (violating the downward-rounding contract), and
+cdns_ttc_pwm_round_waveform_fromhw() omits the + 1 when converting back
+(also misreporting an active channel with interval =3D=3D 0 as disabled).
+
+For inverted waveforms (WAVE_POL cleared), wfhw->match =3D wfhw->interval -
+duty_cycles likewise makes the high pulse (interval + 1 - match) =3D
+duty_cycles + 1 prescaled ticks wide instead of duty_cycles.
+
+In cdns_ttc_pwm_read_waveform(), clamping wfhw->match > wfhw->interval to
+wfhw->interval also conflates an unreached match (constant output) with
+match =3D=3D interval (a one-tick pulse at the period boundary).
+
+[ ... ]
+
+> +	ctrl =3D ttc_ch_readl(priv->sd, hwpwm, TTC_CNT_CNTRL_OFFSET);
+> +	ctrl |=3D TTC_CNT_CNTRL_INT | TTC_CNT_CNTRL_MATCH | TTC_CNT_CNTRL_RST;
+> +	ctrl &=3D ~(TTC_CNT_CNTRL_DISABLE_MASK | TTC_CNT_CNTRL_WAVE_EN);
+> +	ttc_ch_writel(priv->sd, hwpwm, TTC_CNT_CNTRL_OFFSET, ctrl);
+
+[Severity: Medium]
+Can stale TTC_CNT_CNTRL_OFFSET mode bits left by firmware or prior use
+corrupt PWM operation here?
+
+This read-modify-write preserves BIT(2) (decrement mode, DECR), so if DECR
+was previously set the counter keeps counting down instead of up on every
+subsequent configuration, inverting duty cycle and breaking offset
+positioning.  Writing a clean control value (or explicitly clearing DECR)
+avoids inheriting stale mode bits.
+
+In cdns_ttc_pwm_read_waveform(), gating only on TTC_CNT_CNTRL_DISABLE_MASK
+| TTC_CNT_CNTRL_WAVE_EN also ignores INT, DECR, and MATCH, so an active
+channel in overflow or decrement mode is decoded as an up-counting
+interval/match waveform.
+
+[ ... ]
+
+> +	ret =3D devm_clk_rate_exclusive_get(dev, sd->clk);
+
+[Severity: Medium]
+Does acquiring clock rate exclusivity unconditionally in
+cdns_ttc_pwm_probe() disable CPU frequency scaling on Zynq-7000?
+
+On Zynq-7000, ttc0 and ttc1 use cpu_1x (clkc 6), which shares the cpu_div
+divider ancestor with cpu_6or4x (clkc 3) used by cpufreq-dt.  Calling
+devm_clk_rate_exclusive_get() at probe time protects cpu_div for the
+entire lifetime of the bound driver, causing cpufreq-dt clk_set_rate()
+calls to clamp to the current rate and silently return 0 even when all PWM
+channels are disabled.  Acquiring exclusivity only while channels are
+enabled or adapting via a clock rate notifier would avoid freezing
+cpufreq-dt while idle.
+
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to lock clock rate\n");
+
+[Severity: Medium]
+Won't priv->sd->rate be stale if the clock rate changes before
+devm_clk_rate_exclusive_get() locks it?
+
+CONFIG_PWM_CADENCE is tristate while CADENCE_TTC_TIMER is built-in, so
+sd->clk is unlocked between parent probe and module load (or driver
+rebind).  If cpu_1x scales with cpufreq-dt in that window,
+devm_clk_rate_exclusive_get() locks the new frequency while
+cdns_ttc_pwm_round_waveform_tohw() and cdns_ttc_pwm_round_waveform_fromhw()
+permanently compute waveforms using the stale pre-lock priv->sd->rate.
+
+[ ... ]
+
+> diff --git a/include/linux/timer-cadence-ttc.h b/include/linux/timer-cade=
+nce-ttc.h
+> index 37ac775d6d50b..05b7edd88626b 100644
+> --- a/include/linux/timer-cadence-ttc.h
+> +++ b/include/linux/timer-cadence-ttc.h
+
+[ ... ]
+
+> +struct ttc_shared_data {
+> +	void __iomem		*base;
+> +	struct clk		*clk;
+> +	unsigned long		rate;
+> +	u32			timer_width;
+> +};
+
+[Severity: Medium]
+Should rate be dropped from struct ttc_shared_data and instead queried and
+validated in cdns_ttc_pwm_probe() after locking sd->clk?
+
+Passing a pre-lock rate leaves it stale if the clock scales before probe,
+and nothing checks rate <=3D NSEC_PER_SEC (or rate !=3D 0 after re-reading).
+When rate > NSEC_PER_SEC, mul_u64_u64_div_u64(wf->period_length_ns, rate,
+NSEC_PER_SEC) in cdns_ttc_pwm_round_waveform_tohw() can overflow u64 for
+large periods, and cdns_ttc_pwm_round_waveform_fromhw() loses round-trip
+idempotency and can return duty_offset_ns =3D=3D period_length_ns, violating
+pwm_wf_valid().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-cadence-tt=
-c-pwm-v2-0-824c712006e4@amd.com?part=3D2
+c-pwm-v2-0-824c712006e4@amd.com?part=3D4
