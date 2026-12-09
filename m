@@ -1,77 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820995;
-	b=XuKqZWuE1N64iOo4PsEowJ8+vFjGWOWy2MHwBHQf7J/5MZ8foXMn4a3zhOl2MV1v7BqR
-	 XChawPcL+eqpk/wn3+TNoL/djIgI7vVo4xr5vUh8B9a7kqZcpM00X10pNJbbj1PXlYxW0
-	 0uln+TfDpFiX8oWGVY6E4h7hatRPRcp7dQVhbQxVgXRl3hIe89YhgC66ACg4FBBTw1Zd3
-	 4kio3xLoMd0Ob2sOfmx662WpHRo4VSUAxBm2FrJ3Q2xQkNY4tEN5VDESEKEMkv9Z2EVq3
-	 GbpLwYwixwA+lpUhkEV0NgrvOQS/q19mkC7BGm048HiYIktgt/Y572cCGVD//In1zyg==
+	t=1796821101;
+	b=nN/hkO44QHyeRPxtmASrbp+EwMcHY4SNAOjA9OuOdggJgGfdusp92AR8VCaZWmPF/CKS
+	 1qLdRXonQ5J9IrBrLhAKWT3Uousu0APFScXe56b/mn0LWb5fhkIKuCN5Fn90bvEeO0SlH
+	 P63f03FEFrveLUTkf2O336SEgeYVIMLOMTZxNkesZ7LIso+k/svmFX5syZnd7qW2htAqA
+	 +sS6ZIfOo8uHGXzBxRymScbdO7K1jvYcWs+qYJecziCM7uCGm8v0mqjQvmfTZSUSoi/pZ
+	 Md5TCHZAgVWFKj5yKzgJQin0W8MznXuCESWTxL9Qiufz4ckdRAE3MzABSsXFsLNbgEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820995;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wAy+dMsEPq1UUTtfbJjcwoldDutLpbVIvIvORwg9LXE=;
-	b=10sPR+tM1mR04LEihdXEjqmcHd+f2NxWtztRa2DLQuZqrGfRJqWXNv65JbdYaCmNfESD
-	 47HJRiofNQQxWQXlinbu7HvZV5AFe3G/x4klhRITxkZoYtcxv2lotAm+UsN0ovLdvW4iZ
-	 kSYGwZyW34TZLnBME+Y7PvXznzvCTXeNqNhTPJgR11QPLybAoVZL4ZNFPV5m1pOX2xkGy
-	 5qm1i/3Z91YIIFKuFtGNgqo6NloQMjR+KApTvN5dBBircDx7IdukeM6DMcP69pDevIL6X
-	 R3ZbHfTHlWHVnLDi07lRJ/mtM07r+/N2EqT3aGn0NWoDc6ZwfDrMGGbbv9YQqzjnQvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821101;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=fTWTU3f+WPIDHkrk0LDJxcgTsa4p6kN8NfGPDQdFd9A=;
+	b=hNQrPMszmqOpQ8rH06Q+S8oR3vWbpXXFYsP05yQ6yQ1T3vfGcuQEml3Pl0iPL0dmB48d
+	 cAeiI0lw2Rnk/BekfEEFuAwElkqpHGEmCipmeD9iPJggigORdUMN+eJXtIc0CLasFVDzx
+	 mTJHPlk83VLZRCPfPHb2dhC46a/OLJgPZgMAg9SPJqz3ZbYlCdLIMDGtdIX9l43oRepVa
+	 A4eyH57kO1/V+z2cF8aPrszizjcu3MhCMIEoKDVXEy2BbfEJe4DzTEV2X/m4d87JLc2RB
+	 KypE7B+2Zcb5eq6RoCMTyGBa+8SfQnFKxrKMg0nLisXdhA/ZInW0AHpb9HwcSJ+VzZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.217.42
-Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XvDP736f;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C5A606A33A
-	for <linux-pwm@vger.kernel.org>; Wed,  9 Dec 2026 12:56:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C5A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7cc53938a8fso490612137.2
-        for <linux-pwm@vger.kernel.org>; Wed, 09 Dec 2026 04:56:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820994; x=1797425794;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wAy+dMsEPq1UUTtfbJjcwoldDutLpbVIvIvORwg9LXE=;
-        b=WwKgT/Kwte6s9n9p8MPhNT+cnQtErGi6zrbF48CrRqYOxeXuqlUJX2Eq7qF/C9Zn7V
-         M64yuEFH3qVXW8ZmMlWt4OvQrRUHMQvAw+MKm+r5PkYhVfsur9cr6oDBFfe16i98+znX
-         /9K+e2kaGmZOSnXd2CMJ9xOJZxxBMd+oE8aQQSdYq6D/YXUGRb2Mf6opyr3tMa+laLvv
-         TiwcxrRxt7o1sCmNzawmKamwbPCYR0Bj4XrPhOLCwGzIcQiSKr8XWZtdh4MtleZUlOVd
-         fgjTOUwc7/YIH6u6LXc6TRN9zNjxVOeji/RDI0MTQx3QCFuTslDPsYWdPXkTM+DDZyO/
-         OTcA==
-X-Forwarded-Encrypted: i=1; AL+hErEUFzgKK/ft1HjqVG4Skiv2Fhda+01QeBixRXX4W9NaNJ2asQbaVyddXZAqkLeuHhuRyQGEkOt/GC0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLV41EkD147Q02CJMCAK00aaOUQR9nIAFPqUDc2XSrReyZGbH7
-	zKnB63TssMy1TjkJF58eCo4x+v8t7KhsjMJFQaCuOwt/EYuaZXbEBbBkHiW9V0pj
-X-Gm-Gg: AZFdTZdQUVFYsu+twHyGtCaXcLOm2LyveiB1Y+CQd9XUosacTvF716nyqknTunSCyQb
-	+FO9YHp4P08SgDeLnFA4FbSXoH4DnqjrEmB9YAqou20WiCsrOpgmgRa+aMxk3R+UfrsB+ItBLoG
-	UHSEzNEsp4P/PaQChYw9bQ76rxMnvESXiPAR5enBO230xRm/QPECuRd03Nz7g3jBpccSlkdiB2e
-	vtFkAlWAWMQZ57fHDz/okJSUjcvEuf+W87YH16dhquIDYvVmInwPkhMVJ5d0HKRDz0UYt2GMw5w
-	MFaUtlUa+kxr6S8HzSf0be35/RasuRassE+yzNBQ9GbDv1BiU9bE6Pj8POW08k2p6wKIw9KjX6j
-	o2bHwU3wCVdX80yQvejv/hK+8sTVmFR5tlrmzV2q1gKfsQ4ecNHbTYubkrfbnm7n3qNgpcnXZLm
-	GRHoHwxz6UWUNi0RUDQ6s3WfOWdbabOoqFzWq35ffBVO4ieUuLCqSrbtT4qpfpURLYQzEGsSpCx
-	/vGzMlGoMAjl3gyT9/vGMHuhICZ+up6vmHpPg/YNa86sCbNaJF5l2ir0XpZN1ylhr2ZjkbSjFyV
-	KAeighO1gaPLdlfrW7IVNJVmRKWulnKUZKHjGc2xKTD5qR1xXpIiTSEavz8tdq1koA==
-X-Received: by 2002:a05:6102:5490:b0:7db:2e75:9dd6 with SMTP id ada2fe7eead31-7db48edc872mr863798137.17.1796820993878;
-        Wed, 09 Dec 2026 04:56:33 -0800 (PST)
-Received: from mail-vs1-f52.google.com (mail-vs1-f52.google.com. [209.85.217.52])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4847ff1esm830647137.3.2026.12.09.04.56.33
-        for <linux-pwm@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 04:56:33 -0800 (PST)
-Received: by mail-vs1-f52.google.com with SMTP id ada2fe7eead31-7cc53938a8fso490599137.2
-        for <linux-pwm@vger.kernel.org>; Wed, 09 Dec 2026 04:56:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEZBXFkOchz8vQMS4E8VxZ/rZCWke4NGaBxqP11hw6zUXVLZdTmCP4/3acpAkjKS/N2ZAaNwyIj/1E=@vger.kernel.org
-X-Received: by 2002:a05:6102:3f45:b0:7da:c675:10cc with SMTP id
- ada2fe7eead31-7db48ef7712mr975112137.21.1796820993160; Wed, 09 Dec 2026
- 04:56:33 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22E1606A338;
+	Wed,  9 Dec 2026 12:58:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22E1606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XvDP736f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796821101; x=1828357101;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=uj0GCfRmDoQA7IDNXTGvA3ISbZ2TMS1ZDnjVLc8yTpo=;
+  b=XvDP736frk4y5uttwVjJWtcimWTXKnVvt4eRNNUfHkMP9UpArD5B6o+L
+   QwsTgNY0///rG9IRal56FfKe5n4QvvWIVkUT+PB5slrJFqWP8BOP5qSDW
+   CliPTXYmez7TgVT+5wyNn+6hAcESkNUV1B3W67hppDZLNY2IJhAib9h7K
+   MvJsidtVHoaXe/yD6Ett0UrTfuBKr6tATPTlK8JkSGaDfgQIkt1jvuQT+
+   5gvT3rX74UAKL0fvOFNz4dwWFuXZcbl28YMLWWrs2vqJ2+b8m+md/m/xG
+   0RxKQtSMpkFsVbgf337/YTd3QHIdyqi3mVd84dgQsGC30f95ssqPCRhsi
+   A==;
+X-CSE-ConnectionGUID: Do/dBM+bQ5i9DXu0zGA6sg==
+X-CSE-MsgGUID: dWzXVZI0RFWxeTzgpKYR+w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="546308"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="546308"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:58:20 -0800
+X-CSE-ConnectionGUID: qJfMmmTjRBab8dwSzucomw==
+X-CSE-MsgGUID: ebCOZLQxTM+gSQ8EPx3PcQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15363637"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 09 Dec 2026 04:58:16 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbHFM-000000002pb-0Chh;
+	Wed, 09 Dec 2026 12:58:12 +0000
+Date: Wed, 9 Dec 2026 20:57:22 +0800
+From: kernel test robot <lkp@intel.com>
+To: Damon Ding <damon.ding@rock-chips.com>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v6 3/5] pwm: rockchip: Add support for PWMv4
+Message-ID: <20261209204812.UTEX10EL-lkp@intel.com>
+References: <20261207123026.2491912-4-damon.ding@rock-chips.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -81,71 +99,43 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com> <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
-In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Wed, 9 Dec 2026 13:56:20 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdXzgmdZMK7GS6YgHzh8q4mC5kGWdotdBW3WUQ0Q_cA=Ew@mail.gmail.com>
-X-Gm-Features: Aa3M54qlwGMJjKlpCYmrEHPeh4yGyZSmjW_rYIJafgrsKMH1BaZDdHc4eJKJFrU
-Message-ID: <CAMuHMdXzgmdZMK7GS6YgHzh8q4mC5kGWdotdBW3WUQ0Q_cA=Ew@mail.gmail.com>
-Subject: Re: [PATCH v4 1/8] of: base: Fix stack overflow in of_parse_phandle_with_args_map()
-To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
-	"Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>, Frank Li <Frank.li@oss.nxp.com>, 
-	Kieran Bingham <kieran.bingham@ideasonboard.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney@redhat.com>, Linus Walleij <linusw@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
-	Herve Codina <herve.codina@bootlin.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Leonardo Costa <leonardo.costa@toradex.com>, Frieder Schrempf <frieder.schrempf@kontron.de>, 
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207123026.2491912-4-damon.ding@rock-chips.com>
 
-On Wed, 9 Dec 2026 at 11:24, Ernest Van Hoecke
-<ernestvanhoecke@gmail.com> wrote:
-> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
->
-> of_parse_phandle_with_args_map() reads the #<stem>-cells property of the
-> provider referenced by the consumer into list_size. It then copies that
-> many cells of the consumer's specifier from out_args->args[] into the
-> on-stack initial_match_array[]. Both arrays hold MAX_PHANDLE_ARGS cells,
-> but list_size is never checked against that limit. A malformed
-> Devicetree with a larger cell count therefore makes the copy read past
-> out_args->args[] and write past initial_match_array[].
->
-> Reject a cell count larger than initial_match_array[], as is already
-> done for each provider selected by a <stem>-map entry.
->
-> A plain reference to such a provider, without a map, now also fails.
-> Previously it succeeded with the specifier truncated to MAX_PHANDLE_ARGS
-> cells by __of_parse_phandle_with_args().
->
-> Fixes: bd6f2fd5a1d5 ("of: Support parsing phandle argument lists through =
-a nexus node")
-> Suggested-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
-> Link: https://lore.kernel.org/all/aq1CSswlo57jZpMH@monoceros/
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Saravana Kannan <saravanak@kernel.org>
-> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+Hi Damon,
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+kernel test robot noticed the following build errors:
 
-Gr{oetje,eeting}s,
+[auto build test ERROR on rockchip/for-next]
+[also build test ERROR on lee-mfd/for-mfd-next robh/for-next linus/master v7.4-rc6 next-20261208]
+[cannot apply to lee-mfd/for-mfd-fixes]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-                        Geert
+url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/dt-bindings-pwm-Add-a-new-binding-for-rockchip-rk3576-pwm/20261207-203022
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/mmind/linux-rockchip.git for-next
+patch link:    https://lore.kernel.org/r/20261207123026.2491912-4-damon.ding%40rock-chips.com
+patch subject: [PATCH v6 3/5] pwm: rockchip: Add support for PWMv4
+config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261209/20261209204812.UTEX10EL-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209204812.UTEX10EL-lkp@intel.com/reproduce)
 
---=20
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k=
-.org
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261209204812.UTEX10EL-lkp@intel.com/
 
-In personal conversations with technical people, I call myself a hacker. Bu=
-t
-when I'm talking to journalists I just say "programmer" or something like t=
-hat.
-                                -- Linus Torvalds
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+ERROR: modpost: drivers/pwm/pwm-rockchip.ko: symbol '__udivdi3' undefined!
+>> ERROR: modpost: drivers/pwm/pwm-rockchip.ko: symbol 'clk_set_rate_exclusive' undefined!
+ERROR: modpost: drivers/net/mdio/mdio-cavium.ko: symbol '__delay' undefined!
+ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_of_clk_add_hw_provider' undefined!
+ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'devm_clk_hw_register' undefined!
+ERROR: modpost: drivers/media/i2c/tc358746.ko: symbol 'of_clk_hw_simple_get' undefined!
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
