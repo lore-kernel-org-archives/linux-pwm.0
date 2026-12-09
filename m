@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841396;
-	b=GbX/VrCfLTfR9iNcKEg109QyNLSApQlQRAPMkUtXRBIDUoPdYpdTlWUPxZ74K9LWhLs3
-	 flJih9/WO5DZHnSLQnYTlTQQgduXtoJU2mfJoNiYieSuUAxYo4eUU5etCf9SwUYSDg3hv
-	 Dj+06UqyvuYz4S+4mGS6QHKHnbTOdwRkTEYUq+SGNJrNspy/dOSryO6WdVlebq64qdDk+
-	 X44KPKCNgxLdAcNIbBTX85BZCYUkBtsLEd81WefFAdWfXQPPH/r7Wk2rQCaRBxZKjB9uq
-	 HaRDJs8p39WULrjT3SFdtxY5yWxnyiGcZMdB65BKRSYpfaYyA6QC9W3KKjjvDzgDVuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841396;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xwPRF1SrbxX7zcxZkqScl2m18jSHFs3ZPYIQ3oG+NaM=;
-	b=vZkFYiEKT+Imjk1SZj4ckWGbZwfB0Kdo/ekHW1CN7BKnAIcGzcIPhx1TxHCNKMKISkLx
-	 JTA2fTKM672ZZ3D3lOpM7PXezEaAXERgLRVt2lF7eEmgxtVpPI5AyxwLRmZg+1bDQLSnB
-	 w4SAQb8ZDRPt97Pzv/AmMUwEHhU/eRTGeybQ64BqGOVhkighuYgDYsTZPO3+F2M5QJgbp
-	 7+ptxDVp/59DAW6ka+Dj5HUPpzLry4pGz5mOk05ihE4lO6kVB3Skl2EIXB2fuq8GhosaS
-	 IVmq3NDb6iZBXUMO3gg6LtR2T0SQVSH3XUafCI0FqC+ELTXOnZ1R8CvgnHJIdYRuLSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5icHI6v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796842820;
+	b=Sxzrsd9IpihW9rGEM4FTC28UK5a0Tjt2rxVRieEEefk90yJLS1P0n1UqnXhHnsOEwK9M
+	 8Ngh67tQy/K+9XM5bZZRtzEQBQ8+gMxRe++wvGkA4sc0Enjegnh2+jUXwLrxvP4vvQk7r
+	 R/OX2z6zgeWf3t8D0kAsFGT+/yk5z2PvIfv/1+SgzC6n6pU7+r2gMHf6tpUlaJL/cD32z
+	 J+my1Bn5NMCxus7DK0qlgcvqSp8yWv6hWl5pEqM/xxZfho00Nn2e9rGbtc3IzMMbvNqfW
+	 H5K05XSq9edif7vrrE5s287aJfbxlc1aLPaCe+uzofpDIWM6gFADUdEi0Otn2eaFiLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842820;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=;
+	b=ASj3LZt5iP935tmOtsYw+BaZEZWMTCFULVcgpELLs37nQbrYzfIzo/pC/AMUjGb2L7js
+	 Z0niW7MqtzHx77UDcKvWIW6Ktqwv1ScWgLsiXLR+BQSPQsztIVt/RlDqOpMHnMvBsz4L+
+	 yuZUhb9CyrmLLD3vAwaTOHEV0WsCoOnUGupWQ/niTfjnDW+ebA3F2K5dDLvUQ3m+R3t3+
+	 kVytxJcR5z7iqG2lmjZv/dFU+WxEtDIloYlAC5z4qqytG2FvfUEkfo/athevPbXaGCC6E
+	 4kyfGe9+VYonzvqYl1O/hePC1HcYKX5d3q1GLUlMaKFW7zuCUhaG9F2rF6NqrCPN3tw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=hI+N7NId;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2200D606A31A;
-	Wed,  9 Dec 2026 18:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4A6606A33A;
+	Wed,  9 Dec 2026 19:00:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A4A6606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5icHI6v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8821F00936;
-	Wed,  9 Dec 2026 18:36:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841395;
-	bh=xwPRF1SrbxX7zcxZkqScl2m18jSHFs3ZPYIQ3oG+NaM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P5icHI6vBa7aB76xFAn5eyFg4T3UCV8tPU8Z8HAzVMCDj3wRgPPM0VpOZ+lgMSVMu
-	 DSlrRtNgz/wYLMgzOSaDi++xq8t2LFPmy85Uej9aU0KNVsATMDcpcTtH89D6G/GQ2r
-	 CNesdU9x2xl3C2d0tfo7mJYg63gDBDWc42KwC3ry4jW0i5+SNgCHFCsdAwY2gGF+u/
-	 lxj0Y4uCM0+i900xJdDqq7jdrhHuW9PG6crHcIl2/IbnSSpyfY93BG8L5kXjjbAZ95
-	 W60VnzUzqVNIm/9Vc/t8MzrtSz1QapLNjm7h7Wy7QPpJvC1SPkZNp5BAhar+WW5Z7V
-	 1ipEX5xNw6DIg==
-Date: Wed, 9 Dec 2026 18:36:29 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-Message-ID: <20261209-reunite-customary-0ee7bb9796ae@spud>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
- <20261208-sharpener-shorter-987c41b2b587@spud>
- <EaL-0bImRs6JRp2icNWyxg@sntech.de>
- <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=hI+N7NId
+ARC-Seal: i=1; a=rsa-sha256; t=1796842775; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=aUJK42Aaxl7zrBDABDV0OUDlA7y5RoqaXxENY4s58JN/9L9DkOExB97mZodBBhkki5iQWvXveSwAseIgzCBpnlYS6n9WPlICmckAe08tg/hZ3pRieHaykML6IWAenMpCIsN9Dr7c+qFL9pxnTiI5wuvRmfCms6/gn1jSaC8v8es=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796842775; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=; 
+	b=MmHcFRlhAk1iGOaZybwpno0DAHgqeZXxLZ6qbDazb6cG4uA1kljLUyV//mVJ47SHiQrZCM7ygIb+Poh/ThRzXWKgBvLLgncaNLYVR6DqDRkuOQUGv0O1BFnqXCBqMj5RL1TxiTACgsALh3Qy1YNPJkf76QFLb9XbGeYa62x2hSM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
+	dmarc=pass header.from=<daniel.almeida@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=hI+N7NIdKcwGE1JejdlsunT3EB10lEKSFtG6CbesSkt0WabJ7TEq4UZkZXdySIusin/h4DsSL2GtR0K1WCwcsokZNVqa6W2QIEYd0rN4DE4nIZl5AsLZFg1dhMYBrwOJNU95/qfpX6WpDKQIv7CXOjcKUC5jNl4kJHsdZalgG4A=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796842774051783.3235393752756;
+	Wed, 9 Dec 2026 10:59:34 -0800 (PST)
+From: Daniel Almeida <daniel.almeida@collabora.com>
+Date: Wed, 09 Dec 2026 15:58:45 -0300
+Subject: [PATCH v7 1/5] rust: clk: use 'kernel vertical style' for imports
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -78,52 +59,107 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="i9C4jmq9RCVBsZ/M"
-Content-Disposition: inline
-In-Reply-To: <5eaf4fd3-8b00-4457-99f8-516e9c5f1fb0@rock-chips.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261209-clk-type-state-v7-1-98ad23e9dc4d@collabora.com>
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+In-Reply-To: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, 
+ Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
+ Fu Wei <wefu@redhat.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org, 
+ linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Maurice Hieronymus <mhi@mailbox.org>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
---i9C4jmq9RCVBsZ/M
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Convert all imports to use the new import style. This will make it easier
+to land new changes in the future. Drop the `Result` import, which the
+prelude already provides.
 
-On Wed, Dec 09, 2026 at 10:35:20AM +0800, Damon Ding wrote:
-> > >=20
-> > > I assume the case where linux is the one turning on the regulator on =
-and
-> > > then wants it to stay on during suspend, so needs to pick !pwm or
-> > > similar?
-> >=20
-> > right ... didn't think enough about suspend - that parts of the clock-t=
-ree
-> > might get turned off - and only the individual clk inputs might be
-> > available then.
-> >=20
-> > So I guess the property in the binding is fine then?
+No change of functionality implied.
 
-Yeah, it (or effectively it) sounds necessary.
+Link: https://docs.kernel.org/rust/coding-guidelines.html#imports
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+Reviewed-by: Onur Özkan <work@onurozkan.dev>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Acked-by: Danilo Krummrich <dakr@kernel.org>
+Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
+---
+ rust/kernel/clk.rs | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-> >=20
->=20
-> Exactly as Conor assumed: the PWM itself cannot know whether it has to
-> keep working in shallow (OSC/RC source alive) or deep (RC source alive)
-> suspend. This really has to be decided at board hardware design time.
->=20
-> Best regards,
-> Damon
->=20
->=20
+diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
+index f04f5c4a03d6..c73fe7c57251 100644
+--- a/rust/kernel/clk.rs
++++ b/rust/kernel/clk.rs
+@@ -96,11 +96,17 @@ mod common_clk {
+     use super::Hertz;
+     use crate::{
+         device::Device,
+-        error::{from_err_ptr, to_result, Result},
+-        prelude::*,
++        error::{
++            from_err_ptr,
++            to_result, //
++        },
++        prelude::*, //
+     };
+ 
+-    use core::{ops::Deref, ptr};
++    use core::{
++        ops::Deref,
++        ptr, //
++    };
+ 
+     /// A reference-counted clock.
+     ///
+@@ -119,9 +125,11 @@ mod common_clk {
+     /// The following example demonstrates how to obtain and configure a clock for a device.
+     ///
+     /// ```
+-    /// use kernel::clk::{Clk, Hertz};
++    /// use kernel::clk::{
++    ///     Clk,
++    ///     Hertz,
++    /// };
+     /// use kernel::device::Device;
+-    /// use kernel::error::Result;
+     ///
+     /// fn configure_clk(dev: &Device) -> Result {
+     ///     let clk = Clk::get(dev, Some(c"apb_clk"))?;
+@@ -293,9 +301,11 @@ fn drop(&mut self) {
+     /// device. The code functions correctly whether or not the clock is available.
+     ///
+     /// ```
+-    /// use kernel::clk::{OptionalClk, Hertz};
++    /// use kernel::clk::{
++    ///     Hertz,
++    ///     OptionalClk,
++    /// };
+     /// use kernel::device::Device;
+-    /// use kernel::error::Result;
+     ///
+     /// fn configure_clk(dev: &Device) -> Result {
+     ///     let clk = OptionalClk::get(dev, Some(c"apb_clk"))?;
 
---i9C4jmq9RCVBsZ/M
-Content-Type: application/pgp-signature; name=signature.asc
+-- 
+2.56.1
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmfrQAKCRB4tDGHoIJi
-0iHFAP9MCPz5YF/YuJAuCRBi9LUxfKFdIBYClr1rHdsXUeUQZwEAhCZDKDEiCEFB
-SzWLf+IkKx2XKdhXEszBAQVh6P58+gA=
-=MWt+
------END PGP SIGNATURE-----
-
---i9C4jmq9RCVBsZ/M--
