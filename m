@@ -1,57 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837412;
-	b=VF8AsRI6PEElDHMoI7wemP5ymSzLSWKRYH4/ZWkrxBdCD7LobUfRuVjqKtC57+ZW+Dzh
-	 kF6mGRwCNyX3pbiRyDZpCCdqglD5B+hNAdKfgjWWFg/173z8bUdW1xVVp+ri/nK240iFr
-	 ysTGRf3WCIQAVgrsqXE5gO2uiPBpzWV5nCCKVCXWXPjQmjRFV7lhecVaNGYJN/BXkNJWX
-	 yqMWSXbowaOwbH4ALv3ng2Q7N9PmVWASlbYaZP5ghMkXq6RQW0AH3GBAvFgdSUhNrQXoV
-	 7eqD1dBxmly9W9nmVfPiNhXV/JaWRe0zTFV1PaBFKcpeyMkD2c+CM2E6TqYvoX7Lt8w==
+	t=1796837660;
+	b=iJ1qT2w5NHKbq+w5KbKYlfi6fDVL25SClQUTaKM81f1bolfwiBDjQ3Sul986H7RZ7BD8
+	 Ro/Qz1Bce+zV87Ym+X7efKxGn0cmeppZ2U9SgIrUOlgQTarZKW3sKjXizP7zVnpsnUw4z
+	 E5Qjre9eEkMDMU93+fR/s9K2KBLh/jdRdhf4YyyQ4fiN93IhdI63bv0S1X1wcRQxm1ouW
+	 USsuXxNbgim28vgMN00uyz7UrNYzWNxzsX1ISGJuafDaJ3/cXQIHbRw3fshBbYPhI84fh
+	 s9xInrditv/g5wuvKzq1EJA15FrtN9zOBfvCD7UAFiM96bRx4blZ7gC2rmUju4kW7LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837660;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ecL3zYdasXMZgmdQo5GcPfaajGNMoaL29DYkiaM2Z+I=;
-	b=Gm/jHn5U9L7X0Wy7pm4hKyKO5GxBS2qxAVj/SOpGXnbM/wRrUjWFGnKUWxpZ7uwTj0ae
-	 auwdl4st8y/tTGRhWBj4xB0wIZjO6SILBpEZZPQgFOdUxSJtdkyKnWH1jc5WEp/n6hUj1
-	 /YMWlDHTCPHd/+SwBpoJj6kQzq84tpy4bMgOVx0VbgDqy3adkfEKaVw0Ya0e0JAs62rD4
-	 9mLDvvKwNLUvjXMcTkaxQHPtqthieCjrISbt60dz6iz4Vvq/d0F9BzHQe7v/f4CVa13Jh
-	 H7xYPFsgjKHB09Jvr29XVmAOlhxo4fsUONlDj2sMIB5zblCRmhylJ6qnxnYBf+px5mg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LNfGVfKtqVk0RnP1BzjbuWdLG7ZyTHyUmDST4dw1JnY=;
+	b=JVrWO1l6/VvyDXOrzbAd6a2DSB2LbdNCCAPHTRAORdUD/JKTmySC6LqLQ5fELgxapLn2
+	 2UELVfKXsY44++nKGdWAcjxOLyFf+EB4Uip7irot4lDSYoIeHRl174jz6TpvyJwp1H/SU
+	 df5DPD5d0K2xNldglg6e8ziECEm+R+hSvn4dgQFWdpSApgo7bu2GpkFOG91VZbVKxaGpe
+	 j8qcxIIbBfqKWPUzi/dJVoCHJSrg4daAD3WqNX/hOetLnyLPtQZBNHOoEojil2XjCZm12
+	 OAglxHLmpXOzmbmbIlTNpEqBf6Uhh6eW+6vMdoDeJUDvCl9Jfc6Cuj3VIMixnIT5hIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc8TYK6D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGHpICnz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17F2606A32F;
-	Wed,  9 Dec 2026 17:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF125606A31D;
+	Wed,  9 Dec 2026 17:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc8TYK6D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82D4E1F00A04;
-	Wed,  9 Dec 2026 17:30:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGHpICnz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89BCB1F0092B;
+	Wed,  9 Dec 2026 17:34:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837411;
-	bh=ecL3zYdasXMZgmdQo5GcPfaajGNMoaL29DYkiaM2Z+I=;
+	s=k20260515; t=1796837659;
+	bh=LNfGVfKtqVk0RnP1BzjbuWdLG7ZyTHyUmDST4dw1JnY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nc8TYK6DxfXBLfUD0ynB63LbV15G/O4NnjORfJtqcn1hEMwu6dNCHew1iENASddIL
-	 F4PWH9ACmySc6a7p9Eb9HPORNkMpsxwQ6sHP9qlyuRAcNoufFIV9kzjmWMvLfeutlC
-	 Zz1A5H9k7fWWsGr+VlRy/4BkbUNe9spciusS8UDWpYp0dEUTFzn5zMbeJiE4vgkkWp
-	 GdBI9FJEh6JhhuGS0ka6UVD5XQy0OdZMMC/OiCQ4qgZK4Ro3GvapWZyP1buBmKfYyg
-	 TJuNnY0ObBzQ9Hzrcad8ngimpuNC4P1OXr9SKj0BkoTf3Bej8Q67h95SlaFHDy5Tut
-	 qglsM0btA9noQ==
-Date: Wed, 9 Dec 2026 11:30:09 -0600
+	b=kGHpICnzJUAv9KNQgN1uPKkSdmaNs8AOkCE9gSbVOKw9tFWuNqzXSGxGkU6/ZV9PJ
+	 y/nI9j8fT9ABFsA9Wa7/DnmYgT5O5TIy0lzogelec1CIJeKBT0UxkuNPiWvQiGXWVu
+	 L9VXHuM01niy3FCi6sHijkop5/dunXWyXMvKl/k7jSe/OUqhAUnZ/66qriYs7kth7+
+	 K46CMb7/AUhEsKPPlTnLfQzwflKBDrt3fyMBsst6pa39x1wCfnv3spXbgiKpnpm9BM
+	 bvLVuRO0+ytj5sY9X/7gtxBwZjg7CvPqH5Qxw1lb43OGcNby8j2kpBulG7Xql9GO5H
+	 +n7ajKmRK8xOA==
+Date: Wed, 9 Dec 2026 11:34:17 -0600
 From: Rob Herring <robh@kernel.org>
 To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
-	linux-pwm@vger.kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v4 2/8] of: property: fw_devlink: Follow GPIO nexus maps
-Message-ID: <20261209173009.GD2241606-robh@kernel.org>
+Cc: Saravana Kannan <saravanak@kernel.org>,
+	"Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>,
+	Frank Li <Frank.li@oss.nxp.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Leonardo Costa <leonardo.costa@toradex.com>,
+	Frieder Schrempf <frieder.schrempf@kontron.de>,
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	stable@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v4 0/8] of: property: Make fw_devlink follow GPIO, PWM
+ and clock nexus maps
+Message-ID: <20261209173417.GA3758839-robh@kernel.org>
 References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
- <20261209-fw-devlink-nexus-ready-v4-2-f3b591e01f1e@toradex.com>
- <sashiko-outbox-258526@kernel.org>
- <bgmx7yfxjcgcpxakgjjjfl2pqzwwltgquprxvaunfqb6r6ubxu@weqxkwmbhicc>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -61,97 +76,105 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <bgmx7yfxjcgcpxakgjjjfl2pqzwwltgquprxvaunfqb6r6ubxu@weqxkwmbhicc>
+In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
 
-On Wed, Dec 09, 2026 at 05:14:24PM +0100, Ernest Van Hoecke wrote:
-> On Wed, Dec 09, 2026 at 10:38:46AM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] of: property: parse_map_prop() NULL return aborts
-> >   of_link_property() early
-> > --
-> > 
-> > commit 62c2a68c52f4746073c3461094b098c6741b3a49
-> > Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-> > 
-> > of: property: fw_devlink: Follow GPIO nexus maps
-> > 
-> > This commit switches fw_devlink GPIO property parsing to
-> > of_parse_phandle_with_args_map() so that GPIO nexus nodes are resolved to
-> > the actual mapped GPIO providers.
-> > 
-> > Link: https://lore.kernel.org/all/juuc4af7ndbajcl7gzf4tg5qz2q2j5tt3rvql4jbauradujrre@gc5nbdhhixaf/
-> > 
-> > > diff --git a/drivers/of/property.c b/drivers/of/property.c
-> > > index 51db25cbcd4e8..3237361704d6d 100644
-> > > --- a/drivers/of/property.c
-> > > +++ b/drivers/of/property.c
-> > > @@ -1311,6 +1311,19 @@ static struct device_node *parse_prop_cells(struct device_node *np,
-> > >  	return sup_args.np;
-> > >  }
-> > >  
-> > > +static struct device_node *parse_map_prop(struct device_node *np,
-> > > +					  const char *prop_name, int index,
-> > > +					  const char *stem_name)
-> > > +{
-> > > +	struct of_phandle_args sup_args;
-> > > +
-> > > +	if (of_parse_phandle_with_args_map(np, prop_name, stem_name, index,
-> > > +					   &sup_args))
-> > > +		return NULL;
-> > > +
-> > > +	return sup_args.np;
-> > > +}
-> > 
-> > [Severity: Medium]
-> > Can returning NULL on any error from of_parse_phandle_with_args_map() abort
-> > of_link_property() before it links later entries in a multi-entry GPIO
-> > property?
+On Wed, Dec 09, 2026 at 11:24:15AM +0100, Ernest Van Hoecke wrote:
+> This series fixes an fw_devlink supplier-resolution problem reported by
+> Leonardo Costa while using a Devicetree nexus to describe GPIO and PWM
+> resources routed through an LVDS connector. Consumers referencing the
+> nexus could remain deferred because fw_devlink linked them to the nexus
+> rather than to the providers selected by gpio-map and pwm-map. [1]
 > 
-> Yes, for an entry that its map routes to a disabled provider, and also
-> for one that matches no map entry. The same applies to the PWM and clock
-> patches (5/8 and 7/8).
+> GPIO, PWM and clock consumer APIs use of_parse_phandle_with_args_map()
+> to resolve specifiers through gpio-map, pwm-map and clock-map
+> properties. The corresponding fw_devlink parsers use direct phandle
+> parsing instead. Given a consumer which references a nexus, the consumer
+> API and fw_devlink therefore resolve the reference to different nodes:
 > 
-> >
-> > of_link_property() stops iterating on the first NULL from s->parse_prop().
-> > Previously, of_parse_phandle_with_args() returned a disabled or nexus node,
-> > allowing of_link_to_phandle() to skip it while iteration continued.
-> > 
-> > With this change, if an earlier entry maps through gpio-map to a disabled
-> > provider, of_parse_phandle_with_args_map() rejects it via
-> > !of_device_is_available(new) and returns -ENOENT.  parse_map_prop() turns
-> > that into NULL and terminates the loop early.
-> > 
-> > All subsequent valid GPIO suppliers in the same property then never receive
-> > fw_devlink links, breaking probe and suspend/resume ordering as well as
-> > sync_state() dependency tracking.
-> > 
-> > -- 
-> > Sashiko AI review · https://sashiko.dev/#/patchset/20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com?part=2
+>   consumer API:  consumer -> nexus -> mapped provider
+>   fw_devlink:    consumer -> nexus
 > 
-> This seems like a real problem, since the of_link_property() kernel-doc
-> says that a failed attempt to create a link must not result in an
-> immediate return.
+> A nexus is a translation node rather than the resource provider and need
+> not have a driver. The link to it can consequently remain unresolved and
+> defer the consumer even though the mapped provider is available.
 > 
-> The impact is probably low, though: the consumer itself still probes,
-> and no in-tree DT uses gpio-map, pwm-map or clock-map yet.
+> Make the fw_devlink GPIO, PWM and clock parsers use the same map-aware
+> resolver as their consumer APIs. The resolver also handles valid direct
+> references by returning the original provider when no map is present.
+> Use dedicated exact-name and suffix declaration macros to opt these
+> bindings into map-aware parsing without changing unrelated property
+> parsers. Retain GPIO's existing exclusions and compatibility handling.
 > 
-> One way to fix it would be for parse_map_prop() to return an error
-> pointer for an entry that exists but does not resolve, and for
-> of_link_property() to skip it.
+> Since fw_devlink runs the resolver for every consumer when its device is
+> created, patch 1 first fixes a stack buffer overflow in the resolver
+> when the provider referenced by the consumer has more than
+> MAX_PHANDLE_ARGS cells.
 > 
-> I'm not sure if this is something we should fix now in a v5, or to fix
-> in a follow-up.
+> The regression tests call the OF add_links operation and verify that a
+> mapped reference creates exactly one link to the provider selected by
+> the referenced map entry, not to the nexus. They also cover valid direct
+> references. The GPIO tests exercise all property spellings recognized by
+> fw_devlink, including the deprecated singular and unprefixed forms.
+> 
+> The clock patch fixes aacc54c67869 ("clk: Add support for clock nexus dt
+> bindings"), which was merged in v7.4-rc1. The series applies to
+> next-20261203.
+> 
+> Tested with:
+>   - The CONFIG_OF_UNITTEST cases under QEMU/x86_64: all passed. With the
+>     fw_devlink parser changes reverted, exactly the six mapped consumer
+>     cases fail.
+>   - W=1 builds of each patch on arm64, including the OF unittest data
+>   - Toradex Verdin iMX8M Plus hardware using a connector nexus for the
+>     display GPIO and PWM resources (v2, same fw_devlink changes): the
+>     display probes successfully
+> 
+> [1] https://lore.kernel.org/all/juuc4af7ndbajcl7gzf4tg5qz2q2j5tt3rvql4jbauradujrre@gc5nbdhhixaf/
+> 
+> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> 
+> ---
+> Changes in v4:
+> - Patch 1: check list_size against ARRAY_SIZE() and add a BUILD_BUG_ON()
+>   for the array sizes instead of using MAX_PHANDLE_ARGS (Herve)
+> - Rename DEFINE_SUFFIX_NEXUS_PROP(), DEFINE_SIMPLE_NEXUS_PROP() and
+>   parse_nexus_prop() to DEFINE_SUFFIX_MAP_PROP(), DEFINE_SIMPLE_MAP_PROP()
+>   and parse_map_prop(): "nexus" names the node, the properties are maps
+>   (Saravana)
+> - Tests: drop the fwnode_links_purge() before add_links, the test nodes
+>   have no fwnode links at that point (Saravana)
+> - Collected tags
+> - Rebased onto next-20261203; aacc54c67869 ("clk: Add support for clock
+>   nexus dt bindings") is in mainline since v7.4-rc1, so patch 7 is now
+>   Cc stable
+> - Link to v3: https://lore.kernel.org/r/20261020-fw-devlink-nexus-ready-v3-0-fd6f1c17e16d@toradex.com
+> 
+> Changes in v3:
+> - New patch 1 fixing a stack overflow in
+>   of_parse_phandle_with_args_map() (Uwe)
+> - Tests: route map entries to different providers and reference a
+>   non-first entry with non-zero cells (Herve)
+> - Collected R-b tags
+> - Rebased onto next-20261014
+> - Link to v2: https://lore.kernel.org/r/20260910-fw-devlink-nexus-ready-v2-0-17ac82dbe226@toradex.com
+> 
+> Changes in v2:
+> - Split the unit tests into per-resource follow-up commits
+> - Added clock nexus as well because the clock nexus series was merged:
+>   https://lore.kernel.org/all/20260807-schneider-v7-2-rc1-eip201-upstream-v5-0-8785f9531cf0@bootlin.com/
+> - Link to v1: https://lore.kernel.org/r/20260902-fw-devlink-nexus-ready-v1-0-68fe1996e78a@toradex.com
+> 
+> ---
+> Ernest Van Hoecke (8):
+>       of: base: Fix stack overflow in of_parse_phandle_with_args_map()
+>       of: property: fw_devlink: Follow GPIO nexus maps
+>       of: property: fw_devlink: Report unsupported supplier linking
+>       of: unittest: Test fw_devlink with GPIO nexus maps
+>       of: property: fw_devlink: Follow PWM nexus maps
+>       of: unittest: Test fw_devlink with PWM nexus maps
+>       of: property: fw_devlink: Follow clock nexus maps
+>       of: unittest: Test fw_devlink with clock nexus maps
 
-IMO, a disabled node should be equivalent to a non-existent node. With 
-that reasoning, you simply can't have disabled targets in a map.
-
-Of course with overlays that all could change at any point in time which 
-brings up its own possible issues.
-
-So I think a follow-up is fine.
-
-Rob
+Series applied, thanks!
