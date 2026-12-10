@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933518;
-	b=fkqIcRZF4ZbFyAMl+qB3tU5lzKdXQCahPKxrtQWxpyxwUcAWvgucY0ORwH6hlWHWipSZ
-	 AOUVK5UpGePacscVqxqy8hBfKFg/XFXKB6m30fGZsgbI0eGTAdbOqVCkDLI1CrjEgEbS6
-	 SjrUzbVcddwJvDzT/wcttmkO16TbMxX79jWyk3x1d7b1hOB4cgdJZtrXuKSf/dgX/5V78
-	 sIbMdLLcYu8qKXS+Lgc/GycHflRoHfCu9LPfCm74imX3Bgft7Pb/Fs3kbCPx1uQUV4KPr
-	 WAyQzvF0utn8sgIgbqXLiQ89XRqaA16+zsum8TY6+yvAJAKq33+tqnNY82CjCIOZEEQ==
+	t=1796934125;
+	b=o3LpN0eX6YR7mD3NOq6UIztrBBJDSSBT3nKnDwhHZ/S0R+2l35U9r05iWMR5AuPup+DU
+	 1QixOmkupfQhGG95GqaCWtNsoVlniRHxq7CzhEUSPUkRUKoD3XSsjSxMnlXyGZSbciZmo
+	 XX44ZfSrMfGC/dTHjohOApcYZi1v3FftUqXm2U2cbnX5cX+kJmkRurAlByNetmZ/HrDQf
+	 MKOdnxBDJMoljTci4/kpNaGNpx+jeZrVXkpX+3xeQ6yFmITvnhRkJAOjk3vcDIDP6lJft
+	 Vs9WSVyuLRBGOIALXQ7Gnsyy125wI97GjR0qJqT4wpA9zRQu5Ktat/XPm1UcVKit6mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933518;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vMRdwLyv8T3A7ctz6s1cmhjGInGPoFijoArO5pb9VYk=;
-	b=Mg3EohsUR+Qvey49mskDXeLqbATofigPrtv6hnLZYoF7vDElpEp0faGyKzDpcj1O5D3k
-	 IgdssO7AUA5+G7a4PdeXoB9oqRfFLb/PQlcIs6oydlvOrSnVHftcXM5n1WiCn9pTEmWD5
-	 /HwUsAT3ikg1ggsFVx8GeR4Mz1ZwjHlcnM5JRyOP3ImNDa6PYbSL+GlzXT5AMIW+43gXK
-	 BD4fV65vc9wt+IuuYIpt4RNo1HhGh+TzXnzg6e6WQLLI4JZSfad7rHNMdw8v1wpW0ENFC
-	 xaKiQWWvuPXGg5RoCwo86hENnRjYSxAFBQsLd6YHHjdNE4Nh3N3vLXNzawyUfXPLrvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934125;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qsIw4dewQ7DVJhhaixJ24gJSReb5VjMHFo4chhwLWVc=;
+	b=s4uAdgpqYHOjh8y+R3tJLPX/KaSxwHxJSIL8xfAMVAtDlPxs4kz4rc896iIyYKKk+mLW
+	 Zv8BxE+prxVTwCbfSrB5sC8Uel3n/eTLJmU1qjTN3J3vxkyf0hACcknGBkp7dJLisk3Po
+	 yOzv/n174BaxjhkF5gogW0klykS8DQScbP4gfpg7pOQ+I6ABk42NHsHJiRaZLXwvxikj/
+	 /pYdBoo9eyiRKOaPn8mEcKO7Tmlg9yeCzIPBQeSGCNciCGJvPQLGOD6mFUdTkvweA/DcB
+	 4tYunENaEW6iRfLiCffaGX06rteufLznsWfll6/89rOLKSHbkDiLeI1lUK1d2v8wI6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Avvxwii4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5X7jxg6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1158C606A327;
-	Thu, 10 Dec 2026 20:11:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19416606A31D
+	for <linux-pwm@vger.kernel.org>; Thu, 10 Dec 2026 20:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Avvxwii4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46BB21F00A06;
-	Thu, 10 Dec 2026 20:11:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5X7jxg6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B921F00936;
+	Thu, 10 Dec 2026 20:22:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933517;
-	bh=vMRdwLyv8T3A7ctz6s1cmhjGInGPoFijoArO5pb9VYk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Avvxwii4GoN6chA9HRdtwzhFIl/8gAGLcu0phzO7xoV/amw1q1vlRU2QUZfSKxEud
-	 ZK7Z7bbYZS521bGpUdmeJ2TYh7NwOU6zQM2JBOdWYAwJ0QBwX63brKMrmiV50O4wkc
-	 53XI/Bmjn5/frZiI86sJAyn6o8vyirVXHveV04f//pUe0Ms4zZjreEVT/OQGIviiHu
-	 muj0oKxz8efFyFkONWTS31O1CykceJi0YUpkN95jOmwtZJvs/AwAGlms5ZlUq7o6z3
-	 IvprXh2kifedYmKjM2x9MEW+tv/fRCvMCROuF4JWodKyE83JRD9jFetV11IU0A7woJ
-	 aGufShDuJZ9/g==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Sai Masarapu <Sai.Masarapu@imgtec.com>,
-	Naidu Tellapati <naidu.tellapati@gmail.com>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	Andrew Bresticker <abrestic@chromium.org>,
-	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
-	linux-pwm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [RESEND v2 5/5] pwm: img: Unregister PWM chip before disabling runtime PM and clocks
-Date: Thu, 10 Dec 2026 20:10:47 +0000
-Message-ID: <20261210201114.3564859-6-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
+	s=k20260515; t=1796934124;
+	bh=qsIw4dewQ7DVJhhaixJ24gJSReb5VjMHFo4chhwLWVc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=R5X7jxg6z2mhBFGWHAg9e/zsvafHRnFKXavYNvcNlGH+R/0dOTYECZmnmh3eEcfmJ
+	 GBwTlxbUFJBsoCpTw6Co5Y2x9Z92Ylay+90bK+Xa7cOCZkO22TD06EOyM5zSuov1VS
+	 W39Vx5c2J5159YhMyeIjKc7eKyk6jVYWB21CMd+FK3rKmiCZMiit6sF/VCQ833vQxc
+	 zIwr6qSrUNZlyLqIWY812spw0mK6cW9F0lTVJ1p5s12ofrHFnmR2FlWU68midN4LgF
+	 bwyd93d7/0VGZuiYmsYtULiuDKBc5zlpp2mtG6XQACg3Qo2qy7BdwD+WWd+LImJa1T
+	 yWyTHBVJ1ir2A==
+Message-ID: <sashiko-outbox-262004@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RESEND v2 5/5] pwm: img: Unregister PWM chip before disabling
+ runtime PM and clocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>, linux-pwm@vger.kernel.org
+In-Reply-To: <20261210201114.3564859-6-lee@kernel.org>
 References: <20261210201114.3564859-1-lee@kernel.org>
+ <20261210201114.3564859-6-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -65,51 +60,50 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 20:22:02 +0000
 
-img_pwm_remove() disables runtime PM and gates the peripheral clocks via
-img_pwm_runtime_suspend() before calling pwmchip_remove().  While the
-PWM chip is still registered, a consumer can call img_pwm_apply(), where
-pm_runtime_resume_and_get() fails with -EACCES or img_pwm_disable()
-writes to unclocked registers after img_pwm_runtime_suspend() has gated
-the clocks.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] pwm: img: redundant pm_runtime_dont_use_autosuspend() in
+  img_pwm_remove()
+--
 
-Call pwmchip_remove() before disabling runtime PM, clearing autosuspend,
-and suspending the device.  Because chip and its private data are
-allocated with devm_pwmchip_alloc(), driver data remains valid for any
-pending runtime PM callbacks invoked during pm_runtime_disable() and
-img_pwm_runtime_suspend() until devres teardown runs after
-img_pwm_remove() returns.
+commit 3a995cad25266ee9b63ddeb4b2d1246aeccd5cdf
+Author: Lee Jones <lee@kernel.org>
 
-Fixes: 277bb6a29e00 ("pwm: Imagination Technologies PWM DAC driver")
-Closes: https://sashiko.dev/#/bug/linux-b06bab8d-dbf2-4ba2-9f5d-c5e141076abd
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pwm/pwm-img.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+pwm: img: Unregister PWM chip before disabling runtime PM and clocks
 
-diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
-index 34e6d68b1d0d..e27155de6cfa 100644
---- a/drivers/pwm/pwm-img.c
-+++ b/drivers/pwm/pwm-img.c
-@@ -337,11 +337,12 @@ static void img_pwm_remove(struct platform_device *pdev)
- {
- 	struct pwm_chip *chip = platform_get_drvdata(pdev);
- 
--	pm_runtime_disable(&pdev->dev);
--	if (!pm_runtime_status_suspended(&pdev->dev))
--		img_pwm_runtime_suspend(&pdev->dev);
--
- 	pwmchip_remove(chip);
-+
-+	pm_runtime_disable(&pdev->dev);
-+	pm_runtime_dont_use_autosuspend(&pdev->dev);
-+	if (!pm_runtime_status_suspended(&pdev->dev))
-+		img_pwm_runtime_suspend(&pdev->dev);
- }
- 
- #ifdef CONFIG_PM_SLEEP
--- 
-2.56.1.987.g2ec0ab4260-goog
+This commit moves pwmchip_remove() before runtime PM teardown and clock
+gating in img_pwm_remove(), and adds a call to
+pm_runtime_dont_use_autosuspend().
 
+> diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
+> index 34e6d68b1d0d2..e27155de6cfaf 100644
+> --- a/drivers/pwm/pwm-img.c
+> +++ b/drivers/pwm/pwm-img.c
+> @@ -337,11 +337,12 @@ static void img_pwm_remove(struct platform_device *=
+pdev)
+>  {
+>  	struct pwm_chip *chip =3D platform_get_drvdata(pdev);
+> =20
+> +	pwmchip_remove(chip);
+> +
+>  	pm_runtime_disable(&pdev->dev);
+> +	pm_runtime_dont_use_autosuspend(&pdev->dev);
+
+[Severity: Low]
+Is this pm_runtime_dont_use_autosuspend() call needed here?
+
+Since commit d1706f9da9f4 ("PM: runtime: call
+pm_runtime_dont_use_autosuspend() on reinit()"), the driver core already
+clears autosuspend during unbind via device_unbind_cleanup() ->
+pm_runtime_reinit().
+
+Commit 19b353d02d66 ("pwm: img: Remove redundant
+pm_runtime_dont_use_autosuspend() call") also removed the matching call from
+img_pwm_probe(), so adding it in img_pwm_remove() duplicates driver core
+teardown and leaves probe and remove cleanup inconsistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210201114.3564=
+859-1-lee@kernel.org?part=3D5
