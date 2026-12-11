@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971944;
-	b=MUC3bX2tNRhL0Z75Yu/Rvc5B4XN3NlB9fsNiEwbl0ZabEholzdacD/ho6uuwWgj0xc2+
-	 ZVfhfB3q2RE6x7tlnJWp4SuCzh6klRgTwqk24LjDhags+xu5/MgT0w876TLnpTowGydWO
-	 JuWZ4AhoTNlZK4pD64+650GG8Hsb7cFPowzCvPJVzVSb0qvb6hH6wWwV/QEBwk6a8AK+4
-	 IpTrSLXzePil7MUT0DClzDvnWkgOLO2fPJcHmgbcnMbl5RZmEzPRTeorTpuWW0tDjYVHf
-	 k9gK5kfuQ7QXkS95b7Q/W0llzBSfqVmJ9cSIqFtAh6lbCOvlPlfx3v88Aqdb/tto+Dg==
+	t=1796971976;
+	b=Sc0vgrcAJ60UB4hKtrcwblxM81O0J4PHvWgClBvyzbzSceh856/Ij3P+353gCkxkiU7P
+	 oBWE3BHjSs0ls6YIZcKIajIs4ygLKq0AtmlxbvjaKRnLumH3ta6WjeLh0gI04Cqj5xB94
+	 fWOEItoJcEYNSnH4NgxiyzVHFvJ7uP7SlBHLYruNMYo2kcFttS1d3UU16CeHp3v72wjUk
+	 /13fCGOKuKr5VU1u19jXjcIeGe4TV9V9Bysd2DI1bLAdLHqyf68Ru7dIX4CQ0s7nbq46t
+	 Pq2skRczRSf62xj9NBg0FeNjFlBZ6G4sf9Mp+pTu4OcPcixkIV1LKP1kWGOZRNW0fbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971976;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jfcZXXctFQYodpYMYtb5JdhfuDMnkjYhcDpEB2gCIos=;
-	b=5WT5Kwm6HCbAc08JvgOMxzHuzo8Tin4KOV8H/s0QKTAE6fRrzkhkGC3FPRhCDD6aT0KY
-	 Sj5/03Oih90mo5llYcWPZ8DluOkoLvKObE3divhwpsAdC6k8kwN+kDCjlnZfYqWTg7J9D
-	 sByLLfhjU+PijnXILSJU9R/uOWBSwvnqGympH1E0Kqcv+17QUnPUUVMnXYtvpji4jDWIM
-	 Ol2LKzJkXPvYt90grKRVXl3E6pWUXp9gDRJ5k9IQ94gIM6eI8CcQElaQCnksyhrcjdqrn
-	 EhE633Z0bDe3VXo3Qjj6FFdaZuyhGPaT9yukxxQ36zoSBa8AM8gA+W/+FYJmiIy9CEQ==
+	bh=mio9Jg7HMWRCjhGTmFGQoFqAA7islq0MkVDWLSOrOXw=;
+	b=5F/s9Vrmi8odE1sh9ShPfcLM9qcXdEPcG+RxHBGHb0ER6Y/4Hxe0VZ6xKDo5RS8lex19
+	 CCHhq1q5dV9swFoqrvzbSFwnjyUofqlb95YG+z3buhA7GWFCGAVPxA0abFYux9Pez3K+9
+	 sDVr0i1rS42fNq448NZ/odrfT/IbcxTCXHa98rXrAikByNyLwX01jGKLZwmvO3yw85AzS
+	 NhD8bQhpsAQeCListV0S7v+roxBaKosNfaWpSGU8Dl4hMfCnPuHqoY8LyyT/Bu4s4Z8oi
+	 ARkYkktggBeE6ZZIjGNymSOmFuoJTMaTs6ziPf0gw9pKRG25vBs58+/crNCzDuhQz2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ci/w+u80";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HeY7/By9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0664606A31A;
-	Fri, 11 Dec 2026 06:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10048606A325;
+	Fri, 11 Dec 2026 06:52:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci/w+u80
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 355461F0092B;
-	Fri, 11 Dec 2026 06:52:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeY7/By9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FCC21F0092B;
+	Fri, 11 Dec 2026 06:52:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796971944;
-	bh=jfcZXXctFQYodpYMYtb5JdhfuDMnkjYhcDpEB2gCIos=;
+	s=k20260515; t=1796971975;
+	bh=mio9Jg7HMWRCjhGTmFGQoFqAA7islq0MkVDWLSOrOXw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ci/w+u80fH7gAnEOi61MPf0IyKs6IivVTGGheM626QTSkjsErk7BIOogDC9jslAGm
-	 La15Pg9XBgncq83YSMQa01CLIsb4tIhTm4e71LhidePQinKl2tQFgJdaU/DO3bb1D/
-	 Rav0SPGlnE90krLZYo4kSUkvYzex0e7aKRQFIhUXBpEF1CM9cr4EqJZovPZbKJmv1I
-	 O1DziX9VgtzRcOGVNKNKLHgQsKyHRKmIjhFpC9tu9ty3+BEhYLjeZd0D8tNPl9ewlT
-	 WA3Ia5rVk6TD3FrBBpg0tLcsEFs6h1zA/kTQJJyPqY7i/ojK1dV75wCcV0QmLeUjy1
-	 hQHsMJJZnrfew==
-Message-ID: <sashiko-outbox-262718@kernel.org>
+	b=HeY7/By9PYJceO3UutgKW5AyRLtd06guXmhcIwokhmZincG5hvJ1hf1TEViR1xJz6
+	 KW6Axo1ToeVzMRYJY/zhAGdiAAApUk/rFDBsaXS1ocJG/LIGpBej/gPPRsW+4qOdXi
+	 jtH3pDq7WfRmKsaNDqJskXmUOVSd5CzgvdqaDgSOQcub5SWS3iZmwKE+ye05gOjebk
+	 ZUGTVoo5FREuhghp2oJCJw8pOR1PdS+1d3J/yN/wc77L4ieZpzdQOnW8NzOuKWfSM4
+	 Sd5ZhBcvBmAOBCojIK79+QSNW9pyJ5FvGCT6A/npOEUodtpCBJ1FWNDwki2G573xwH
+	 rmfZu4SbpTE0A==
+Message-ID: <sashiko-outbox-262719@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] leds: rgb: leds-qcom-lpg: Fix LED color
- balancing in HW pattern mode
+Subject: Re: [PATCH v4 4/4] leds: rgb: leds-qcom-lpg: Add PWM frequency mode
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fenglin Wu" <fenglin.wu@oss.qualcomm.com>
 Cc: linux-leds@vger.kernel.org, linux-pwm@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-2-0c26c69df009@oss.qualcomm.com>
+In-Reply-To: <20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-4-0c26c69df009@oss.qualcomm.com>
 References: <20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-0-0c26c69df009@oss.qualcomm.com>
- <20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-2-0c26c69df009@oss.qualcomm.com>
+ <20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-4-0c26c69df009@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
@@ -61,203 +61,162 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 06:52:23 +0000
+Date: Fri, 11 Dec 2026 06:52:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] leds: qcom-lpg: lpg_pattern_mc_set() breaks hw_pattern when
-  brightness is 0
-- [Medium] leds: qcom-lpg: lpg_pattern_mc_set() reads stale subled_info
-  brightness
-- [Medium] leds: qcom-lpg: lpg_pattern_clear() leaks LUT and cache on
-  stop failure
-- [Medium] leds: qcom-lpg: lpg_pattern_mc_update() leaks LUT indices on
-  stop failure
+- [Medium] leds: qcom-lpg: 50% duty FM gating breaks PWM monotonicity
+  and PWM_DEBUG
+- [Medium] leds: qcom-lpg: lpg_apply() clears PWM_FM_ENABLE without
+  disabling output
+- [Low] leds: qcom-lpg: lpg_pwm_apply() rollback skips
+  bootloader-enabled channel
 --
 
-commit c2f35289e1ff44ce9a2d5c2133b9c643a84850c3
+commit 1c3b9f8f27552f16d5adbf76ef209c8c5d27114c
 Author: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
 
-leds: rgb: leds-qcom-lpg: Fix LED color balancing in HW pattern mode
+leds: rgb: leds-qcom-lpg: Add PWM frequency mode support
 
-This commit caches the normalized unscaled multicolor hardware pattern,
-scales it per active sub-LED into separate LUT ranges, and rebuilds those
-LUT ranges whenever global brightness or multi_intensity changes.
+This commit adds Frequency Mode support to the Qualcomm LPG driver for
+capable PWM channels when a 50% duty cycle is requested, comparing timing
+accuracy against standard PWM mode to select the better configuration.
 
 > diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qco=
 m-lpg.c
-> index 653391c6f893b..109b32dd4227e 100644
+> index 8cfc9a3044712..dd97216166d82 100644
 > --- a/drivers/leds/rgb/leds-qcom-lpg.c
 > +++ b/drivers/leds/rgb/leds-qcom-lpg.c
 
 [ ... ]
 
-> @@ -870,18 +899,186 @@ static int lpg_brightness_single_set(struct led_cl=
-assdev *cdev,
->  	return 0;
->  }
+> @@ -574,6 +696,112 @@ static void lpg_calc_duty(struct lpg_channel *chan,=
+ uint64_t duty)
 
 [ ... ]
 
-> +static int lpg_pattern_mc_update(struct lpg_led *led)
+> +static int lpg_calc_pwm_state(struct lpg_channel *chan,
+> +			      const struct pwm_state *state)
 > +{
-
-[ ... ]
-
-> +	ret =3D lpg_pattern_stop(led);
-> +	if (ret)
-> +		return ret;
-> +
-> +	for (i =3D 0; i < led->num_channels; i++)
-> +		lpg_lut_free(led->channels[i]);
-
-[Severity: Medium]
-When lpg_pattern_stop() fails here, does returning early leave the channel
-LUT ranges allocated while callers clear led->pattern.len?
-
-Both lpg_brightness_mc_set() and lpg_pattern_mc_set() set led->pattern.len
-to 0 on any error from lpg_pattern_mc_update().  Because lpg_lut_free() was
-skipped, previously active channels still have pattern_lo_idx !=3D
-pattern_hi_idx and keep their bits set in lpg->lut_bitmap.
-
-On later brightness updates, lpg_brightness_mc_set() skips
-lpg_pattern_mc_update() because led->pattern.len is 0, while
-lpg_brightness_set() still sees pattern_lo_idx !=3D pattern_hi_idx and
-re-enables hardware ramp mode with the stale orphaned LUT ranges.
-
-[ ... ]
-
-> @@ -1150,23 +1362,55 @@ static int lpg_pattern_single_set(struct led_clas=
-sdev *cdev,
->  }
-> =20
->  static int lpg_pattern_mc_set(struct led_classdev *cdev,
-> -			      struct led_pattern *pattern, u32 len,
-> +			      struct led_pattern *led_pattern, u32 len,
->  			      int repeat)
->  {
-
-[ ... ]
-
-> +	/*
-> +	 * Check LUT space before replacing the cached pattern, so that a
-> +	 * failure leaves the running pattern and its cached state intact.
-> +	 */
->  	for (i =3D 0; i < led->num_channels; i++)
-> -		triled_mask |=3D led->channels[i]->triled_mask;
-> -	triled_set(led->lpg, triled_mask, 0);
-> +		if (mc->subled_info[i].brightness)
-> +			active_mask |=3D BIT(i);
-> +
-> +	ret =3D lpg_pattern_mc_preflight(led, pattern.len, active_mask);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can lpg_pattern_mc_set() read stale mc->subled_info[i].brightness values
-here?
-
-Because this driver uses brightness_set_blocking, brightness_store() and
-multi_intensity_store() update cdev->brightness or subled_info[i].intensity
-synchronously and defer recalculating subled_info[i].brightness to
-set_brightness_work, while hw_pattern calls lpg_pattern_mc_set() directly:
-
-CPU0 (sysfs)                      kworker (set_brightness_work)
-multi_intensity_store()
-  subled_info[i].intensity =3D ...
-  led_set_brightness()
-    queue_work(set_brightness_work)
-pattern_trig_store_patterns()
-  lpg_pattern_mc_set()
-    reads subled_info[i].brightness  <-- stale value
-                                  lpg_brightness_mc_set()
-                                    led_mc_calc_color_components()
-
-Reducing active channels before writing a long pattern can spuriously fail
-preflight with -ENOMEM/-ENOSPC, while enabling channels before an oversized
-pattern can pass preflight and then fail asynchronously in the workqueue.
-
-The same desynchronization happens deterministically after a preflight
-failure in lpg_brightness_mc_set(), which rolls back
-subled_info[i].brightness while leaving the updated
-subled_info[i].intensity in place; a subsequent shorter hw_pattern write
-then leaves the newly enabled channel off.  Recalculating component
-brightness from cdev->brightness and multi_intensity here would avoid
-reading stale values.
-
-[ ... ]
-
-> -	led_mc_calc_color_components(mc, LED_FULL);
->  	lpg_brightness_set(led, cdev, mc->subled_info);
-> =20
->  	return 0;
->  }
-
-[Severity: Medium]
-Does removing led_mc_calc_color_components(mc, LED_FULL) break existing
-userspace workflows that write hw_pattern while global brightness is 0?
-
-Global brightness is 0 by default after boot and is also reset to LED_OFF
-by __led_trigger_set() when switching from another trigger to the pattern
-trigger.  With subled_info[i].brightness now left at 0, active_mask is 0,
-no LUT entries are programmed, and the multicolor LED stays dark until
-userspace separately writes a non-zero brightness.
-
-This is also inconsistent with lpg_pattern_single_set() in the same driver,
-which still starts playback at LED_FULL.  Although
-Documentation/leds/leds-qcom-lpg.rst was updated to note this behavior, the
-commit message does not disclose this UAPI behavioral change.
-
-> @@ -1174,24 +1418,19 @@ static int lpg_pattern_mc_set(struct led_classdev=
- *cdev,
-> =20
->  static int lpg_pattern_clear(struct lpg_led *led)
->  {
-> -	struct lpg_channel *chan;
->  	struct lpg *lpg =3D led->lpg;
-> -	int i;
-> -
-> -	mutex_lock(&lpg->lock);
-> +	unsigned int i;
+> +	struct lpg_channel standard =3D *chan;
+> +	struct lpg_channel frequency =3D *chan;
+> +	u64 half_period_ns =3D state->period / 2;
 > +	int ret;
-> =20
-> -	chan =3D led->channels[0];
-> -	lpg_lut_free(lpg, chan->pattern_lo_idx, chan->pattern_hi_idx);
-> +	guard(mutex)(&lpg->lock);
-> =20
-> -	for (i =3D 0; i < led->num_channels; i++) {
-> -		chan =3D led->channels[i];
-> -		lpg_sdam_configure_triggers(chan, 0);
-> -		lpg_clear_pbs_trigger(chan->lpg, chan->lut_mask);
-> -		chan->pattern_lo_idx =3D 0;
-> -		chan->pattern_hi_idx =3D 0;
-> -	}
-> +	ret =3D lpg_pattern_stop(led);
-> +	if (ret)
-> +		return ret;
-> =20
-> -	mutex_unlock(&lpg->lock);
-> +	for (i =3D 0; i < led->num_channels; i++)
-> +		lpg_lut_free(led->channels[i]);
-> +	led->pattern.len =3D 0;
-> =20
->  	return 0;
->  }
+> +
+> +	standard.enable_freq_mode =3D false;
+> +	ret =3D lpg_calc_freq(&standard, state->period);
+> +	if (!ret)
+> +		lpg_calc_duty(&standard, state->duty_cycle);
+> +
+> +	if (chan->freq_mode_capable &&
+> +	    (state->duty_cycle =3D=3D half_period_ns ||
+> +	     state->duty_cycle =3D=3D half_period_ns + (state->period & 1)) &&
+> +	    !lpg_calc_freq_in_freq_mode(&frequency, state->period,
+> +					 state->duty_cycle)) {
 
 [Severity: Medium]
-Should lpg_pattern_clear() still release the LUT ranges and clear
-led->pattern.len if lpg_pattern_stop() fails?
+Does gating Frequency Mode on an exact 50% duty cycle break the PWM core's
+rounding monotonicity invariants?
 
-Every caller in drivers/leds/trigger/ledtrig-pattern.c, including
-pattern_trig_deactivate() and pattern_trig_store_patterns(), ignores the
-return value of pattern_clear() and proceeds with detaching the trigger or
-switching modes.  A transient bus error in lpg_pattern_stop() aborts
-stopping remaining channels, leaks the channel LUT slots in
-lpg->lut_bitmap, and leaves led->pattern.len non-zero so later static
-brightness writes in lpg_brightness_mc_set() keep replaying the removed
-hardware pattern.
+On PM8350C PWM4 at a 50000 ns period, applying a 25000 ns duty cycle selects
+Frequency Mode with a 50000 ns period, whereas a subsequent 30000 ns duty
+cycle falls back to standard mode with a 39375 ns period.  With
+CONFIG_PWM_DEBUG enabled, pwm_apply_debug() warns that .apply did not pick
+the best available period, and at a 6563 ns period stepping duty cycle from
+3282 ns to 3283 ns triggers the same warning for duty cycle.
+
+Variable-duty consumers sweeping across 50% also see non-monotonic period
+and duty-ratio jumps along with momentary output-disable glitches in
+__lpg_apply() whenever PWM_FM_ENABLE toggles.
+
+[ ... ]
+
+> @@ -814,11 +1042,46 @@ static void lpg_apply_dtest(struct lpg_channel *ch=
+an)
+
+[ ... ]
+
+> +static int __lpg_apply(struct lpg_channel *chan, bool check_freq_mode)
+> +{
+> +	bool enable_freq_mode =3D chan->enable_freq_mode && chan->enabled;
+> +	unsigned int val;
+> +	int ret;
+> +
+>  	lpg_disable_glitch(chan);
+> +
+> +	if (check_freq_mode && chan->freq_mode_capable) {
+> +		ret =3D regmap_read(chan->lpg->map,
+> +				  chan->base + PWM_FM_MODE_REG, &val);
+> +		if (ret)
+> +			goto out_glitch;
+> +
+> +		if (!!(val & PWM_FM_ENABLE) !=3D enable_freq_mode) {
+> +			ret =3D regmap_update_bits(chan->lpg->map,
+> +						 chan->base + PWM_ENABLE_CONTROL_REG,
+> +						 LPG_ENABLE_CONTROL_OUTPUT, 0);
+> +			if (ret)
+> +				goto out_glitch;
+> +		}
+> +	}
+> +
+>  	lpg_apply_freq(chan);
+>  	lpg_apply_pwm_value(chan);
+> +	ret =3D lpg_apply_freq_mode(chan);
+> +	if (ret && check_freq_mode)
+> +		goto out_glitch;
+
+[ ... ]
+
+> +static void lpg_apply(struct lpg_channel *chan)
+> +{
+> +	__lpg_apply(chan, false);
+> +}
+
+[Severity: Medium]
+Can lpg_apply() clear PWM_FM_ENABLE while the channel output is still
+enabled?
+
+The output-disable check in __lpg_apply() is gated on check_freq_mode, but
+lpg_apply_freq_mode() still writes PWM_FM_MODE_REG when check_freq_mode is
+false.  If an FM-capable channel (such as PM8350C channel 4) was left in
+Frequency Mode by the bootloader and is configured as an LED with
+default-state =3D on, lpg_brightness_set() calls lpg_apply() and clears
+PWM_FM_ENABLE while LPG_ENABLE_CONTROL_OUTPUT remains asserted, risking
+output glitches or an invalid mode transition.
+
+[ ... ]
+
+> @@ -1475,28 +1749,39 @@ static int lpg_pwm_apply(struct pwm_chip *chip, s=
+truct pwm_device *pwm,
+
+[ ... ]
+
+> +	config.enabled =3D state->enabled;
+> +	ret =3D __lpg_apply(&config, true);
+> +	if (ret) {
+> +		/*
+> +		 * A failed apply may have disabled the output and already
+> +		 * written the new timing registers. Program the still-cached
+> +		 * configuration back, best effort, so the hardware keeps
+> +		 * matching what the PWM core believes is applied.
+> +		 */
+> +		if (chan->period)
+> +			__lpg_apply(chan, false);
+> +		return ret;
+> +	}
+
+[Severity: Low]
+Will this rollback be skipped on a bootloader-enabled channel?
+
+lpg_pwm_get_state() reads the hardware state into pwm->state during
+pwm_device_request() without populating chan->period.  If the first
+lpg_pwm_apply() switches mode and lpg_apply_freq_mode() fails after
+__lpg_apply() has already cleared LPG_ENABLE_CONTROL_OUTPUT and overwritten
+the timing registers, chan->period is still 0, leaving the channel disabled
+with modified registers while the PWM core assumes the bootloader state is
+still active.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-led-qcom-l=
 eds-multiple-fixes-and-pwm-fm-support-v4-0-0c26c69df009@oss.qualcomm.com?pa=
-rt=3D2
+rt=3D4
