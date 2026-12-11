@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986679;
-	b=t3yL+pUFr7jsCRnCuS6n/jAyvKV656Bcbq3hR+I7U6wfaWwtCGr8YgNxksMKdSNa2Ec2
-	 98lfFo6qqUtNXGh0f9HTdrlPnUA6xOABVH7cwj/HaD2aSmmGmBVG0dlfSslqp5xxQC/QS
-	 NWyTlzj8XG5Iv1zRNjpky/fXel87Xpmq68LuqdrqfnSnZwMtwXLNpC9AIGr/8kV8MJEpO
-	 wqdL5vOLUHwi8vm/+Y9ywx4l7K8u5wLi84nPUD6YTm5cHFAX70CWpmlFxMOVAy8idu4Hg
-	 DDFzt1BmxDmx8ZCHvtCGlbjRtotI1/Y2mjgs0Lh+Svwf7KQsbGjYqx22N3yDklo29qg==
+	t=1796988413;
+	b=UDQrN1gWzRljOxYqMe5f54/+683vbkWdf1LzWcbrXyLQCq64GBQ/IRgR9yHuNnG64IHX
+	 dqJESZSQWG+txflSzmA9jQ8Jf7GnMBDBGvuq1i+jccdnEAesrhw9xLllDVew9f7NBseFD
+	 lVIxDuZzAwPgXTMYVSZHV2X3aK900RQEBr7jcbCGjMQx1lAEpU5p0RdjWReLciPIlTD0b
+	 F2zkHaaJOHwPY1fRG5lvvA6UCe3ScGA3etBcjirdGoaXXuaC/dpC35Apb0AQJJomYvyHI
+	 qxNILSBxeCQdJfQJqeyZ5o0GuD0jZEDYgGAGTA+rigSCObzbfCIk7mU1/DEDbnU5jHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986679;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LqtPg3Dll/PoXMpHnRwQdULpcDOG0H38xC/jLMKJrnA=;
-	b=1goegUKd5g/Dq3uT3P9+MfrB1Y7GuTjHeAeuCGnxhEiv9udoJsYx6wMU1vBFbNZetNez
-	 O+zaJx5NtBQYJBbdSQqRA9xkeXpNgkzhJ9VApfDqmOMkYY2iJcd7w+FTKIsg7A8ZFN4SM
-	 fxFApfkhIIvs5sQO06zePFUBKApzVpmWOAK6wI8hSz416e779oC2XynXuBeaR7ARHguNA
-	 ZMmt5/dzqU4Wkz2zlsbEnOhMK5k0fD+OS9hm34Dcfy0fcvVmzvi2lQDk8ZlWZw9lnwlDb
-	 Gan0CPBgzHc97kjM8a3aOUsHFLJCj5cEFN6sOiGJNjusv5wq54jbCIQEGxzBLf0KKbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
+	b=tqZxnjjWdssa1/Oe8f5i6csmr85U+uxljrQVi23WqgIT3PZo7GT2duqGKyxamtqzdGT0
+	 XTb9nA2YEd/0P3Z0327HGcUkejUY5JlJNNIJ9woFEI1c6aLfSs8Z8B9BWbWpWnUUXKe3/
+	 kDg6Mmlg1cIAyNqx4NXWHu8j+24Nl+gpFRUEoPfYK9gPz9sQoPPVTlyj7rRRAyGPDLKT5
+	 IVBUTc7ZWp1CGY6OT+QL4uoyDYP1iivpLT5mZt9GJQ9eThP8xSFVVALMK/SGrNRgYlfiY
+	 W13JYGgbl/5ihN05KFoAXOZ9yTeEkB2xNFpUZ6UNnhC537UOpgMQUkmuJl1eWGk8AdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghUoRPVP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=JMizs2rD;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40ED606A31A;
-	Fri, 11 Dec 2026 10:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908EF606A327
+	for <linux-pwm@vger.kernel.org>; Fri, 11 Dec 2026 11:26:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 908EF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghUoRPVP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C682C1F0092B;
-	Fri, 11 Dec 2026 10:57:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986679;
-	bh=LqtPg3Dll/PoXMpHnRwQdULpcDOG0H38xC/jLMKJrnA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ghUoRPVPgFe3butv/OfQVdOPqWvQrAX9FKXqTBm3LDEBTeE24MTD/rb6hVWd/58ZX
-	 lmtnYBk8xeZNoPDgMMiLEFLOVj2dJwKjNm5C7BeMS3zMbcg0FCOuPYBuLpDT8StLn/
-	 LYgP92DS+Lsmg0t2agmxvyoj6Y9ra9SCJlOhITuTGGIk2VqJGazWQuHHQWBn7xJ+wK
-	 D4d7jL/x1gXa8LNN/cb+KViJho3zLoBGGXkGe/80PEu1DOELAmhD0iN7LlHyTA9l2G
-	 CoW6C5lh4c6n2+zaO400fHg+89FUb6tSa+6+6EzMKznvVHoHjfDO5kdt8ZM2ZeIKpy
-	 SZcgUJfPPQrfg==
-Date: Fri, 11 Dec 2026 11:57:56 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: linux-kernel-dev@aliel.fr
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v4 0/3] Add T7 PWM bus clock support
-Message-ID: <axvWDdU2ODQZtEHk@monoceros>
-References: <20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=JMizs2rD
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so415847f8f.3
+        for <linux-pwm@vger.kernel.org>; Fri, 11 Dec 2026 03:26:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796988411; x=1797593211; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:date
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
+        b=JMizs2rDTgJvBeW722zxmBqbyWAiJix4usz7nqWJ4/oZOLQT4CQcEY5KA/zbjVF03R
+         PP3Zubi027rD8cXrIbF0VPLhBVYBaMISMaquaWaFTuf90rz+Vg+/cNiqH5ytUbexXvH1
+         XPvvVK6odLMBE8OValCL9of3vEd7vNoMDk9xg2mXMYvu7kU02NbDhpOH4SNKCMdyRZ5T
+         aOBzsjsADxxnrU7260UwpqL61l1P6H/qgVmdVmQf6E9rsYTgp0i2eePdJTBeGEUZahxd
+         rNqyU+Pr7s3P7qxSPogApOKT0Dt0X04CVNOx51qbxmaywH0nqsMsRaOI61SdpZXIeAQP
+         fSTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796988411; x=1797593211;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:date
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
+        b=ajBCixLRrarA3h83PrYahlrrzYoYEYMOot4fxQAlIVGArnz4tk1Af5p9Ohx+9TbNqi
+         VH7246GK9xlSEkCtG47vxghHYTkHgLfeRqFVbYA8VatfTJBcqXCmnFGXJQThCEo0knc+
+         5Xa2T/xuI51k9WLiZw0SBFH7ZmhkSpU0UHtJZIVi/pph/4297dY64P8i4DpwMvr0mGfQ
+         H4trGkDZsD5wwA4rb29D/spbGEoWWCGSHvD1SfTgN86dWStK//jepZUsQQMidjyWw0fZ
+         fLgmBlhbvChCy1SUQJH8KiIAI+kn7DJpa/v9QwWhiDJDmeeNj/KKjW7wpmG1zl8I3bMg
+         S0Cg==
+X-Forwarded-Encrypted: i=1; AL+hErEGbYmgCKevw8BjMx5fsIb4+l/DmTxiZZjKzke4XFabwHqDg+ZqIVXmwReH3dmVrg2/Prgw0uNXKLg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEz3NwDPyqWXqMTKj+/kabLlp9/BFCuSk2ln+F2W3i1dTHE2mTi
+	Ez450DULoZzewX1fM7C5JFzZEKp0H1OcodQ0ZkOh14IwXMi/+0lEtJu1Srzd+QzDzGM=
+X-Gm-Gg: AZFdTZcWemghpvSLG6oEPDOTR53yG6STPOEbvBM/M9TluPCDD3utHVMGqCeDXiyzC8d
+	1fMh3W0kDB9rkH84zhKTmrDZc8DMe+cRb6JAtArUacXmybr8yCyU4NRz8ZXeFaoSjqjQkXCjTyt
+	64EhRodTeEnP2LXGojz3Bbso8rHOpIkaBowl9FPJd+DMpbOP7RYLQq+DBGtvGWcWGN9nZGnvn2g
+	ZN+QqmEMrCmDMPMlOlo2JYaRCouyBVzFKTs5s3RoO9zWNOzoplc1wa4mVzQj1cGNXqc6pd0oTNS
+	FPbxqA9wMYREwi8V/LY4v2FK3CSkyw6sGR1SwCUSMTMDME3i07gVDLUGXCTGz15gQjq/dM8lo/z
+	EyERZ2l9V6e1Gm/qBaJgisXjuEQXmhn5BdJR49ao+CRZ2lIoZ4ZYmE2s5TaGjXNKruJJVLmjdKE
+	uCGxf7XwCK2hAx1xlP3F+b70o6IT64aWzIq25QAB47TkJLsSrh04shT74lxJt+BJh6RsaOsfhBn
+	n4V/xcumYSIU5FKHL8tra/9L10Pc9elNfgu1uMGf1j/gancJMj5y34U9HhfQlfTz2dnX9fDGMn6
+	A9g7k3OPvUrGj2BMcGIZHWOJ+9eaXkbBw0kdoIsEL3pcO1spxVwW1AIgrxO5NcSIZVebmHhE
+X-Received: by 2002:a05:6000:40dd:b0:4a9:760f:1824 with SMTP id ffacd0b85a97d-4e33f8dba71mr3906456f8f.21.1796988410829;
+        Fri, 11 Dec 2026 03:26:50 -0800 (PST)
+Received: from localhost ([195.94.148.180])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290babcsm4619390f8f.45.2026.12.11.03.26.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 03:26:50 -0800 (PST)
+From: Andrea della Porta <andrea.porta@suse.com>
+X-Google-Original-From: Andrea della Porta <aporta@suse.de>
+Date: Fri, 11 Dec 2026 12:30:53 +0100
+To: Gary Guo <gary@garyguo.net>
+Cc: Andrea della Porta <andrea.porta@suse.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	linux-pwm@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, devicetree@vger.kernel.org,
+	florian.fainelli@broadcom.com, rjui@broadcom.com,
+	sbranden@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	naush@raspberrypi.com, svarbanov@suse.de, linux@roeck-us.net,
+	linux-hwmon@vger.kernel.org, krzysztof.kozlowski@oss.qualcomm.com
+Subject: Re: [PATCH v14 2/3] pwm: rp1: Add RP1 PWM controller driver
+Message-ID: <axve7XJ9Ise9a7hA@apocalypse>
+References: <20261125162453.23573-1-andrea.porta@suse.com>
+ <20261125162453.23573-3-andrea.porta@suse.com>
+ <DN9POZ0N51IL.1ZSILRZ11NKMV@garyguo.net>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -61,76 +108,321 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="n77hwyd5ha4t3b2l"
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <DN9POZ0N51IL.1ZSILRZ11NKMV@garyguo.net>
 
+Hi Gary,
 
---n77hwyd5ha4t3b2l
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 0/3] Add T7 PWM bus clock support
-MIME-Version: 1.0
+On 21:25 Tue 01 Dec     , Gary Guo wrote:
+> On Wed Nov 25, 2026 at 4:24 PM GMT, Andrea della Porta wrote:
+> > From: Naushir Patuck <naush@raspberrypi.com>
+> >
+> > The Raspberry Pi RP1 southbridge features an embedded PWM
+> > controller with 4 output channels, alongside an RPM interface
+> > to read the fan speed on the Raspberry Pi 5.
+> >
+> > Add the supporting driver.
+> >
+> > Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
+> > Co-developed-by: Stanimir Varbanov <svarbanov@suse.de>
+> > Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
+> > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
+> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > ---
+> >  MAINTAINERS           |   7 +
+> >  drivers/pwm/Kconfig   |   7 +
+> >  drivers/pwm/Makefile  |   1 +
+> >  drivers/pwm/pwm-rp1.c | 428 ++++++++++++++++++++++++++++++++++++++++++
+> >  4 files changed, 443 insertions(+)
+> >  create mode 100644 drivers/pwm/pwm-rp1.c
+> >
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index 93abbb315065..5c7b280a2bdb 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -23376,6 +23376,13 @@ F:	drivers/clk/clk-rp1.c
+> >  F:	drivers/misc/rp1/
+> >  F:	drivers/pinctrl/pinctrl-rp1.c
+> >  
+> > +RASPBERRY PI RP1 PWM DRIVER
+> > +M:	Andrea della Porta <andrea.porta@suse.com>
+> > +L:	linux-pwm@vger.kernel.org
+> > +S:	Maintained
+> > +F:	Documentation/devicetree/bindings/pwm/raspberrypi,rp1-pwm.yaml
+> > +F:	drivers/pwm/pwm-rp1.c
+> > +
+> >  RC-CORE / LIRC FRAMEWORK
+> >  M:	Sean Young <sean@mess.org>
+> >  L:	linux-media@vger.kernel.org
+> > diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+> > index 729776086879..523789e82355 100644
+> > --- a/drivers/pwm/Kconfig
+> > +++ b/drivers/pwm/Kconfig
+> > @@ -637,6 +637,13 @@ config PWM_ROCKCHIP
+> >  	  Generic PWM framework driver for the PWM controller found on
+> >  	  Rockchip SoCs.
+> >  
+> > +config PWM_RASPBERRYPI_RP1
+> > +	tristate "RP1 PWM support"
+> > +	depends on MISC_RP1 || COMPILE_TEST
+> > +	depends on HAS_IOMEM
+> > +	help
+> > +	  PWM framework driver for Raspberry Pi RP1 controller.
+> > +
+> >  config PWM_SAMSUNG
+> >  	tristate "Samsung PWM support"
+> >  	depends on PLAT_SAMSUNG || ARCH_S5PV210 || ARCH_EXYNOS || COMPILE_TEST
+> > diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+> > index 5630a521a7cf..c07fd24f69f3 100644
+> > --- a/drivers/pwm/Makefile
+> > +++ b/drivers/pwm/Makefile
+> > @@ -57,6 +57,7 @@ obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+= pwm-rzg2l-gpt.o
+> >  obj-$(CONFIG_PWM_RENESAS_RZ_MTU3)	+= pwm-rz-mtu3.o
+> >  obj-$(CONFIG_PWM_RENESAS_TPU)	+= pwm-renesas-tpu.o
+> >  obj-$(CONFIG_PWM_ROCKCHIP)	+= pwm-rockchip.o
+> > +obj-$(CONFIG_PWM_RASPBERRYPI_RP1)	+= pwm-rp1.o
+> >  obj-$(CONFIG_PWM_SAMSUNG)	+= pwm-samsung.o
+> >  obj-$(CONFIG_PWM_SIFIVE)	+= pwm-sifive.o
+> >  obj-$(CONFIG_PWM_SL28CPLD)	+= pwm-sl28cpld.o
+> > diff --git a/drivers/pwm/pwm-rp1.c b/drivers/pwm/pwm-rp1.c
+> > new file mode 100644
+> > index 000000000000..30ab06b4cb75
+> > --- /dev/null
+> > +++ b/drivers/pwm/pwm-rp1.c
+> > @@ -0,0 +1,428 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +/*
+> > + * pwm-rp1.c
+> > + *
+> > + * Raspberry Pi RP1 PWM.
+> > + *
+> > + * Copyright © 2026 Raspberry Pi Ltd.
+> > + *
+> > + * Author: Naushir Patuck (naush@raspberrypi.com)
+> > + *
+> > + * Based on the pwm-bcm2835 driver by:
+> > + * Bart Tanghe <bart.tanghe@thomasmore.be>
+> > + *
+> > + * Datasheet: https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008370-DS-1-rp1-peripherals.pdf?disposition=inline
+> > + *
+> > + * Limitations:
+> > + * - Channels can be enabled/disabled through a global update flag, while the
+> > + *   period and duty per-channel registers are independently updatable, and
+> > + *   they are latched on the end of (specific channel) period strobe.
+> > + *   This means that period and duty changes might result in glitches if the
+> > + *   period/duty is changed exactly during an end of period strobe.
+> > + * - Since the duty/period registers are freely updatable (do not depend on
+> > + *   the global update flag), setting one of them close to the period end and
+> > + *   the other right afterwards results in a mixed output for that cycle because
+> > + *   the write ops are not atomic.
+> > + * - The global update flag prevents mis-sampling of multi-bit bus signals in
+> > + *   the PWM clock domain. This ensures that all PWM channel settings update
+> > + *   on the same PWM clock cycle. Channels start in sync only if they share the
+> > + *   same period.
+> > + * - If both duty and period are set to 0, the output is a constant low signal
+> > + *   if polarity is normal or a constant high signal if polarity is inversed.
+> > + * - When disabled the output is driven to 0 if polarity is normal, or to 1
+> > + *   if polarity is inversed.
+> > + * - Disabling the PWM stops the output immediately, without waiting for current
+> > + *   period to complete first.
+> > + * - Channels are phase-capable, but on RPi5, the firmware can use a channel
+> > + *   phase register to report the RPM of the fan connected to that PWM
+> > + *   channel. As a result, phase control will be ignored for now.
+> > + */
+> > +
+> > +#include <linux/bitfield.h>
+> > +#include <linux/bits.h>
+> > +#include <linux/clk.h>
+> > +#include <linux/err.h>
+> > +#include <linux/io.h>
+> > +#include <linux/module.h>
+> > +#include <linux/of.h>
+> > +#include <linux/platform_device.h>
+> > +#include <linux/pwm.h>
+> > +#include <linux/units.h>
+> > +#include <linux/spinlock.h>
+> > +
+> > +#define RP1_PWM_GLB_CTRL			0x000
+> > +#define RP1_PWM_GLB_CTRL_CHANNEL_ENABLE(chan)	BIT(chan)
+> > +#define RP1_PWM_GLB_CTRL_SET_UPDATE		BIT(31)
+> > +
+> > +#define RP1_PWM_CHAN_CTRL(chan)			(0x014 + ((chan) * 0x10))
+> > +#define RP1_PWM_CHAN_CTRL_POLARITY		BIT(3)
+> > +#define RP1_PWM_CHAN_CTRL_FIFO_POP_MASK		BIT(8)
+> > +#define RP1_PWM_CHAN_CTRL_MODE			GENMASK(2, 0)
+> > +enum rp1_pwm_ctrl_mode {
+> > +	RP1_PWM_CHAN_CTRL_MODE_ZERO,
+> > +	RP1_PWM_CHAN_CTRL_MODE_TE_MS,
+> > +	RP1_PWM_CHAN_CTRL_MODE_PC_MS,
+> > +	RP1_PWM_CHAN_CTRL_MODE_PD_ENC,
+> > +	RP1_PWM_CHAN_CTRL_MODE_MSB_SER,
+> > +	RP1_PWM_CHAN_CTRL_MODE_PPM,
+> > +	RP1_PWM_CHAN_CTRL_MODE_LE_MS,
+> > +	RP1_PWM_CHAN_CTRL_MODE_LSB_SER,
+> > +};
+> > +
+> > +#define RP1_PWM_CHAN_CTRL_DEFAULT		(RP1_PWM_CHAN_CTRL_FIFO_POP_MASK +  \
+> > +						FIELD_PREP(RP1_PWM_CHAN_CTRL_MODE, \
+> > +						RP1_PWM_CHAN_CTRL_MODE_TE_MS))
+> > +
+> > +#define RP1_PWM_RANGE(chan)			(0x018 + ((chan) * 0x10))
+> > +#define RP1_PWM_PHASE(chan)			(0x01C + ((chan) * 0x10))
+> > +#define RP1_PWM_DUTY(chan)			(0x020 + ((chan) * 0x10))
+> > +
+> > +#define RP1_PWM_NUM_PWMS			4
+> > +
+> > +struct rp1_pwm {
+> > +	void __iomem *base;
+> > +	struct clk *clk;
+> > +	unsigned long clk_rate;
+> > +	bool clk_enabled;
+> > +	spinlock_t lock; /* sync for RP1_PWM_GLB_CTRL RMW access */
+> > +};
+> > +
+> > +struct rp1_pwm_waveform {
+> > +	u32 period_ticks;
+> > +	u32 duty_ticks;
+> > +	bool enabled;
+> > +	bool inverted_polarity;
+> > +};
+> > +
+> > +static void rp1_pwm_apply_config(struct pwm_chip *chip)
+> > +{
+> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
+> > +	u32 value;
+> > +
+> > +	/* update the changed registers on the next strobe to avoid glitches */
+> > +	value = readl(rp1->base + RP1_PWM_GLB_CTRL);
+> > +	value |= RP1_PWM_GLB_CTRL_SET_UPDATE;
+> > +	writel(value, rp1->base + RP1_PWM_GLB_CTRL);
+> > +}
+> > +
+> > +static int rp1_pwm_request(struct pwm_chip *chip, struct pwm_device *pwm)
+> > +{
+> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
+> > +	u32 value, polarity;
+> > +
+> > +	/* init channel to reset defaults, preserving the polarity bit */
+> > +	value = readl(rp1->base + RP1_PWM_CHAN_CTRL(pwm->hwpwm));
+> > +	polarity = FIELD_GET(RP1_PWM_CHAN_CTRL_POLARITY, value);
+> > +	value = u32_replace_bits(RP1_PWM_CHAN_CTRL_DEFAULT, polarity, RP1_PWM_CHAN_CTRL_POLARITY);
+> > +	writel(value, rp1->base + RP1_PWM_CHAN_CTRL(pwm->hwpwm));
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int rp1_pwm_round_waveform_tohw(struct pwm_chip *chip,
+> > +				       struct pwm_device *pwm,
+> > +				       const struct pwm_waveform *wf,
+> > +				       void *_wfhw)
+> > +{
+> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
+> > +	u64 period_ticks, duty_ticks, offset_ticks;
+> > +	struct rp1_pwm_waveform *wfhw = _wfhw;
+> > +	u64 clk_rate = rp1->clk_rate;
+> > +	int ret = 0;
+> > +
+> > +	if (!wf->period_length_ns) {
+> > +		*wfhw = (typeof(*wfhw)){
+> > +			.enabled = false,
+> > +			.inverted_polarity = false,
+> 
+> Hi Andrea,
+> 
+> I found an issue here: when testing adding a fan (with a local DT patch) to
+> enable cooling device, I found that when I set cooling state to 0, the PWM is
+> disabled and the fan becomes running at full speed instead.
+> 
+> I believe this is the intended behaviour of the PWM waveform API, so the code
 
-Hello,
+Hi Gary,
+thanks for testing this!
 
-On Thu, Oct 01, 2026 at 06:55:33PM +0200, Ronald Claveau via B4 Relay wrote:
-> The PWM controllers on the Amlogic S4 SoC have a system clock that
-> controls access to the controller, in addition to the two input
-> clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
-> this third clock too.
->=20
-> It is currently not described in the device tree, so it is neither
-> referenced nor enabled by the driver.
->=20
-> This series adds support for it:
->=20
->   - patch 1 extends the binding with a third "bus" clock for
->     amlogic,meson-s4-pwm, and makes clock-names required for it;
->   - patch 2 makes the driver get and enable the optional "bus"
->     clock, leaving existing DTS' unaffected;
->   - patch 3 describes the system clock in the A1-C3-S4-T7
->     device tree for all the PWM controllers.
->=20
-> `dt_binding_check DT_SCHEMA_FILES=3Dpwm-amlogic.yaml` test is ok
->=20
->   CHKDT   ./Documentation/devicetree/bindings
-> warning: python package 'yamllint' not installed, skipping
+yes, the behaviour when disabling a channel is pretty much arbitrary as long
+as it saves on power, as explained by Uwe here:
 
-You could still improve that by installing yamllint :-)
+https://lore.kernel.org/all/aiHn5-gQMbjttrR6@monoceros/#t
 
->   STYLE   ./Documentation/devicetree/bindings
->   DTEX    Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dts
->   DTC [C] Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dtb
+> above isn't wrong. However the comment at the top says:
+> 
+> > When disabled the output is driven to 0 if polarity is normal, or to 1                                                                                                    
+> > if polarity is inversed.
+> 
+> Which isn't true.
 
-The series doesn't apply any more in the presence of commit 6da6d8beb27e
-("pwm: meson: Use bulk API for per-channel clocks") that is already in
-my pwm/for-next branch at
+Ack.
 
-	https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git
+> 
+> I think this should either:
+> 
+> * Skip updating the PWM polarity if the switching from enabled to disabled
+>   state.
 
-I think the patch is still needed, but it needs adaption as
-devm_clk_bulk_get_all() covers the bus clock, too. Please rebase
-accordingly.
+This is perfectly legit to do from the PWM core perspective, but
+as stated in the above link and also here (see comment from Uwe):
 
-Best regards
-Uwe
+https://lore.kernel.org/all/alowzfIvKGFkZI1q@monoceros/
 
---n77hwyd5ha4t3b2l
-Content-Type: application/pgp-signature; name="signature.asc"
+the consumer should not rely on disabled channel to be low and
+should not disable the channel instead. Which makes me think that
+the preferred solution is your second proposal, here below:
 
------BEGIN PGP SIGNATURE-----
+> 
+> Or
+> 
+> * Remove the comment about disabling behaviour, and somehow make
+>   pwm_enable_reg_enable available via device tree?
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsb1zEACgkQj4D7WH0S
-/k49tQf/dH5sWoq3Jd4cWhS9GfbVoB3d5PgY7Q/U/jSckLJ4+GYP9HXHl7ghoEmo
-d9b+6Nl6fAYUgGz8mqrC0OMWX+Zv6EsmDSpyajPTuiKgiC5FfhZlxzR/0SZKaq12
-AFRczT/XFjF1afa64t3cES4I3EIeIpz8oKul4l/t0WirSpIZN6hYSB3UG+ygZKY7
-MdpckLpPKLywgmjwixslX3D2FQhQG5yZrw1T4jAh9D5RuzsiqfZeV2+l24Juhbuy
-edN1V/ZZqP9b1aderEvzZnb/uLTS8F292/uQXU9VEtnO9kLibA11H26He9wwQUvy
-EEcWmqHlW6LMAtf8gNuxq+ZGStT84w==
-=ZXEU
------END PGP SIGNATURE-----
+Seems to be the correct route, even though it would mean tinkering with
+pwm-fan driver plus bindings, which I'd like to avoid if not necessary.
 
---n77hwyd5ha4t3b2l--
+An opinion from Uwe about what solution is best would be great here...
+
+Many thanks,
+Andrea
+
+> 
+> Best,
+> Gary
+> 
+> > +		};
+> > +		return 0;
+> > +	}
+> > +
+> > +	period_ticks = mul_u64_u64_div_u64(wf->period_length_ns, clk_rate, NSEC_PER_SEC);
+> > +
+> > +	/*
+> > +	 * The period is limited to U32_MAX, and it will be decremented by one later
+> > +	 * to allow 100% duty cycle.
+> > +	 */
+> > +	if (period_ticks > U32_MAX) {
+> > +		period_ticks = U32_MAX;
+> > +	} else if (period_ticks < 2) {
+> > +		period_ticks = 2;
+> > +		ret = 1;
+> > +	}
+> > +
+> > +	duty_ticks = mul_u64_u64_div_u64(wf->duty_length_ns, clk_rate, NSEC_PER_SEC);
+> > +	duty_ticks = min(duty_ticks, period_ticks);
+> > +	offset_ticks = mul_u64_u64_div_u64(wf->duty_offset_ns, clk_rate, NSEC_PER_SEC);
+> > +	if (offset_ticks >= period_ticks)
+> > +		offset_ticks = period_ticks - 1;
+> > +	if (duty_ticks && offset_ticks &&
+> > +	    duty_ticks + offset_ticks >= period_ticks) {
+> > +		wfhw->duty_ticks = period_ticks - duty_ticks;
+> > +		wfhw->inverted_polarity = true;
+> > +	} else {
+> > +		wfhw->duty_ticks = duty_ticks;
+> > +		wfhw->inverted_polarity = false;
+> > +	}
+> > +	/* Account for the extra tick at the end of the period */
+> > +	wfhw->period_ticks = period_ticks - 1;
+> > +
+> > +	wfhw->enabled = true;
+> > +
+> > +	return ret;
+> > +}
+> > +
+> 
