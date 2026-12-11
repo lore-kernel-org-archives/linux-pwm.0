@@ -1,53 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011760;
-	b=QbJ0C7MK8qE9hGJJ5G8wNqrembz51dc81k06J9HOHLA2D5XDPTSrc05eWlQJ1bjyBFt4
-	 LHMdvIRrkSa7f+BKlwBHpr4WfvWekxZHk1NlmneRQjEHPiHEW84JxfnCOUsqmmHyj3eTR
-	 1F+/nBXlsNGx729uaEkhmHDgiQnfVPtQpKcui3pyYnAtWmFu4Skwx/r55XbldL8GEB8FY
-	 uvUD40IKVZH30jCFV1gVi23ZpwGlR8Shhpuf1s3JVst4dLkSYXts4duJV9TBS+y3V+dQQ
-	 fh2KrP+8iLsgKtkb41rchJjuRM3mlYpKcP9x0HyO31yTzlBGm9Y4lI8Fz1RUaqn+BCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011760;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3TjBS6FPgkCSQx5aqDxNscOK56oDxnxpv79DEntJdVs=;
-	b=aF8/1dqS74QXJ3KA9d1guFhl1r6+gbzYpM7sbkzRa0xScaICNED9PLwzDC0GeCjdLgaC
-	 Lht2BRa2UUIAKsyZE6jE7+JK50QGZhd6jFDG5Rv/QUkd8Q5IhuTVoRM3OxL+LK4U/hAxV
-	 13LfGAcNExjrBmaM/r5RGerZOGo5uZUXYfefLeb59C8inpv11azgLDTxkhprKzIJO2rJ3
-	 QgmV0GdB5kE51/7QnJ4GS5HzPe+sOa6ABKErL4hmqy/0JMLcaqb05V8cjnt9Y9y7DPzb+
-	 dHyRttOVn0cioDfO851gUyQFU6ar72R77YIEygXxw6o06Ec9iQcBqRXvTp5TV/lCxJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V09leNJU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797014808;
+	b=yqwJ2EyV1WK89NTWunogtRrATK+0cW4cNcbwgR+NQxd81EJK7ZdeDI/k2/INyQKvGfZ6
+	 Q1iTGv+CHPeXPfTtZD/78TEA6nNHritwFRGmnhEdq0/YzFy1ChRT2HEfZtBQeHqhGyZxv
+	 kzWtOOErU8VXdmFAFvJosaA2qCtAbN7NVltp5beXCnoXF1kuFl04Gk3LkalbjC6ZmdoTa
+	 /oLHMuV7HElk7u/dNTzWm3qwQb3UnAIjpx8KgTIaUoYwMVhJKHxR3COQYArJ5P84whs7/
+	 lUpsEHGiNIlIIZo5llKTKOUix9KSO3/MO0VHI3FGOA81Vx8KWLuw8hX3qAqgdX0I1VA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014808;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hQ11YGCZXQwv/0b+k2TIfwagHFUlTjlsUbKeP5kJ+NM=;
+	b=gk9Rw5V88/3/m7L9dSJ6wdBu4GVClZNkVJe0z/ASSCZ5T7EQAuB7R+dd4O4ZO3+W6xb5
+	 F8NeUMjVNbz1tE+7t07o9MwkwKhnQeDvWvdeuyGj7S8qnaZM08lmYc6h7d9MTbgDl/coX
+	 ylN0HR/xci9aAK8f8BnqNPIy8zmCzdLVmbiINZ2lrIm5FnY2kpsN5bHeny8PpIrbqip1a
+	 88Wrat1lRjpQKWln6iloXo+8nfNWHgPR3Xh6Kg75PKZSehRZUUCXYmUMw483wl7E6YGxN
+	 lNWXzK+M0LEOhyI4MpY3D0BCANyBsZKbiWuat0uURE08qUiaKGeXr45MvpgX2GfXaiw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pj4hSnPf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28039606A31A;
-	Fri, 11 Dec 2026 17:55:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FF6606A31A
+	for <linux-pwm@vger.kernel.org>; Fri, 11 Dec 2026 18:46:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FF6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V09leNJU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 392EE1F01562;
-	Fri, 11 Dec 2026 17:55:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011759;
-	bh=3TjBS6FPgkCSQx5aqDxNscOK56oDxnxpv79DEntJdVs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V09leNJUH4B/EPYOjwUN8k3kkE3B3L1bhfWDKcTzojNkTEgcaNttSTXoRQ3JAvaR5
-	 eFdIna/VwhMegYcp85Qw1hWAii75xNj1QlFVEGU+wiKq1hBVWAjjYGBhGXv5vECwVm
-	 bLigYs6hYDMm4YX8vZEBx29iYcku+VzVncBHZrr8PD6WYusQcbBttegxG4KQR6Gm99
-	 pCKQCI78eHQRTVktUstoKzmqTkIw8Nhn8Aia26hHRiNLm2WBEIceqW31nzU9J4nEor
-	 a+htiXJg6cqVBjFTt5Df1f5RugbshPGpp067zPidGky+CbGKG96NJclmiUaXd7o9aI
-	 RD9Fjr4Lw0TMw==
-Date: Fri, 11 Dec 2026 18:55:57 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: shyckless@gmail.com
-Cc: m.wilczynski@samsung.com, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in
- __pwm_put()
-Message-ID: <axw4N9dR4CE2KnI7@monoceros>
-References: <20261119-pwm-v2-1-fe761df4f272@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pj4hSnPf
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so747887f8f.1
+        for <linux-pwm@vger.kernel.org>; Fri, 11 Dec 2026 10:46:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797014807; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MgSBPVbQoBLU/4rp1Pb1wU7R6X9JdSBlLLITCgIegM89qz/fyEevNcPAyqSfSNc74E
+         oYZxroYQKvf8NpPjsvgPcu46C5PwLmZe6kXjoIrEgtgQjZHOHj0n6FeESDTGZzgjB5zu
+         eX2IXUxxWIbn3ggerRkuIztk8Ip7GcNR8Nn1FPMOChn1ksYlqtrYf3YqfQiK8rf216fF
+         bJXWKWTsh91OLyfw+3girkMNBw9kVjL+AIm/K3yklF7ap7a9eRsAoTCTbQG9zv/yX8Yy
+         VJL1M9MtspRkeSRr2A8WBxS+YeFkuMlu+Cp4EUOgTvLLVHp1T0Z3BA4GBGDH4fEkX5Wi
+         ZxHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hQ11YGCZXQwv/0b+k2TIfwagHFUlTjlsUbKeP5kJ+NM=;
+        fh=C8U07WgFsGzNPKT+MwX38ybOPgssPHCZ5KYs6+JUxQY=;
+        b=qPOiJQx/qFQvpN7pKlXMLCoNd+4s+q5Z9Ihkk6ACZl6IxHP1+Ioa+jZmqRrNbBAMLN
+         +r5OZb175H51wYrUIKrpkRZYnHQlMxXGxe8gyWWXYqV7pm1HfYySG8QpaFCNjeyvyu0S
+         VjSr3hATR5Ur5kSsBhDxz/+RllOekF7AB5UuBEUYV+OeSZQtGBxHkkT2KkKKKba7FQlj
+         aYNyZB4+AKDskzFIWOwFU0yJCTCx2moNEkc0oo5CEhp2x6LG2+RHk/ThsVD27fbTvLUk
+         cSFOxVlxRGaV/T6xCN0WzwiXWNc0GXH5NTq6EqJPKOUSRgdzOLNyO1npBRPB32MLn1gW
+         PR+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797014807; x=1797619607; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hQ11YGCZXQwv/0b+k2TIfwagHFUlTjlsUbKeP5kJ+NM=;
+        b=pj4hSnPflGXFeeBnIRRfxUIk+S/7cCqXMOMt/m2Eutlvu+im9scOYpSoRI3VBAnFJw
+         0VJ4Xq/U1cj03j9gTiAkYmPPvKawQQImPVznxsFCsd1w30GCZ1WwkqFCSLNCcS2yk0ex
+         X5JARkGlMofFZtqOJ3Gc2qKaH7oxZhyzyu/CMgm8fl23WqC+k780C8A6NzQ/5reOS2es
+         WXLYgRDEb03nuKxhM+alGFEsj3VH5c+ZWaO0N+5VB88ixrHLm68g9mZJk47tl0Cil5C3
+         SjxzD3kCTnVItr2GKUH1Xcp0mVfXthUFF1pLdGaBpVJbLgUJlTDP9IM6Hft7Dz0B5KDh
+         etXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797014807; x=1797619607;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hQ11YGCZXQwv/0b+k2TIfwagHFUlTjlsUbKeP5kJ+NM=;
+        b=XzRBPblDEotsVEdpHHU0boz+77FlqYOKRZ6GBrFot5FVZUT0K34HCNTUyKMW2Qb/Qp
+         Hp4Tqo27i228wW/RnmEGz2q6Konff/qcLjVqmKhdLBfR6w4lus3XQLSL/euJSSqdSAON
+         Iyps4g4TdkaQLwkV6xO38kyOi3Fay3qCIKvGSyfJs/xMk+I9GiHF1AfRieLrQK9S0stw
+         lyQI8YpiO1mKU4OsXUl5n4GDMvbSpLnmZVsJcZc+SOZFNohKUI183vPExon7BqIGpvYv
+         LdmJ1BVXLfMkBhgG8qlzefEYy430lHOEzIkeugoQ9gKe9p+N9SmblmmMcFWNUNq3WY3F
+         JYAw==
+X-Forwarded-Encrypted: i=1; AL+hErGsM2Hdbdas7OYX74asrkZ7mg9oY2AxNvdpZJYUsBedVo3kFRxvxXoHrsyzwiK2TU1IDwW4TfIOHaI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHi2OQFEe+t5XrhgVJkbzxiUS5aJ8NtbVW1FZTlbSjdxZ2rqQR9
+	GbUhQBv2mtaiQd2iawBw401m//hpyp7EqypcqHx+P0g+9RM6DHBV9Yyge8/YMQ/3g+OIR8VO/Ag
+	OhAPUT0f3wCcUUX8CijFDionfqQigpEU=
+X-Gm-Gg: AZFdTZcOA1R/MQyetCCF5qpdxLooOJokzPt0j55qvn9Oy+R1vUYbJy1UvegfBDSqnJw
+	pMEC2HXpUnVgIpUixNbLLZ3eQpGTSCW+im9056txPfGZqwfA8FtJeWQRGk8BQhqxvxmtaYv5rqf
+	9m+Lkbm+ivRCOtrPNwVyHRHLOrjt+YEUD/H1dY9WUPJo1ZGbzzJ9N/Q1b1ZgJR58zICmxH6Emeb
+	OnkCoOX8gAh+oQ6k0JPu633juKPzx45PBt5SF56EfqpDm6BTdeujzJQxgLYAiA3nbMz6LPWu5YL
+	dx2oyUw3Za5AD9xywMzB/qZFoCbopWlT8ySYF6s38iD/8SvBG+naO8S+K4wwyyigL/JOSsvob2n
+	F3gBOUb1fqxAKaWyNLMjKJtUqyt9l/buUzG1yDtPLOvrq4oJrJyUiAo84NzuWioYe0n0bov6pbV
+	3KfJbh5fv4+w9+Nio=
+X-Received: by 2002:a05:6000:2c13:b0:4a7:518f:bebc with SMTP id
+ ffacd0b85a97d-4e33f8dbc2cmr7007609f8f.25.1797014806679; Fri, 11 Dec 2026
+ 10:46:46 -0800 (PST)
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -57,119 +105,68 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j5oo5w3cptszvc3j"
-Content-Disposition: inline
-In-Reply-To: <20261119-pwm-v2-1-fe761df4f272@gmail.com>
-
-
---j5oo5w3cptszvc3j
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
+References: <20261119-pwm-v2-1-fe761df4f272@gmail.com> <axw4N9dR4CE2KnI7@monoceros>
+In-Reply-To: <axw4N9dR4CE2KnI7@monoceros>
+From: Wong Steve <shyckless@gmail.com>
+Date: Sat, 12 Dec 2026 02:46:33 +0800
+X-Gm-Features: Aa3M54pqekcCeXyvH7Zh-ldrPXCMp4T7DJWH9LzaxQlr8zJJGdcoxI1DVqHXXcI
+Message-ID: <CA+X8Sdg8ChOTT+7sS1gApv07zZdomRs29gkVwzDGEBRZoU7+kA@mail.gmail.com>
+Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in __pwm_put()
+To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>
+Cc: m.wilczynski@samsung.com, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in
- __pwm_put()
-MIME-Version: 1.0
 
-Hello,
+ Hi Uwe,
 
-On Thu, Nov 19, 2026 at 07:28:02PM +0000, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
->=20
-> __pwm_put() drops the chip reference the consumer took and then reads the
-> chip to drop the module reference:
->=20
-> 	put_device(&chip->dev);
-> 	module_put(chip->owner);
->=20
-> A consumer takes both references in pwm_device_request()
-> (try_module_get(chip->owner) and get_device(&chip->dev)). The chip's base
-> reference is released by pwmchip_put(), not by pwmchip_remove(), so a
-> consumer can still hold a pwm after the provider has removed and put the
-> chip. When that consumer finally calls pwm_put(), the put_device() here
-> drops the last reference, pwmchip_release() frees the chip, and
-> module_put(chip->owner) then reads the freed chip.
->=20
-> Call module_put() before put_device(). This is safe because the chip is
-> released by pwmchip_release() in the PWM core, not by code in the
-> provider module.
->=20
-> Found with a static analysis tool and checked by hand.
->=20
-> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Changes in v2:
-> - Call module_put() before put_device() instead of reading chip->owner
->   into a local first (Uwe).
->=20
-> Compile tested on x86_64 (W=3D1 and sparse, no new warnings). I don't have
-> the hardware.
+  On Fri, Dec 11, 2026, Uwe Kleine-K=C3=B6nig wrote:
+  > I suspect that using /dev/pwmchipX takes another reference.
 
-Heads up: I tried to trigger the issue and failed up to now. I added
-printks to the relevant functions (i.e.:
+  Yes. The cdev is added with cdev_device_add() and has chip->dev as its
+  parent, so an open /dev/pwmchipX keeps chip->dev alive until after
+  pwm_cdev_release() has returned.
 
-diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
-index 4c6d716e5fde..abebc5196fc5 100644
---- a/drivers/pwm/core.c
-+++ b/drivers/pwm/core.c
-@@ -1612,6 +1612,8 @@ void pwmchip_release(struct device *pwmchip_dev)
- {
- 	struct pwm_chip *chip =3D pwmchip_from_dev(pwmchip_dev);
-=20
-+	printk("%s: dev=3D%px\n", __func__, pwmchip_dev);
-+
- 	kfree(chip);
- }
- EXPORT_SYMBOL_GPL(pwmchip_release);
-@@ -2036,8 +2038,12 @@ static void __pwm_put(struct pwm_device *pwm)
-=20
- 	pwm->label =3D NULL;
-=20
-+	pr_warn("%s: call put_device(%px)\n", __func__, &chip->dev);
-+
- 	put_device(&chip->dev);
-=20
-+	pr_warn("%s: call module_put\n", __func__);
-+
- 	module_put(chip->owner);
- }
-=20
-) and when I run
+  An ordinary DT consumer won't show it on unbind either:
+  pwm_device_link_add() creates a managed link, so the consumer is
+  unbound and puts the PWM before the provider drops its reference. My
+  commit message describes that case, and it is wrong there, sorry.
 
-pwmset -s 5000000000 & sleep 1; echo 40001000.timer:pwm > /sys/bus/platform=
-/drivers/stm32-pwm/unbind
+  The case where it does happen is a failed provider probe. If a
+  consumer gets the PWM while the provider is still probing (the driver
+  core allows that, see device_link_init_status()), and the provider's
+  probe then fails after devm_pwmchip_add(), devres removes the chip and
+  drops the base reference, but device_links_no_driver() only makes the
+  link dormant and the consumer stays bound. When the consumer is
+  unbound later, its pwm_put() drops the last reference.
 
-I get:
+  I reproduced this in QEMU with KASAN on next-20261208, using a small
+  test driver that forces that order: the provider adds the chip,
+  registers a consumer that gets the PWM through a pwm_lookup table, and
+  then fails its probe. Unregistering the consumer gives:
 
-	[ 1404.953584] pwm pwmchip0: Freeing requested PWM #0
-	[ 1408.959739] __pwm_put: call put_device(c2878000)
-	[ 1408.963200] __pwm_put: call module_put
-	[ 1408.968766] pwmchip_release: dev=3Dc2878000
+    BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
+    Read of size 8 at addr ff11000004b85530 by task swapper/0/1
+     __pwm_put+0x21c/0x260
+     devm_pwm_release+0x23/0x40
+     release_nodes+0x9b/0x110
+     devres_release_all+0x104/0x170
+     device_unbind_cleanup+0x71/0x260
+    ...
+    Freed by task 1:
+     ...
+     __pwm_put+0x8e/0x260
+     devm_pwm_release+0x23/0x40
 
-I suspect that using /dev/pwmchipX takes another reference. Will test
-using an ordinary kernel driver, but given the time that has to wait
-till Monday.
+  With this patch applied there is no report. I can send the test driver
+  if you want to try it.
 
-Best regards
-Uwe
+  In the tree, aspeed-g6-pwm-tach and mc33xs2410 can fail probe after
+  devm_pwmchip_add(). The consumer has to get the PWM in that window,
+  which needs a lookup table, or fw_devlink=3Dpermissive/off on DT. So it's
+  a narrow race.
 
---j5oo5w3cptszvc3j
-Content-Type: application/pgp-signature; name="signature.asc"
+  If you want, I'll send a v3 with the commit message describing this
+  case instead.
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmscOSoACgkQj4D7WH0S
-/k5Nnwf9Hi6fh9cEDtkWfVs2byyXEQgTgfWKhGcgq+5sWn588h9SsGwh5BCjDHGw
-YnvaQybxndjUjC9oYeCJwECVJ8nnN2PSb40AvluLZt0k9cjrfPJx2aQIE+nHnaAq
-4k3F6gTcgPjDoRlFiN9/eeTvMhz8AE6n22BiT5/+08gzZGzpgb87H47AP+l4eskC
-ZQsZyhwTATj/RU4pbd+vtSiysJqBAcT9Wc9p4Ok7ScbRFpkBxQOWe2ut5aoCl/vY
-pyBb5/r8UVz2/sN3vJVsrq906ZM0qlxh5tZv0UhiMJlsNDkhkZrSw2T2kNHqYmf1
-r9RRyfxxfQcODTu0OM5MfmFFiYWF2w==
-=i3SY
------END PGP SIGNATURE-----
-
---j5oo5w3cptszvc3j--
+  Suyuan
