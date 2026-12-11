@@ -1,98 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001097;
-	b=1tDF9dN8ki0QZrIDhXFPlWiTfzLqMUgDdrcR1NLtdg9k6jIhJVGJdgClqqFkWIq+p/a6
-	 ma6dZVei0pdsLM8plOMsR25hFUyNRTpWBKhvNd2TtJ0WxiAjjZhw/8zhMDmTtLSfBdQo9
-	 27hYZLKVl/rl1sOQ9eYts6QSa4DwjETjOKb5ykRrKN1KHyQurt6zyjXYK0tFOCr4yQ6oa
-	 Sd2kNuD3ikbZjibVJH0jX/W/0dcov+GYzqZpWF8DInGRK/jAX8UKMtyyHCuUbSfQ8AErt
-	 IJVSzrpxnpAaWz8nzS49CG1g2CgEdLU9+s776BF1004i9mJk1D8ZzwmtKh52goR9wcQ==
+	t=1797011760;
+	b=QbJ0C7MK8qE9hGJJ5G8wNqrembz51dc81k06J9HOHLA2D5XDPTSrc05eWlQJ1bjyBFt4
+	 LHMdvIRrkSa7f+BKlwBHpr4WfvWekxZHk1NlmneRQjEHPiHEW84JxfnCOUsqmmHyj3eTR
+	 1F+/nBXlsNGx729uaEkhmHDgiQnfVPtQpKcui3pyYnAtWmFu4Skwx/r55XbldL8GEB8FY
+	 uvUD40IKVZH30jCFV1gVi23ZpwGlR8Shhpuf1s3JVst4dLkSYXts4duJV9TBS+y3V+dQQ
+	 fh2KrP+8iLsgKtkb41rchJjuRM3mlYpKcP9x0HyO31yTzlBGm9Y4lI8Fz1RUaqn+BCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011760;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
-	b=qfx/r997nhbuHN7JHTF3kin/g4SfPXej4kn+Kzsav0GDjWZkcC3wcXZMH6GZCCv05e6r
-	 IPacWd3qfstOJ4EI9mkNUq6R6DK+P3Y+HjKZ5iG07KZSc8PhPmJJ5Q+i0Lbm8tLFWrTAX
-	 0naAlPyZ0qtKbLN7VyOPA72OeDERHbt0NBjHyCBwUweWgNxE48ITKdDbS0lqravKYFH+I
-	 uIiewacavIA/QnhNEYf/lY28COSAVmJD0M1SqZlc9KNLE32tVPEzpKwN8gnA418egMNjA
-	 PKB7a2b8p1y+/tXnjVrbRq93H+RAIL8V341yCcN4bcftUuRy5YMBZSjVLcxwOBMZH6w==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3TjBS6FPgkCSQx5aqDxNscOK56oDxnxpv79DEntJdVs=;
+	b=aF8/1dqS74QXJ3KA9d1guFhl1r6+gbzYpM7sbkzRa0xScaICNED9PLwzDC0GeCjdLgaC
+	 Lht2BRa2UUIAKsyZE6jE7+JK50QGZhd6jFDG5Rv/QUkd8Q5IhuTVoRM3OxL+LK4U/hAxV
+	 13LfGAcNExjrBmaM/r5RGerZOGo5uZUXYfefLeb59C8inpv11azgLDTxkhprKzIJO2rJ3
+	 QgmV0GdB5kE51/7QnJ4GS5HzPe+sOa6ABKErL4hmqy/0JMLcaqb05V8cjnt9Y9y7DPzb+
+	 dHyRttOVn0cioDfO851gUyQFU6ar72R77YIEygXxw6o06Ec9iQcBqRXvTp5TV/lCxJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V09leNJU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0679606A681;
-	Fri, 11 Dec 2026 14:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28039606A31A;
+	Fri, 11 Dec 2026 17:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E0B81F0156C;
-	Fri, 11 Dec 2026 14:58:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797001096;
-	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V09leNJU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 392EE1F01562;
+	Fri, 11 Dec 2026 17:55:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011759;
+	bh=3TjBS6FPgkCSQx5aqDxNscOK56oDxnxpv79DEntJdVs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ufH4+iJyITivGwSBJfMTQxjc/Ci03xHYdrRFj5oWL7v4G4sxnV6YVhDVwHbSKzNM1
-	 CIIhRh2i4vhsjS2Ke00Vbe+89E3gYC8VJcFfWC1XMB6Tobr7rg26sbCe4oBlm0aI82
-	 YWhIneUS87n58J20G6xk1M2qvpcIYlR+EDLRjMD0=
-Date: Fri, 11 Dec 2026 15:58:13 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Lyude Paul <lyude@redhat.com>,
-	Christian Brauner <brauner@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Dave Ertman <david.m.ertman@intel.com>,
-	Leon Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Michal Wilczynski <m.wilczynski@samsung.com>,
-	Ira Weiny <iweiny@kernel.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	driver-core@lists.linux.dev, linux-block@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	linux-serial@vger.kernel.org, Oliver Mangold <oliver.mangold@pm.me>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
-Subject: Re: [PATCH v23 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-Message-ID: <2026121106-outpour-ominous-af22@gregkh>
-References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
- <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
+	b=V09leNJUH4B/EPYOjwUN8k3kkE3B3L1bhfWDKcTzojNkTEgcaNttSTXoRQ3JAvaR5
+	 eFdIna/VwhMegYcp85Qw1hWAii75xNj1QlFVEGU+wiKq1hBVWAjjYGBhGXv5vECwVm
+	 bLigYs6hYDMm4YX8vZEBx29iYcku+VzVncBHZrr8PD6WYusQcbBttegxG4KQR6Gm99
+	 pCKQCI78eHQRTVktUstoKzmqTkIw8Nhn8Aia26hHRiNLm2WBEIceqW31nzU9J4nEor
+	 a+htiXJg6cqVBjFTt5Df1f5RugbshPGpp067zPidGky+CbGKG96NJclmiUaXd7o9aI
+	 RD9Fjr4Lw0TMw==
+Date: Fri, 11 Dec 2026 18:55:57 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: shyckless@gmail.com
+Cc: m.wilczynski@samsung.com, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in
+ __pwm_put()
+Message-ID: <axw4N9dR4CE2KnI7@monoceros>
+References: <20261119-pwm-v2-1-fe761df4f272@gmail.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -102,43 +57,119 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j5oo5w3cptszvc3j"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
-
-On Wed, Dec 09, 2026 at 04:30:00PM +0100, Andreas Hindborg wrote:
-> From: Oliver Mangold <oliver.mangold@pm.me>
-> 
-> There are types whose objects may be reference counted in some cases and
-> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
-> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
-> 
-> Therefore, split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
-> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
-> conversion is sound for the type. A type that implements `Ownable` may
-> only implement the marker trait if it allows an `ARef<T>` to exist
-> together with an `Owned<T>`.
-> 
-> - Rename `AlwaysRefCounted` to `RefCounted`.
-> - Add a new unsafe trait `AlwaysRefCounted`.
-> - Implement the new trait `AlwaysRefCounted` for the newly renamed
->   `RefCounted` implementations. This leaves functionality of existing
->   implementers of `AlwaysRefCounted` intact.
-> 
-> Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
-> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
->   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
->   safety comments. ]
-> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
-> Acked-by: Danilo Krummrich <dakr@kernel.org>
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Acked-by: Uwe Kleine-König <ukleinek@kernel.org> # for pwm.rs
-> Acked-by: Christian Brauner <brauner@kernel.org> # fs, pid_namespace
-> Acked-by: Markus Probst <markus.probst@posteo.de> # serdev
-> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
-> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+In-Reply-To: <20261119-pwm-v2-1-fe761df4f272@gmail.com>
 
 
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+--j5oo5w3cptszvc3j
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2] pwm: Drop the module reference before the chip in
+ __pwm_put()
+MIME-Version: 1.0
+
+Hello,
+
+On Thu, Nov 19, 2026 at 07:28:02PM +0000, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+>=20
+> __pwm_put() drops the chip reference the consumer took and then reads the
+> chip to drop the module reference:
+>=20
+> 	put_device(&chip->dev);
+> 	module_put(chip->owner);
+>=20
+> A consumer takes both references in pwm_device_request()
+> (try_module_get(chip->owner) and get_device(&chip->dev)). The chip's base
+> reference is released by pwmchip_put(), not by pwmchip_remove(), so a
+> consumer can still hold a pwm after the provider has removed and put the
+> chip. When that consumer finally calls pwm_put(), the put_device() here
+> drops the last reference, pwmchip_release() frees the chip, and
+> module_put(chip->owner) then reads the freed chip.
+>=20
+> Call module_put() before put_device(). This is safe because the chip is
+> released by pwmchip_release() in the PWM core, not by code in the
+> provider module.
+>=20
+> Found with a static analysis tool and checked by hand.
+>=20
+> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Changes in v2:
+> - Call module_put() before put_device() instead of reading chip->owner
+>   into a local first (Uwe).
+>=20
+> Compile tested on x86_64 (W=3D1 and sparse, no new warnings). I don't have
+> the hardware.
+
+Heads up: I tried to trigger the issue and failed up to now. I added
+printks to the relevant functions (i.e.:
+
+diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
+index 4c6d716e5fde..abebc5196fc5 100644
+--- a/drivers/pwm/core.c
++++ b/drivers/pwm/core.c
+@@ -1612,6 +1612,8 @@ void pwmchip_release(struct device *pwmchip_dev)
+ {
+ 	struct pwm_chip *chip =3D pwmchip_from_dev(pwmchip_dev);
+=20
++	printk("%s: dev=3D%px\n", __func__, pwmchip_dev);
++
+ 	kfree(chip);
+ }
+ EXPORT_SYMBOL_GPL(pwmchip_release);
+@@ -2036,8 +2038,12 @@ static void __pwm_put(struct pwm_device *pwm)
+=20
+ 	pwm->label =3D NULL;
+=20
++	pr_warn("%s: call put_device(%px)\n", __func__, &chip->dev);
++
+ 	put_device(&chip->dev);
+=20
++	pr_warn("%s: call module_put\n", __func__);
++
+ 	module_put(chip->owner);
+ }
+=20
+) and when I run
+
+pwmset -s 5000000000 & sleep 1; echo 40001000.timer:pwm > /sys/bus/platform=
+/drivers/stm32-pwm/unbind
+
+I get:
+
+	[ 1404.953584] pwm pwmchip0: Freeing requested PWM #0
+	[ 1408.959739] __pwm_put: call put_device(c2878000)
+	[ 1408.963200] __pwm_put: call module_put
+	[ 1408.968766] pwmchip_release: dev=3Dc2878000
+
+I suspect that using /dev/pwmchipX takes another reference. Will test
+using an ordinary kernel driver, but given the time that has to wait
+till Monday.
+
+Best regards
+Uwe
+
+--j5oo5w3cptszvc3j
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmscOSoACgkQj4D7WH0S
+/k5Nnwf9Hi6fh9cEDtkWfVs2byyXEQgTgfWKhGcgq+5sWn588h9SsGwh5BCjDHGw
+YnvaQybxndjUjC9oYeCJwECVJ8nnN2PSb40AvluLZt0k9cjrfPJx2aQIE+nHnaAq
+4k3F6gTcgPjDoRlFiN9/eeTvMhz8AE6n22BiT5/+08gzZGzpgb87H47AP+l4eskC
+ZQsZyhwTATj/RU4pbd+vtSiysJqBAcT9Wc9p4Ok7ScbRFpkBxQOWe2ut5aoCl/vY
+pyBb5/r8UVz2/sN3vJVsrq906ZM0qlxh5tZv0UhiMJlsNDkhkZrSw2T2kNHqYmf1
+r9RRyfxxfQcODTu0OM5MfmFFiYWF2w==
+=i3SY
+-----END PGP SIGNATURE-----
+
+--j5oo5w3cptszvc3j--
