@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063554;
-	b=4huku2LP9ksiEkzf0rPwv0IL+E2uz+VtQVE5NMWIBZ6bpTNXUH/FHbCYkpkOCduwMRT0
-	 RKXUk4SSyPqjD42lyljGFGAaPoJYDLB9ELPHBYUetGzsUBSIziU83Fx1ECl0v3RIRk0Gy
-	 cf8QIusITGWrjFo87yDlcnatMhX+Gz4WscFSWVn0vkjkLZlYz2dKskvHlXDf2vDYLTmVu
-	 aW8wrE5SlGRNF/LXLkanVQKrWOyFLU8G0zTIP46zZISJEKQzQ6BOlIcjYkW3ixPj4wCan
-	 7xfLXar2KyeUN5SeK0glH++aa3Wr/pph6TKe32maZB7VGOhenOJyUkJ6BoWllNnE+7Q==
+	t=1797064458;
+	b=BJZZe+CNtpNuUlE+VGUjgPfSaYctsbDLNW/CVKfmNICjt0jUjRRmBzSn+cBf9N5YqK3a
+	 C/zppkaf2lXbfARtPgnE//ozULxwQrDNQZPauBeREIflgML81G0FmG93gD2eosA2HkuB3
+	 z0IN/2F4bryiu4llXO1rBFCenwv3PFDXJQ4aMtQ4cVogF2LsjU6fWVzByONUPw5vnNZN0
+	 0ske4DANHMnXWjibuNdysd8hOEKwyo0umQ32K/+Xu4GCeldG7SOT0bDzaxCW4CaoVhyav
+	 uxAi900T26OmCWqBlwbEWqWIb0+Mej37l2/SDgs2PIJWIgtywOAnOHL9NKmHordofyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063554;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=pMQ9TwqIlhjQHmdqjcPdX2EY8FGwieuk5crgTY1HyCU=;
-	b=q4CZPf4lT8cyiVk+BIuu2V+yXvGLVTvlAZXJsUlNsYrrWzdKGX9XadL22F83nAESAjkT
-	 /OjSBJTNlPOZD65CfJjz+8n1sF8ZN4olShSUDa5YzkW1MbakhRqvUCBGC5AMsYiVnpOl2
-	 6lfMjgSp72z+wTYjEAdHsfG/ShbYdKxM9Ws60eKWVib6IOc8h9oH9cDoPaoDeUGEt9wZG
-	 nb6qfUPs2yEoQlUDDcVcSCYCQ20r49XlmUAkQB58vDb88EIPFJ+wUUtCqudfvhxkizf3r
-	 UNxUYmLXj2Em5QhptEBfJWXGt/Ir21LEKXiRGLA3QGwb4d2QqoG6nMsaJTUX+u0SbOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064458;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Yo8klh3gUP872ILRQBPToXaaInqPuN/aQyZqQ6ip6cI=;
+	b=K8AeXaPgPJPxnSqgIbutANsIoGVfgpNLiDpVNZACEUuSDRgCPqQPq53Oj1pz6RBwLa0y
+	 Cg29VP0LNzbf1ksN5SjAiO8V4DM/in/vip5ugwjoOc9EnedYT/H4tqEWcPSKWLkiTaLff
+	 31PCeofAMItnd4/U5iAtPGf508TNUo3c1Aeu2cMMb003XiE0CAD1g0AHvW9g46WxSJxNE
+	 Hj+LcAIpi4UgQmEAj7U8gNMsWMMVz5LvNbORC8E18pilK9fIi4Tju1Amm6qh0VwZrMRrp
+	 wiq313D85/333T+440LL3vUtUI9pOf07m54miQHAe/KidB30dKdI+bYd7TP3j6p+J1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=38yREFrY;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFBQEKwX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76038606A330;
-	Sat, 12 Dec 2026 08:19:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76038606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0D7606A31A;
+	Sat, 12 Dec 2026 08:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=38yREFrY
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jmfVS0yxhz8Xrnw;
-	Sat, 12 Dec 2026 16:19:12 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797063552;
-	bh=fa6KeL6y0IQyWwexFxSd05Q0kiqQgVnchiVvahNOALU=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=38yREFrY2eAFFSg4rpEUN/lM3/Y4tZ/yRY5FgZNi6V2CIB1kNI6Ech6grM2TRZkzl
-	 AxSaeZ85V0lwlPQTwUfths6HqXgpSoJSEuQGkiI//Q6q1Vk1zuWizr6JSQ/H0AhGoe
-	 sW76Cd3Ha7GQqfGI2KQmB6wMx6t44bNjW9iQ1M0f7Pq0S/AN51Ewm0//k2jluusYEw
-	 /MyENHcek6EE2XUF/CSZG2YltMUxMn4WNZ+dJ1fGQPf2qeLOElxlSvw10IPvocNI9i
-	 no81BwcVKDaMFPCXYpfduU8Erl1sWPsoBNngm0mSSKl3QnXzaRNE2dmzOxyg0aAkC1
-	 umALE2prnK3dA==
-Received: from xaxapp05.zte.com.cn ([10.99.98.109])
-	by mse-fl1.zte.com.cn with SMTP id 6BC8J2tp066351;
-	Sat, 12 Dec 2026 16:19:02 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Sat, 12 Dec 2026 16:19:04 +0800 (CST)
-X-Zmail-TransId: 2afb6b1d03789af-75a66
-X-Mailer: Zmail v1.0
-Message-ID: <20261212161904405zlO678RjixsseYR7X_RzB@zte.com.cn>
-In-Reply-To: <202612121618573235BlUtLoTVRlI-1A9g_Rlx@zte.com.cn>
-References: 202612121618573235BlUtLoTVRlI-1A9g_Rlx@zte.com.cn
-Date: Sat, 12 Dec 2026 16:19:04 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFBQEKwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81FE1F00936;
+	Sat, 12 Dec 2026 08:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797064457;
+	bh=Yo8klh3gUP872ILRQBPToXaaInqPuN/aQyZqQ6ip6cI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aFBQEKwXpENbm3EUZf6G9KEF7di5+X1cz+c3K9YRFYwL9t4IVnSw44wprWWg4DNS+
+	 I7tVEQQPUSzs1PV9DtGNO/GYS0Ht/8TyH5inOLQffn+HSY4bUign2u3oXSx8ma0axT
+	 zUBdLIEoNvhCADcNi91XskQgFI10wpgd0VevevBfhIWKxQw2NE0gCx4efSXVJN7CwC
+	 6N7Oln4g+n1I3xLZoEcQAO2f/uDM+8WK6qbgfUm3k9T/Z9egWyyOkUrWJXyHZHI8ju
+	 4Z2CPN6lQYNfLhZih3M2TGloO8KgId7yTaSktoQbCu35uO5QMva4UARSR0cNJ6K+jK
+	 v0mpLuTzw7eRQ==
+Message-ID: <sashiko-outbox-265224@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] pwm: adp5585: Clamp on/off counters to the 16
+ bit register range
+Reply-To: sashiko-reviews@lists.linux.dev
+To: shao.mingyin@zte.com.cn, linux-pwm@vger.kernel.org
+Cc: linux-gpio@vger.kernel.org
+In-Reply-To: <20261212161902018XXrcJyH1qdPnOABF3LXkb@zte.com.cn>
+References: <202612121618573235BlUtLoTVRlI-1A9g_Rlx@zte.com.cn>
+ <20261212161902018XXrcJyH1qdPnOABF3LXkb@zte.com.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -72,65 +60,63 @@ List-Subscribe: <mailto:linux-pwm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <ukleinek@kernel.org>, <linux-pwm@vger.kernel.org>
-Cc: <laurent.pinchart@ideasonboard.com>, <heiko@sntech.de>,
-        <benjamin.larsson@genexis.eu>, <nuno.sa@analog.com>,
-        <linux-kernel@vger.kernel.org>, <linux-gpio@vger.kernel.org>,
-        <linux-arm-kernel@lists.infradead.org>,
-        <linux-rockchip@lists.infradead.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyIDMvM10gcHdtOiByb2NrY2hpcDogRml4IHBjbGsgbGVhayBpbiBnZXRfc3RhdGUgZXJyb3IgcGF0aA==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BC8J2tp066351
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Sat, 12 Dec 2026 16:19:12 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1D0380.000/4jmfVS0yxhz8Xrnw
+MIME-Version: 1.0
+Date: Sat, 12 Dec 2026 08:34:17 +0000
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pwm: adp5585: pwm_adp5585_apply() clamping violates PWM
+  period rounding
+--
 
-rockchip_pwm_get_state() enables pc->pclk and then pc->clk.  If
-clk_enable(pc->clk) fails the function returns immediately, leaving
-pc->pclk enabled.  The clock therefore stays on after a failed readback,
-and its enable count grows with every retry; unbinding the driver then
-hits "Unpreparing enabled" in the clock core.
+commit 2eee412d404ba8659d9d42a00fa1124f8e587770
+Author: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Disable pc->pclk on the error path.
+pwm: adp5585: Clamp on/off counters to the 16 bit register range
 
-Fixes: 11be938ae003 ("pwm: rockchip: Enable clock before calling clk_get_rate()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
- drivers/pwm/pwm-rockchip.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This commit clamps the computed on and off counter values in
+pwm_adp5585_apply() to 0xffff before writing them to the 16-bit hardware
+registers with cpu_to_le16().
 
-diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
-index 050ca8aad0ca..17cf1e28a3c8 100644
---- a/drivers/pwm/pwm-rockchip.c
-+++ b/drivers/pwm/pwm-rockchip.c
-@@ -76,7 +76,7 @@ static int rockchip_pwm_get_state(struct pwm_chip *chip,
- 
- 	ret = clk_enable(pc->clk);
- 	if (ret)
--		return ret;
-+		goto err_clk;
- 
- 	clk_rate = clk_get_rate(pc->clk);
- 
-@@ -100,6 +100,10 @@ static int rockchip_pwm_get_state(struct pwm_chip *chip,
- 	clk_disable(pc->pclk);
- 
- 	return 0;
-+
-+err_clk:
-+	clk_disable(pc->pclk);
-+	return ret;
- }
- 
- static void rockchip_pwm_config(struct pwm_chip *chip, struct pwm_device *pwm,
--- 
-2.43.0
+> diff --git a/drivers/pwm/pwm-adp5585.c b/drivers/pwm/pwm-adp5585.c
+> index 9a1dbba75bc14..da83fcd35e1d7 100644
+> --- a/drivers/pwm/pwm-adp5585.c
+> +++ b/drivers/pwm/pwm-adp5585.c
+> @@ -96,6 +96,13 @@ static int pwm_adp5585_apply(struct pwm_chip *chip,
+>  	on =3D div_u64(duty_cycle, NSEC_PER_SEC / ADP5585_PWM_OSC_FREQ_HZ);
+>  	off =3D div_u64(period, NSEC_PER_SEC / ADP5585_PWM_OSC_FREQ_HZ) - on;
+> =20
+> +	/*
+> +	 * The on/off registers are 16 bits wide, clamp the counter values so
+> +	 * that cpu_to_le16() below can't silently truncate them.
+> +	 */
+> +	on =3D min_t(u32, on, 0xffff);
+> +	off =3D min_t(u32, off, 0xffff);
+
+[Severity: Medium]
+Does clamping on and off independently here violate the PWM period-first
+rounding contract when period exceeds 65,535,000 ns?
+
+ADP5585_PWM_MAX_PERIOD_NS allows periods up to 2 * 0xffff ticks, while
+pwm_adp5585_get_state() reports period as (on + off) * 1000 ns.  With
+period =3D 100,000,000 ns and duty_cycle =3D 90,000,000 ns, off is computed
+before clamping on, programming 75,535,000 ns instead of 100,000,000 ns.
+
+Clamping off for small duty cycles (such as 10,000,000 ns in a 100,000,000 =
+ns
+period) likewise shortens the period to 75,535,000 ns and raises the duty
+ratio.  Under CONFIG_PWM_DEBUG, transitioning from a 50,000,000 /
+100,000,000 ns state to either case triggers dev_warn() in pwm_apply_debug(=
+).
+
+Capping ADP5585_PWM_MAX_PERIOD_NS to 0xffff ticks (65,535,000 ns) would
+ensure every duty cycle up to period is representable without violating
+PWM rounding rules.
+
+Also, the commit message only mentions on exceeding 0xffff for large duty
+cycles, whereas off also exceeds 0xffff for small duty cycles and shortens
+the period when clamped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/202612121618573235B=
+lUtLoTVRlI-1A9g_Rlx@zte.com.cn?part=3D2
