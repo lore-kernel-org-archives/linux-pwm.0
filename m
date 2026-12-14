@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237604;
-	b=Oh+4TcVQhAY5PiF0xFkilKjNl/L6GmoH3NbKjTr+nWHlahTtKl/yMc87Fjlubd990aXa
-	 +tp5j/lHoK2v5nKubZ+5sYCsGSBNh7kp1bAJTlxAcgXzkhrKcZOJPUqHXdADHxevNSvYK
-	 30rCNxLhAGINRMOfkxTziX+Ml2x+8S7xGDOQVTkNPt3kIZD4dm5h2opveZppu4mO0ScUT
-	 JxWYAzY5AU9PXIYqshI4WtdX+7yXjHO/hCyBkDzdBdqTHOndI0avMwEsVUdiOS9kLboO1
-	 X+pp+M77bjQmE0s5Ij9qnrxpJvbKbOPDzfNzwhyP6ob+fU7C0QPRkIbeFOyI2/jnwsw==
+	t=1797239271;
+	b=GCOOeqQwbrS6++dX/sjRbiMjMqrGhpp2j7tbvRrnnWcZAiem5mB6hTNj8Q+t26xozaFC
+	 qEhuBxeMYEgExn59CohacDc30wE6YIHrTZxwMN8Fg8+mfxIl480FGZ+U2QTuW+zFaHYw1
+	 /7xQ0cYnqZSSjJwcHDlhJ5gugT657zUbuK8VPPSbZGFFhHiEzQZiMr0Qakc8ja05al8RR
+	 AMRdOxM/ym82YMGk+NU93cs4lTvriB5tf4sDBjhwLJFi+QZszeIc5I/jWP05Ftm8Tel1o
+	 VIbLM1Kwd2HTVDG48evCUP6WDHoQ4Jreq6AZR8e0nQFdKqbAoieDk4HS/71uwTc0Xrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237604;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lg7ay6z8F4gjNq17QnsR3mJ1GkI9WWfIdj+cwg4R6hA=;
-	b=WK6fmoUYpcOm7uRIF6zBnXQRB5yWj0+PO5EAaQaScFDiFN7NlMp9SIK+P0iJank+Ozz0
-	 rFuyJV1aavuwd2N247WQISRtxdz97ANnDC4QooKrqcP6F3VWJd7qs5XpbXit9r2GJFCL/
-	 lHrc+YTngwcxGkWPE168QU7afmCaN7QPNeE86cLAR6tmD2KWZpoY1KlNYlCpBXYE50mTI
-	 9urNaH7rE7crcdezCnaY/7FsrO/EYQhz15tymuhEToQv5yaI2WsJkB5KUmB+qZqZ3tgLs
-	 aPYrNEHkNRc1V5vlbpNhKSOGCpUaqGpqqy523NmpGAkJvbsCyfMbdu3mU8AsEE/3hvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1x5R13adlIFWUJDyICapeMqdbmTQOUv/rQk1oz5/xf0=;
+	b=qRtRx/EOHJRZkrkSKjIkjiO5iV6H7PQJOQ/ZMgZoTAXToWrIbOKcJPmdqQdJ204Yhrx3
+	 qui+4/+T3YobRjJCWpLagbbnFoDpAkt26gS1sPAk8KVeuo47etWtPkMbgJ8aNObbdLdTq
+	 Nc5HAyIYYMAzrFKevU+Uh/ZdcwvdTdUu8UF0/nXgTS44nZUFEev25JWHRxfJ2uVXVSrCY
+	 QNLIROTHokNg9MrnypsIlHYrIw1uLArnetrxpGbHvMUFFkXBnswssqCstBN/v7R73cZHS
+	 ZhKWQFziPuST6kj41lOR2o+Psj3jLuiKVjsLGfdqUYhIJZF8Cp7HMidtx5mBf8nhzDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aIX6A/XR";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4gdckyB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93F5606A31D
-	for <linux-pwm@vger.kernel.org>; Mon, 14 Dec 2026 08:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDDA606A33F;
+	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIX6A/XR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 836991F01563;
-	Mon, 14 Dec 2026 08:40:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4gdckyB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7AC1F01567;
+	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237604;
-	bh=lg7ay6z8F4gjNq17QnsR3mJ1GkI9WWfIdj+cwg4R6hA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=aIX6A/XRbrB3y2DUl2RWpJFQfR/5HNJ4OBuMrwN4oEbPCeFaM/WkEPgMi+aFsPAPX
-	 dMFEDRtzhIHsDAjNMLxXMGwn/4sX6B2TTokguveTErn15HeGuDPOsOo0P2k+K+ubGt
-	 kroco2JqCeOxI2fS0zUKpQBB/wGoEzAezmS+QiUyPqUvy6ZReedRcCPLCTfReKEC9M
-	 iuVvyQbT0gzI2ICVFXCXEmoZUKYSy6dvNxnBGAPXyjlA3zkxSEB8igRV25EAn/fvKQ
-	 J88JEV6GS4W51twsXnJcSrcPN9JpeJEsm3GL3X3ASrgAPQ19z1qrLYbMpVLLLNXZDo
-	 es8FC2JKDixfg==
-Message-ID: <sashiko-outbox-268134@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1797239271;
+	bh=1x5R13adlIFWUJDyICapeMqdbmTQOUv/rQk1oz5/xf0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a4gdckyBdvhOl4ROrmGNuBfnGpCiyVsW409C4Mx+v5TYg1P8IKPjizVWL4UXAQWTF
+	 HJJDmXIok0gB/hRE5Q7eTmVLVuq1sHt6oc1oWHAdog6F5VjJwuLFVo5ResqEpfjjWQ
+	 1d53Z4TnWsxMXX4YZN4IcyjZ1DGoea+jKywKG3pBN3JkSBg9GYWkjdR3jafSCFhv0f
+	 tcCLZ+QXZ9jhbG/JvYay0Gt339t6+NDwd3XzJNZGZ7tTDlbXXQ/jArAmj49yX0n8TM
+	 qQUro4jbWImRWKG6FyuTBQ9357peQQitzjNkqsubcdRxL0SzzV6JFzvfDBczlfiSCX
+	 +6Aln0lyPIAtg==
+Date: Mon, 14 Dec 2026 10:07:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
 Subject: Re: [PATCH] pwm: sti: mask the capture interrupt before requesting
  the IRQ
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-pwm@vger.kernel.org
-In-Reply-To: <20261214082912.2497222-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-glaring-worthy-dove-ba88bd@quoll>
 References: <20261214082912.2497222-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -59,74 +57,60 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:40:04 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214082912.2497222-1-yuanfuxie@stu.pku.edu.cn>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pwm: sti: access MMIO registers without enabling clocks in
-  sti_pwm_probe()
-- [Medium] pwm: sti: incomplete IRQ masking and capture quiescing in
-  sti_pwm_probe()
---
 
-commit ab86c00b3e75aa2a96a40307c5ff3d1a51eda676
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+On Mon, 14 Dec 2026 16:29:12 +0800, Yuanfu Xie wrote:
+> sti_pwm_probe() requests the capture interrupt before it initializes
+> pc->dev, probe_regmap and pc->ddata, and it never masks pending capture
+> status.  An interrupt that is already asserted when the line starts runs
+> sti_pwm_interrupt() against a NULL pwm_cpt_int_stat or ddata, in hard
+> IRQ context.  Mask STI_INT_EN, acknowledge PWM_INT_ACK and complete the
+> initialization before requesting the IRQ.
+> 
+> Fixes: 25eb53809674 ("pwm: sti: Add support for PWM capture interrupts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> 
+> Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
+> W=1, before and after the change: no new warnings.  The patch applies
+> cleanly to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.
+> No runtime test was possible.
+> 
+>  drivers/pwm/pwm-sti.c | 21 ++++++++++++---------
+>  1 file changed, 12 insertions(+), 9 deletions(-)
+> 
 
-pwm: sti: mask the capture interrupt before requesting the IRQ
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-This commit moves IRQ acquisition in sti_pwm_probe() after regmap and captu=
-re
-data initialization, and masks and acknowledges capture interrupts before
-requesting the IRQ.
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-> diff --git a/drivers/pwm/pwm-sti.c b/drivers/pwm/pwm-sti.c
-> index c1beacb26b4d8..3c1fc03ab44e5 100644
-> --- a/drivers/pwm/pwm-sti.c
-> +++ b/drivers/pwm/pwm-sti.c
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-[ ... ]
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
 
-> @@ -614,6 +605,18 @@ static int sti_pwm_probe(struct platform_device *pde=
-v)
->  		}
->  	}
-> =20
-> +	regmap_field_write(pc->pwm_cpt_int_en, 0);
-> +	regmap_write(pc->regmap, PWM_INT_ACK, PWM_INT_ACK_MASK);
+Best regards,
+Krzysztof
 
-[Severity: Medium]
-Can these register accesses run while the PWM and capture clocks are still
-disabled?
 
-sti_pwm_probe() obtains pc->pwm_clk and pc->cpt_clk with
-devm_clk_get_prepared(), and pc->regmap uses devm_regmap_init_mmio() without
-clock management.  Elsewhere in the driver, such as sti_pwm_config(), regis=
-ter
-writes are bracketed with clk_enable() and clk_disable() on both clocks.
 
-On gateable clocks, touching MMIO registers without enabling the clocks can
-cause a bus abort or hang during probe, or silently drop the writes and lea=
-ve
-interrupts unmasked.  Bracketing these writes with clk_enable() and
-clk_disable() on pc->pwm_clk and pc->cpt_clk would avoid that.
 
-[Severity: Medium]
-Does clearing pc->pwm_cpt_int_en mask all interrupt sources in STI_INT_EN?
-
-pc->pwm_cpt_int_en is REG_FIELD(STI_INT_EN, 1, 4), so regmap_field_write()
-leaves bit 0 and bits 5..8 unmasked even though PWM_INT_ACK_MASK covers bits
-0..8 and the commit message says it masks STI_INT_EN.
-
-If a bootloader or kexec left those bits enabled, a level-triggered interru=
-pt
-will fire on devm_request_irq() and sti_pwm_interrupt() will return IRQ_NONE
-repeatedly until the IRQ core disables the line.
-
-In addition, pc->pwm_cpt_en and PWM_CPT_EDGE are left active, so an ongoing
-capture can re-latch STI_INT_STA between PWM_INT_ACK and devm_request_irq().
-Disabling capture and writing 0 to STI_INT_EN with regmap_write() before
-acknowledging PWM_INT_ACK would quiesce the hardware.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082912.2497=
-222-1-yuanfuxie@stu.pku.edu.cn?part=3D1
