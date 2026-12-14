@@ -1,55 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148509;
-	b=FPLC45GMqMTt5fbY7403sGuJKvv0vJ2RHWET925g8IxOP3LewdcIGFcrqMLMfE6B+043
-	 hPY1E27Rx3Gmu8cwVUwdBiwHYYPxs3OKtZyPBeLf27iobOmRRNscTivQ2f/o6+/DQ2KZ1
-	 1+aWcHHkGSGN0cvMC5jx/cNpSfezMakFI27LT0O1IHEwviLIbTAlAjoft9jaCVOPNkBvb
-	 u5SczuGqHSe7i/nfOktzQPpTc3mB2OWy1B0wSSxKacuTjUnJq+T9X5YdefdhFT6CkRTQi
-	 SNKX2OFW/soB9JcD7XnrRiwelG1HGVA7GX0TEfVwQx1nF39tCFBI0pNg0sPaPSGbSCQ==
+	t=1797236957;
+	b=wID6I5WsIUMFDxQlGCwJSRTtTzNsy4xOFeukWmAv2th/pXT16GK7BPteleH3qH1PMc4n
+	 n9CrKkfueKnbPJwXzSx59C7ndj1vYwsV8PZ7fwHU27uBs9tROW9EynewrP2jJLNqFNGSk
+	 28Kkfsx3HfDGBWBTonQqxGBpCe6IOYQh6qU7az/Rc1Kc429d/eDALi33B9cAJ7bRa/oAE
+	 o/WwgM23O1HuYf86BWcXliYX9QKj2svRfFqSd8/pJAgaiOQK+wfxLr/+XuPkASBSujNUJ
+	 EYlY764f1wi1Gk8GJJiFME19SJrEvQi7z8WKKoCJO+qMZw4yFFvjjbssYP1fdpBI6hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148509;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=y1eNJzmgNEtfQ+6Nb6z+LDPKHrWvI6Y8EZran8d2+ro=;
-	b=Zy+EAHWvxCegHFov40dMou6eMdBGy3ZlUmHpLuqiBuh4KV51VmNppHTKSsFeTHR/Ilmy
-	 5h74+nRuxhPkMVOYev4ui1azcTWYveFIw4EH73psMM+XjTMlHEJB7PVS7Awyy18c8Evy7
-	 iQEjjwTZ+n2ValccrYdx5mp5xAPe4k3jsVXunKDnxauDCkFfatqLx+jdewa5ySm5BPB7r
-	 wyiw1RecgbxtZVx8ujBBLQjUx0iGng/Ieen1Vo9zf/p6IAZs1+20RTPOAtX6/L7TW2csM
-	 1uhrOr0BT/UtFmrEM4Jk8w1BRmRPf7CFyuzVcwftXsQo3p+PiU4ePD+iHRJBXsrgf8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236957;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=rLDYe0HpiFiWbWJ33WDb3aiVzsHin/NMpwBZoLrViZ0=;
+	b=3v5BYCaT4X9CnOqswFLkEIoR9JrM1Hq4sZOVkcMZZ4Zjp6OEf2KYk8Hy+12sVJNPwaR+
+	 hlMyQaE5alK7J20cWer9QpOSixpN0iPESA008MmPLFNLAg7Rw5t8th0X5NKghlPFFdx5k
+	 POuJR89XtQlp1brwAosi5txe6UrNxdcepHqAtmVO1Dc72a12Rs89tP2eTCF8ZWMl7bfjc
+	 tkLuQZCM+jFsIrAkpNHJWvTQ4NeYPhD3MD38CRY2gWQU/jiqlcDDII1sR9wYQspNmatf1
+	 HjYx6krugXRVjnY2GXAplvtnFiXhIgaSxj82RkN7np2LLxoRpZJP+gB8EkvRidNrYiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ax6V6O+3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IlKN35gm;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB8E606A339
-	for <linux-pwm@vger.kernel.org>; Sun, 13 Dec 2026 07:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520F1606A31D;
+	Mon, 14 Dec 2026 08:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 520F1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ax6V6O+3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD1D1F01565;
-	Sun, 13 Dec 2026 07:55:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797148509;
-	bh=y1eNJzmgNEtfQ+6Nb6z+LDPKHrWvI6Y8EZran8d2+ro=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ax6V6O+3Hkcb2iH3fP6+tAhOtdr242AiwZ3/Vb+KMzYbUxqDDHoJw+bCPP5SXrAFo
-	 fJcERjwP8/xqGkfV44g/NbJUIv+2xibjO5VjmBQYiV8fjYfS8cMapADb/XZLjlstWs
-	 SDvoErWxgvU/O9I4egK0RR/QWWAJJTyvoLf43LkMx4k5LF6kEMgt5t6+tvA5qkioHl
-	 NBEoeS7JNZ5hCIZ0/jfO135flvPhhElkMNCaxedsVC50djEJYSaikczm97GuR3swM9
-	 ldkpjFQPYHhNh69Yz0iNx8f3ucE5nTr8BI50P1i2UUhBiAIQa0xDzYoTYdASbscZIy
-	 q8zi/SboCxddQ==
-Message-ID: <sashiko-outbox-266397@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] pwm: mxs: Disable clock on invalid period divider
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yi Lu" <cod2643377464@163.com>
-Cc: linux-pwm@vger.kernel.org
-In-Reply-To: <20261213074652.408-1-cod2643377464@163.com>
-References: <20261213074652.408-1-cod2643377464@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IlKN35gm
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3844c2;
+	Mon, 14 Dec 2026 16:29:13 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	linux-pwm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] pwm: sti: mask the capture interrupt before requesting the IRQ
+Date: Mon, 14 Dec 2026 16:29:12 +0800
+Message-ID: <20261214082912.2497222-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -59,36 +54,77 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 07:55:08 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa273ab90e003a1kunm50fce51c19023f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHU9PVkxIS0NPTR5JTxlCTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=IlKN35gm08N+ozWBs5CvDfPbkuT4XzyBexGVKMz7rWos4s854KwmzGVZ/vkuOGhh0BHyW/xZFwllUrc5M7pkjaj5ohCLzb68Ps80405/dZ7l4Z5I7rGHb+kZ5vdgvS2XuHGKwuIMwNRMAzvqgZkpNslDczAGRRtZpr5zFDbVhds=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=rLDYe0HpiFiWbWJ33WDb3aiVzsHin/NMpwBZoLrViZ0=;
+	h=date:mime-version:subject:message-id:from;
 
-> From: Yi Lu <amatri@whu.edu.cn>
->=20
-> When a PWM channel is currently disabled, mxs_pwm_apply() calls
-> clk_prepare_enable(mxs->clk) so that it can query the clock rate and
-> program the hardware registers.
->=20
-> If the requested state->period is too large for the maximum divider
-> (PERIOD_CDIV_MAX), reachable for example via the PWM sysfs interface,
-> the divider search loop returns -EINVAL without disabling mxs->clk,
-> leaking a clock enable reference on every failed call.
->=20
-> Track whether mxs_pwm_apply() enabled the clock and call
-> clk_disable_unprepare(mxs->clk) before returning -EINVAL, while leaving
-> the clock running if the PWM channel was already enabled prior to the
-> call.
->=20
-> Found by static analysis and compile-tested with CONFIG_COMPILE_TEST=3Dy,
-> CONFIG_OF=3Dy, CONFIG_PWM=3Dy, and CONFIG_PWM_MXS=3Dm.
->=20
-> Fixes: bf29c2ff82fd ("pwm: mxs: Implement ->apply()")
-> Cc: stable@vger.kernel.org
-> Reported-by: Jing Chen <chenjing@whu.edu.cn>
-> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+sti_pwm_probe() requests the capture interrupt before it initializes
+pc->dev, probe_regmap and pc->ddata, and it never masks pending capture
+status.  An interrupt that is already asserted when the line starts runs
+sti_pwm_interrupt() against a NULL pwm_cpt_int_stat or ddata, in hard
+IRQ context.  Mask STI_INT_EN, acknowledge PWM_INT_ACK and complete the
+initialization before requesting the IRQ.
 
-Sashiko has reviewed this patch and found no issues.
+Fixes: 25eb53809674 ("pwm: sti: Add support for PWM capture interrupts")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213074652.408-=
-1-cod2643377464@163.com?part=3D1
+Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
+W=1, before and after the change: no new warnings.  The patch applies
+cleanly to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.
+No runtime test was possible.
+
+ drivers/pwm/pwm-sti.c | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/pwm/pwm-sti.c b/drivers/pwm/pwm-sti.c
+index c1beacb..3c1fc03 100644
+--- a/drivers/pwm/pwm-sti.c
++++ b/drivers/pwm/pwm-sti.c
+@@ -564,15 +564,6 @@ static int sti_pwm_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(pc->regmap),
+ 				     "Failed to initialize regmap\n");
+ 
+-	irq = platform_get_irq(pdev, 0);
+-	if (irq < 0)
+-		return irq;
+-
+-	ret = devm_request_irq(&pdev->dev, irq, sti_pwm_interrupt, 0,
+-			       pdev->name, pc);
+-	if (ret < 0)
+-		dev_err_probe(&pdev->dev, ret, "Failed to request IRQ\n");
+-
+ 	/*
+ 	 * Setup PWM data with default values: some values could be replaced
+ 	 * with specific ones provided from Device Tree.
+@@ -614,6 +605,18 @@ static int sti_pwm_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
++	regmap_field_write(pc->pwm_cpt_int_en, 0);
++	regmap_write(pc->regmap, PWM_INT_ACK, PWM_INT_ACK_MASK);
++
++	irq = platform_get_irq(pdev, 0);
++	if (irq < 0)
++		return irq;
++
++	ret = devm_request_irq(&pdev->dev, irq, sti_pwm_interrupt, 0,
++			       pdev->name, pc);
++	if (ret < 0)
++		dev_err_probe(&pdev->dev, ret, "Failed to request IRQ\n");
++
+ 	chip->ops = &sti_pwm_ops;
+ 
+ 	ret = devm_pwmchip_add(dev, chip);
+-- 
+2.43.0
+
