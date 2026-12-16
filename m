@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429135;
-	b=2qaiTKrxSqNME9vcjKUeK/1mLTb9p15jtCxK51DrVnpQd9h/5uf7b8Wm2/q/Sh5aFItD
-	 +rvF83aEBptNsit74JquzfaTawSWtCdlNxnHfgDo1TbaDrk51bkvhwHy9ZbyGRjTWIy22
-	 cg4nk5Keo2qO/fY0LSGAwPRKRBXRbx8WXCkR5jPRXRIgmN85zr7U8i5upLxwk9ET9h475
-	 gLzg0gDPJDa43SfhJ8CHGxOUKU33jnT9Utu3pXWipMRl2EJP4qwc7WqCBk/4PojNYBtan
-	 uZRH5L6DorGrNzRWOhZ6rDJiiDPcLrhrQEsaMfYBDQObdzY+dvWKzo8vRdGX09dNoKQ==
+	t=1797429610;
+	b=pr1zMq72ImqbRitYVx6414OjFqOw0ebySe1FJBewSwNQFQe6D1y0CFFQ0CuBF11zGfLt
+	 uQwbKj6ii6/3rO3c8HBkK7UU30ptAbgwuhS0iHe/oq+v9oMwm4zwq+S2jW+g6otkBWQeY
+	 MT4xX+etXEUEwgmoZudno9ph8qWJwoCjW43Xcif7DbSCocTWSs+++xHEIhNOpnphVc+la
+	 m862XP/R6MlRf2guOq+dqn9f1chAVXgdCNmWMXQdfrPO2cfoHVTNjWhVtQ9yltXXNI9Zx
+	 zOTyLMbDczEZxHDAwl0ICbmky/C8jByCb8Px/9kMczcPzvcVeufLKRofBHVBzo2i0Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429135;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7miNUv1SjkdgwyWHjvccs0MhsiktyU3T1oLyYzCqeVo=;
-	b=4szV2Q3ywiv55Eg6mEJzqs3bHJ6xOovAcv6TeDsmqXWmQ1m3DmHF7iFpS72AxaRr+8YM
-	 f9v71FCn7hX+30eQiTtHI2LzdicRtC0PjptHdH1L4BbWv9oK5MXq2YeQOnWxFf2kVEELB
-	 mSpLwGg6eEPq8IGOMIepVE4gC9mneQmT81OtnG8Ff80KrPgJ3ZTrJy+Qg4j9eJauTk2pa
-	 9vo7hfIYshUKgGyuziIIxQApM0DoyL4sHPMny4oazuW7G04LjJ/CxvzUoJrVDEnoBahFH
-	 8hGNUH9RXkCWXSklRVMvsbts0tRX+ki6+kjcunqzjgZ2N6NKS86JQFx1wf8i6/sQQGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429610;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=waqhONb1BJX/RXQy2xhrgxNnqpXis0dowYV6TJDVClc=;
+	b=XyG3wfo8M8UZqhPRvKKWoPfqjFv3LAoQ3YXlLhci0BY8ZyfKJso9OFddhczq4UfF4h1i
+	 qipb2VzVM8dBotlFOEKcUlyJOxuRh9R5VSIU/COyaIvtcbWbsJ+kIMlYCxa3E6QcRCNmj
+	 xtCX1TNqYSrclNrd8MikdK93wgs0wi4Tz/DjMyq0dUhcH++VeT0CvW94yL+ocDy1SjRMt
+	 Q4j2m4zykWWse2hVVh/KLBu01EB9N6TI2hGbOI4abxm01PQQxCsjUXX33uo8KxbWAU0Fs
+	 SIPOO8js98rNueFjhFsBN69MWY3hlEh+GLuFmyp0PUEqeC+7n9IWyavvj55yLYIvElQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qqf4TbwJ;
-	arc=none smtp.remote-ip=79.135.106.102
-Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5RqyjXM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C5E606A329
-	for <linux-pwm@vger.kernel.org>; Wed, 16 Dec 2026 13:52:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0C5E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C235606A31D;
+	Wed, 16 Dec 2026 14:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Qqf4TbwJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797429125; x=1797688325;
-	bh=7miNUv1SjkdgwyWHjvccs0MhsiktyU3T1oLyYzCqeVo=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Qqf4TbwJAmPsK6E4vq/V4AHkLEzhEZJVuhjg1bWOJ9iCwzYYxjKcs7AGj/pPmn0RB
-	 7NgeKRlVtlNYcAZ5hUDalROe3tmcCP/xYfvhQPlDpxOGwpooV8nG66oFW9eo0jgE33
-	 +rWtVzg1y6AMmZ1/26Gcvv7ZEcTkPDiBWhAa5P95AwLg8SaRk1UPiEn7UH9i2+uqKV
-	 ffN83WF6pJOV2i5Eb5w4fu5RDzU6kdnfpbnKp7uEnxRieRWQAYLFBlGfrZG2lm5Xjk
-	 weJyRA5e7XZ0HyqqnLgamJkgb0ho9+kSHuqKtN505sp4vL/Rcwb0rMOiFTFQVUiuFN
-	 MqvpZ0DFp4/AQ==
-Date: Wed, 16 Dec 2026 13:51:58 +0000
-To: =?utf-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, "linux-pwm@vger.kernel.org" <linux-pwm@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, Thierry Reding <thierry.reding@gmail.com>
-Subject: [PATCH] pwm: imx27: Disable clocks if PWM registration fails
-Message-ID: <N7vSC00efTO42cuCOxhJ8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInKmNwVN5g2zY98k=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 05e3843191f663515845bb65585c4b9354308ea7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5RqyjXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4C31F00936;
+	Wed, 16 Dec 2026 14:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429609;
+	bh=waqhONb1BJX/RXQy2xhrgxNnqpXis0dowYV6TJDVClc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=P5RqyjXMSEMkoKuI/Ni/8IGLID9rnlocTmfeKdijzeKv1HULgHljxb33lKX9oeJDo
+	 z46JVqGg0s3WffExm6DHts0l/VUTVUCchOswwomrp2I8CNo5KenZOmgtIoqQAHgh/8
+	 dfHtqSGc+QH/8NJRDh2qo7UyPXavtZ5VXAM1iAD22MbQ57LjrE8pN81MGl3BlIWS3L
+	 raqZ1RSzOezNeSDOORXak/RQ8Y+U9mXCJ0zXqGZ5XODw5EYoVK08poe3puHQBKYs91
+	 8K2TRj8FRXTPeaDJ4EmxyedEnAUOlw4j3B/uZ2epPyAcbqaNRd/w9GywIn/fiTevsi
+	 iezAyjegemB9A==
+Message-ID: <sashiko-outbox-273136@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] pwm: imx27: Disable clocks if PWM registration fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minwoo Choi" <binast.c@proton.me>
+Cc: =?utf-8?b?bGludXgtcHdtQHZnZXIua2VybmVsLm9yZw==?= <linux-pwm@vger.kernel.org>,
+ =?utf-8?b?aW14QGxpc3RzLmxpbnV4LmRldg==?= <imx@lists.linux.dev>, Frank.Li@kernel.org
+In-Reply-To: <N7vSC00efTO42cuCOxhJ8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInKmNwVN5g2zY98k=@proton.me>
+References: <N7vSC00efTO42cuCOxhJ8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInKmNwVN5g2zY98k=@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -61,54 +60,72 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 14:00:09 +0000
 
-When firmware left a PWM running, pwm_imx27_probe() keeps its clocks
-prepared and enabled. If devm_pwmchip_add() then fails, the probe
-returns without balancing those clock references. For a disabled PWM,
-the clocks were already released before registration.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pwm: imx27: stale pwmcr check on probe failure causes clock
+  imbalance
+--
 
-Disable and unprepare the clocks on registration failure only when the
-PWM enable bit caused the probe to keep them on.
+commit 579f21c34824c0504c797cdb31a6f36b8db3d901
+Author: Minwoo Choi <binast.c@proton.me>
 
-An x86_64 QEMU KUnit test forced registration failure with the enable
-bit set. The test clock prepare count remained one before this change
-and returned to zero after it.
+pwm: imx27: Disable clocks if PWM registration fails
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+This commit checks the return value of devm_pwmchip_add() in
+pwm_imx27_probe() and disables and unprepares the clocks on failure when
+the PWM enable bit was set at probe time.
 
-Fixes: 2cb5cd90f4cd ("pwm: imx27: Ensure clocks being on iff the PWM is on"=
-)
+> diff --git a/drivers/pwm/pwm-imx27.c b/drivers/pwm/pwm-imx27.c
+> index 7c1ad15008d28..9364f03188ee4 100644
+> --- a/drivers/pwm/pwm-imx27.c
+> +++ b/drivers/pwm/pwm-imx27.c
+> @@ -421,7 +421,11 @@ static int pwm_imx27_probe(struct platform_device *p=
+dev)
+>  	if (!(pwmcr & MX3_PWMCR_EN))
+>  		clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
+> =20
+> -	return devm_pwmchip_add(&pdev->dev, chip);
+> +	ret =3D devm_pwmchip_add(&pdev->dev, chip);
+> +	if (ret && (pwmcr & MX3_PWMCR_EN))
+> +		clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- drivers/pwm/pwm-imx27.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+[Severity: Medium]
+Can testing the stale pwmcr value here underflow the clock reference counts
+when devm_pwmchip_add() fails?
 
-diff --git a/drivers/pwm/pwm-imx27.c b/drivers/pwm/pwm-imx27.c
-index 7c1ad15008d283d1e7c6d8d58489910833603301..9364f03188ee4f9d5221a3f516f=
-7b01f819b1f36 100644
---- a/drivers/pwm/pwm-imx27.c
-+++ b/drivers/pwm/pwm-imx27.c
-@@ -421,7 +421,11 @@ static int pwm_imx27_probe(struct platform_device *pde=
-v)
- =09if (!(pwmcr & MX3_PWMCR_EN))
- =09=09clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
-=20
--=09return devm_pwmchip_add(&pdev->dev, chip);
-+=09ret =3D devm_pwmchip_add(&pdev->dev, chip);
-+=09if (ret && (pwmcr & MX3_PWMCR_EN))
-+=09=09clk_bulk_disable_unprepare(imx->clks_cnt, imx->clks);
-+
-+=09return ret;
- }
-=20
- static struct platform_driver imx_pwm_driver =3D {
+__devm_pwmchip_add() publishes the chip via __pwmchip_add() before calling
+devm_add_action_or_reset(), which allocates a devres entry with GFP_KERNEL.
+During that window, a concurrent consumer (such as sysfs or a deferred DT
+consumer) can request the PWM and disable it in pwm_imx27_apply():
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+CPU0                                    CPU1
+pwm_imx27_probe()
+  pwmcr =3D readl(...)  /* EN set */
+  devm_pwmchip_add()
+    __pwmchip_add()  /* chip live */
+                                        pwm_apply_might_sleep()
+                                          pwm_imx27_apply()
+                                            clk_bulk_disable_unprepare()
+    devm_add_action_or_reset()
+      __devm_add_action()  /* -ENOMEM */
+      pwmchip_remove()
+  if (ret && (pwmcr & MX3_PWMCR_EN))
+    clk_bulk_disable_unprepare()  <-- underflows clock counts
+
+The second clk_bulk_disable_unprepare() underflows the prepare and enable
+counts, triggering clk core warnings and potentially gating shared clocks.
+
+Conversely, if MX3_PWMCR_EN was initially clear and a consumer enables the
+PWM during that window, the stale check skips disabling the clocks and
+leaks the clock references.
+
+Tracking the live clock-held state in struct pwm_imx27_chip (updated in
+probe and pwm_imx27_apply()) and checking it on error would avoid relying
+on the pre-registration pwmcr snapshot.
+
 --=20
-2.54.0 (Apple Git-157)
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/N7vSC00efTO42cuCOxh=
+J8Org8kP55zLJW0d3uupwBeBp_mVIJ5Ag_geHxvUwcqnfEcyah_35h0j4REwR_0JbN_3bkAdInK=
+mNwVN5g2zY98k=3D@proton.me?part=3D1
