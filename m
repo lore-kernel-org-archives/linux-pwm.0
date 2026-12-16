@@ -1,54 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422562;
-	b=YTqbitXLy6vrEywFkNxXzEOk7SNz/jQdEU654jzlg9ZF1qDTqPRqFO4QVy/ZJFtBoP8G
-	 vrfrdTNsoF6OCry/BvQ+B+UsV7vmq/VRNwPkfS+iNJndgLeNlrX6Y0jN8OhNnkD9VkpuW
-	 cZdVYp8qHkE3WKCssFPRQIZwJqUwUQt/RNKdW6uDCvKObLex5BztPrk6uWwXbyB/m9FyA
-	 2JC42ITAXz2ncUoIi/m/BpbRa6+TjZFOVQWXgsRPqrLfWl93v8BOz3SLYIi0cYaefQMCU
-	 aiB3WoK/smbqqLpY8iVndYu55bWRtJT3Vt0xetLOlAd715Epme0dAoM5qKtKdmtI/BQ==
+	t=1797423000;
+	b=fv6sZBI9nIxHUzFrzkei5d9SKVMTQ0tKdNpx6dvgQOs8Aj/XaG53Nz2PMxWa5SvHQQYa
+	 LMrDrBgYHF0CE2QdV516QPxbp33Ma5/jwit0JQ2btDsVi9XDi7LxdkT6lIfCHVD4HB9Ep
+	 S5ji3PuY+Y8LISwl/msxt2lFiZxPlbN9Dm53A+1uCfd2fmRIzJEixvKZZiBNH4f38k06j
+	 4do9BqgvS9ttq5a7fGIzppxa0qfpiLzz34Zria/NAj+LSgwk4TkYXw50B1Vj6DUkb/lya
+	 DCHY9ow1I/C/huRYs0XKpWU7EolXyuhkTwxlZH9bNEMhW3LLwHraR8y/HJJ9nTnXm1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423000;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UG7qHwINWhdP+4gv4lbZ26xWl1hTOYFzJUSKBog7Ftk=;
-	b=y3OkObPzxGS6VdmIa4rcC3gjwJTYFp1SfTXv/mpH1EyYeanQvsmfNZ4oGfMdrbkYkUdy
-	 y9VN4tZ+raxQCGuztv1NKICr09VkjKo8rcK12yRnbr7/jhW5J4Orv8D/jK5qI2uxKYrPC
-	 bJe3XqkPXteFlhm0w7T1SVlXKDUmIs1oczyEG/fVfj5j5aSZEV7DIhQbOXFnt/vGnCLsa
-	 9DMd1hGHX+UO0E7nvCWfZ50+cxm2980qK+vmkBkhfLoC4rpgruEY2sYqYpj/87VtSVBun
-	 sf3N/oBM8ASsZrM/k0V65VLTyhCcqPQcG4hHS+AHDJZeQ7Y5c3LvTkKO97o+0efbR3Q==
+	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
+	b=I72yVfF9P0H+lCoubmb2qR+EMOvoK4HWlx8t8AdUx+fg9mwQpRjz02Nh6Jwwb7MgXtF5
+	 NC+1qDfrEdzSQDx6Pg3B/buRwz3TFq/Z6qCV9niP0oa2K81gFJJAeCSkIqj8kOH/3Z7VH
+	 e4nF/a98bkXR9nNVJ6t/xF73q807ga9FuQkpP5P1PQUi7UOQ6wo/2ugDD86iw13fj/3LK
+	 7i0CBKssSbrOeqmphiva1jogQAZK4b3q8DdHGQBKHD5SLIf71FpaVipZQ4ad4RzdyLnAS
+	 46NyzkNXW3E1M+HUCZFk+LDitaDlVwE+YS++CcIB4hvOjkhuDD4/rNb6/YvhZu0beQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDP9GkkQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B840E606A33E;
-	Wed, 16 Dec 2026 12:02:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD986606A322;
+	Wed, 16 Dec 2026 12:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDP9GkkQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB4BA1F01565;
-	Wed, 16 Dec 2026 12:02:41 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40F81F00936;
+	Wed, 16 Dec 2026 12:09:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797422562;
-	bh=UG7qHwINWhdP+4gv4lbZ26xWl1hTOYFzJUSKBog7Ftk=;
+	s=k20260515; t=1797423000;
+	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XDP9GkkQgH/7BTFHicv8WjtyqItzEobWWmgybrzzysawZx6wTwoXFaYlj7WbTxtpv
-	 9EQ8/mpcGLk8op4KsAoF3OObDbSuV8FXyrLtwbA3FUACvEg3YblnIN9fW/Ihz44cBG
-	 nj1W8fdVAtbym9aHxu6xjQZmZpFlBFlsxQbsXkGrRGrOIKH6wfF2qdQa0yJ6Nwv5TB
-	 6gvexXlGI5Bmoh6bFt5xuRNN0ktyFHmuNNczyial0aIrP49/lBoitj3lZWDu+5gzVZ
-	 vVgBk1Imfr4ncssZoc3nXBKicH1Z3RK56kgdI7CyvvBs4OuDN2pE685JP4i8MJvZDC
-	 krwC3w8ArH4CA==
-Date: Wed, 16 Dec 2026 13:02:40 +0100
+	b=IGZmUeM6UIETr5r4aN2GR+e9WOfBNEN3CdcMMhUeTNbe/yN+TR9I9wR6VY8brkjrf
+	 JzA4Xhb60S7sA4unDWf8tFq3nNXyEt8f7k5KSCZ9zZMZ+uROQiqoDb8EAtJqGhsh0Y
+	 4AVOUumtLLzXyPjZydxhHlg2y0M5ZM0FKo4rF4A42DQwD1cCUrfoSQ6L6iQ9/JD9XJ
+	 PeCUZvTmA4pux9ojCZsNNAdjqRgtQjtdI22w6jzzO18TK+ToZtWprxrHbvTQ/lhXRB
+	 BUx8EXNc+3CDSCH3PV9l1xLyVl5ivwJyMw9oArjQcvw5byO0ip+2dMw010+t5+Ap/R
+	 4BQUg0ciQV70g==
+Date: Wed, 16 Dec 2026 13:09:58 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
 To: Lee Jones <lee@kernel.org>
-Cc: Thierry Reding <thierry.reding@kernel.org>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, Andrew Davis <afd@ti.com>
-Subject: Re: [RESEND v2 4/5] pwm: tiehrpwm: Enable runtime PM before
- registering PWM chip
-Message-ID: <ayJ4FkY6oqOwBPBX@monoceros>
+Cc: linux-kernel@vger.kernel.org, 
+	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, Andrew Bresticker <abrestic@chromium.org>, 
+	Andrew Davis <afd@ti.com>, Ezequiel Garcia <ezequiel.garcia@imgtec.com>, 
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Grant Erickson <marathon96@gmail.com>, imx@lists.linux.dev, Joachim Eastwood <manabian@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-pwm@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
+	Naidu Tellapati <naidu.tellapati@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	NeilBrown <neil@brown.name>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Sai Masarapu <Sai.Masarapu@imgtec.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawn.guo@linaro.org>, 
+	Thierry Reding <thierry.reding@gmail.com>, Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>, 
+	Xiubo Li <Li.Xiubo@freescale.com>
+Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
+Message-ID: <ayJ_Nt2-GykWCyDI@monoceros>
 References: <20261210201114.3564859-1-lee@kernel.org>
- <20261210201114.3564859-5-lee@kernel.org>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -59,71 +67,47 @@ List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cjaox5splugy5yfs"
+	protocol="application/pgp-signature"; boundary="oczp32gs6itxbfzb"
 Content-Disposition: inline
-In-Reply-To: <20261210201114.3564859-5-lee@kernel.org>
+In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
 
 
---cjaox5splugy5yfs
+--oczp32gs6itxbfzb
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [RESEND v2 4/5] pwm: tiehrpwm: Enable runtime PM before
- registering PWM chip
+Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
 MIME-Version: 1.0
 
 Hello,
 
-[fixing email address for Thierry, drop two @ti.com ones that bounced in
-the past]
+On Thu, Dec 10, 2026 at 08:10:42PM +0000, Lee Jones wrote:
+> Lee Jones (5):
+>   pwm: mxs: Return early when disabling and fix error-path clock leak
+>   pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
+>   pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
+>   pwm: tiehrpwm: Enable runtime PM before registering PWM chip
+>   pwm: img: Unregister PWM chip before disabling runtime PM and clocks
 
-On Thu, Dec 10, 2026 at 08:10:46PM +0000, Lee Jones wrote:
-> ehrpwm_pwm_probe() calls pwmchip_add() before setting driver data and
+Applied patches #1-#4. #5 has feedback by Sashiko which (I think)
+contains a valid concern. As noted separately I dropped the stable tag
+on two of the patches, please disagree in reply to there if applicable.
 
-driver data isn't critical as it's only used in .remove(), .suspend()
-and .resume() which are not called before .probe() completes IIUC.
-
-> enabling runtime PM.  Because pwmchip_add() immediately exposes the PWM
-> channels to consumers while runtime PM is still disabled on the
-> initially RPM_SUSPENDED device, a consumer invoking ehrpwm_pwm_apply()
-> before pm_runtime_enable() runs causes guard(pm_runtime_active) to fail
-> with -EACCES without resuming the device and accesses unclocked MMIO
-> registers.
-
-Hitting the guard(pm_runtime_active) before pm_runtime_enable() results
-in a call to pm_runtime_get_sync(). Is that really an issue?
-
-> Set driver data and enable runtime PM before calling pwmchip_add(),
-> disable runtime PM on the error path, and disable runtime PM before
-> unpreparing tbclk in ehrpwm_pwm_remove() to match.
->=20
-> Fixes: 19891b20e7c2 ("pwm: pwm-tiehrpwm: PWM driver support for EHRPWM")
-> Closes: https://sashiko.dev/#/bug/linux-28b36a80-e4a9-4bb6-97bc-7ca028955=
-70a
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Andrew Davis <afd@ti.com>
-> Signed-off-by: Lee Jones <lee@kernel.org>
-
-I'm going to apply this patch without the stable tag.
-If I'm missing something (and someone calls that out), I will readd that
-later.
-
-Best regards
+Thanks
 Uwe
 
---cjaox5splugy5yfs
+--oczp32gs6itxbfzb
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsifd0ACgkQj4D7WH0S
-/k7s5ggAotGt8VteyfDi33WT7UsVdvni2993VUpdj/0bdsGbd1iWxeRzGPnbid9Q
-xdq4Ig09N+qeyGTQKwyju5uAa1Z/jCdMnRPgephf5h8B6tvisSDjJFoQYLZLtkAO
-UgfFYPNNTWGTbqWyRJaKr894mIZz3dy9w9urjqZB4DWvVNaq3gLqLthOicVSdSki
-LEzwDEX1B6hyP+CvwW/Cknf0Gou7uqfFR6UX1FJd66l4yIgHaTQHfHe9HB8SyCuM
-qb7JB4VOvIcJ3NgNgnNf1qnhSQn3C/1lSmDfKJJ9mR66fo52GovZwXMrHiCkt/V5
-yF3fLTfs5tdV8nokAgGIkItL9aE04w==
-=1KO4
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsif5MACgkQj4D7WH0S
+/k6LAQf+N+tOi+iV/bVr5d+Q3pdB83jxQNPCD4hfWt/ydzfCFfp4W6CIXGcmHxfR
+J12j1q90gMiWNZwAG+vdoFpbT0Ls05SBj9GWhPkszx72U8x4kPdibVHbSs9StSIw
+ltAILUJeE9Bf5U1ZWnEQSv83QLktdlwkSxLATRxwqzIlarYU0zxrIDuP/JoyL1EB
+2DOxyq3btWcFHu+nuFwW1HAR9AsgEypmOwcG0eEE9xq8HuiCfPP7jdBxNUjcmzNh
+5XkaL4yPbIE77E1TSz/iwxmxC8PR+1CulvCj8PgFIQNklcE6eYQkIJXZzByDGM0O
+5h/wRphiSGl+sXtQW0YGsTEoumCT4Q==
+=RwPJ
 -----END PGP SIGNATURE-----
 
---cjaox5splugy5yfs--
+--oczp32gs6itxbfzb--
