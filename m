@@ -1,62 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423000;
-	b=fv6sZBI9nIxHUzFrzkei5d9SKVMTQ0tKdNpx6dvgQOs8Aj/XaG53Nz2PMxWa5SvHQQYa
-	 LMrDrBgYHF0CE2QdV516QPxbp33Ma5/jwit0JQ2btDsVi9XDi7LxdkT6lIfCHVD4HB9Ep
-	 S5ji3PuY+Y8LISwl/msxt2lFiZxPlbN9Dm53A+1uCfd2fmRIzJEixvKZZiBNH4f38k06j
-	 4do9BqgvS9ttq5a7fGIzppxa0qfpiLzz34Zria/NAj+LSgwk4TkYXw50B1Vj6DUkb/lya
-	 DCHY9ow1I/C/huRYs0XKpWU7EolXyuhkTwxlZH9bNEMhW3LLwHraR8y/HJJ9nTnXm1A==
+	t=1797425299;
+	b=lBxS0VhnMt6pKTzgrAUKpI06YEvC8tCoVd0cxYVSH/NGJQKER1aM1ClnOzXWYFt4FUvG
+	 EbSYpj4aIgWdmcCfOAFeQmf8uEv/rEFpZiGe18139Cn2ITiX69a1veUmk5jIGmThoS0ZU
+	 ZOtCAWDm519JpB204qvEW6lFRMxcpuqLQ31Bv7eFDobULexrpgv8R+HD+X0NsSljy4K/G
+	 j+vlkVl8I/Hbc9kLvhOOuxvHM/L/IPYmjI0OOKAayAgwxX/kgDy5aDH1w7zpoVDVQfNII
+	 WMCSYlaPaDk0Mq+qx7uY/HagbopMuGuq/lEjBsPO22cRAoEvZWmpWNcaYJe8PFWAxlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423000;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
-	b=I72yVfF9P0H+lCoubmb2qR+EMOvoK4HWlx8t8AdUx+fg9mwQpRjz02Nh6Jwwb7MgXtF5
-	 NC+1qDfrEdzSQDx6Pg3B/buRwz3TFq/Z6qCV9niP0oa2K81gFJJAeCSkIqj8kOH/3Z7VH
-	 e4nF/a98bkXR9nNVJ6t/xF73q807ga9FuQkpP5P1PQUi7UOQ6wo/2ugDD86iw13fj/3LK
-	 7i0CBKssSbrOeqmphiva1jogQAZK4b3q8DdHGQBKHD5SLIf71FpaVipZQ4ad4RzdyLnAS
-	 46NyzkNXW3E1M+HUCZFk+LDitaDlVwE+YS++CcIB4hvOjkhuDD4/rNb6/YvhZu0beQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425299;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xKBM2KgGE6f4XyBKbEknfPSJ5/xkH7/nAL27Y7eZROI=;
+	b=C7wJSScMrSaSRmUtbDzdI6fhD1TyS2eqh8EPdrU7DWPJm7jDfPB5v0xrYg4WnFQvbfyW
+	 BmphjL6xrmrRPZTsoEleQMsPk7QYJh0oweUVvIZm6y0QTemxpEiZDwrFz5OjQ1I/Qyh7N
+	 fUzqxJ6OE6LYtrH+NuHYYyOOegYUxzmtkChKXyKecExU1AE5bsv2DKpxdqbJNdHRqZlF0
+	 i2SiprkDyWSyN1wOHEy/ONDfWwWlfuHin8fjnlT4ENQB7EU+fcn+Eix8XeBvt+Xd3BhYb
+	 FyObmjeeJJMY1HXxvq3GvBjmod7nUEu7YJHUB5kLPE+Pb0H0OJLnLEzzZLYRy2FijgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tJy9KcYN;
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD986606A322;
-	Wed, 16 Dec 2026 12:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A02606A329;
+	Wed, 16 Dec 2026 12:48:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A02606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40F81F00936;
-	Wed, 16 Dec 2026 12:09:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423000;
-	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IGZmUeM6UIETr5r4aN2GR+e9WOfBNEN3CdcMMhUeTNbe/yN+TR9I9wR6VY8brkjrf
-	 JzA4Xhb60S7sA4unDWf8tFq3nNXyEt8f7k5KSCZ9zZMZ+uROQiqoDb8EAtJqGhsh0Y
-	 4AVOUumtLLzXyPjZydxhHlg2y0M5ZM0FKo4rF4A42DQwD1cCUrfoSQ6L6iQ9/JD9XJ
-	 PeCUZvTmA4pux9ojCZsNNAdjqRgtQjtdI22w6jzzO18TK+ToZtWprxrHbvTQ/lhXRB
-	 BUx8EXNc+3CDSCH3PV9l1xLyVl5ivwJyMw9oArjQcvw5byO0ip+2dMw010+t5+Ap/R
-	 4BQUg0ciQV70g==
-Date: Wed, 16 Dec 2026 13:09:58 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
-	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, Andrew Bresticker <abrestic@chromium.org>, 
-	Andrew Davis <afd@ti.com>, Ezequiel Garcia <ezequiel.garcia@imgtec.com>, 
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Grant Erickson <marathon96@gmail.com>, imx@lists.linux.dev, Joachim Eastwood <manabian@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-pwm@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
-	Naidu Tellapati <naidu.tellapati@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	NeilBrown <neil@brown.name>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Sai Masarapu <Sai.Masarapu@imgtec.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawn.guo@linaro.org>, 
-	Thierry Reding <thierry.reding@gmail.com>, Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>, 
-	Xiubo Li <Li.Xiubo@freescale.com>
-Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
-Message-ID: <ayJ_Nt2-GykWCyDI@monoceros>
-References: <20261210201114.3564859-1-lee@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tJy9KcYN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797425287; bh=xKBM2KgGE6f4XyBKbEknfPSJ5/xkH7/nAL27Y7eZROI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=tJy9KcYNtNSFrM+XfQu0zSt/H8nBCnXyp/e9xvxzJjVh5CsBnXaYGrq2B5yYnZwXD
+	 ZfhGzBm7iQJH5FQovUw7SetkVdgyVIsy1nGLGkdm26tTzimUGaqv5ShWzpGO6/yi8V
+	 F+rIpbO8RpoVc1Lhz317Lw5+qNUcy3ql7vM0NhFs=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id BF992EC4; Wed, 16 Dec 2026 20:47:57 +0800
+X-QQ-mid: xmsmtpt1797425277tmynyl6jx
+Message-ID: <tencent_EBBAB7EA3A557808D5C3CBA1FDB56C9E460A@qq.com>
+X-QQ-XMAILINFO: N713tC6a8Mgm6cPxdhTa+gHXLybM9Qtoz+KSIdxlZwMzB6DZ4L0v3rDcVsmTSh
+	 xi4LR2QvAY4hjavevWGZ5eAqrt62pW64eie6dpbuX24J8tthGfqNTEQ5rTWdWppl5uCLT/G5JL06
+	 Avw5aPmLeSXbvJzJlOJc+ISX0r9WR7U16BprtTP1zUcDDAz49j9dO6Fcu12EjvDOcbq5eaG/StMx
+	 r3YapZkWYqweAwSRxdOv9mcS/7dhMKVhcp7GCEox4992BJ0hfoUDZJj3Wfx2D9Kf2s7dfYyP5/ma
+	 sLrfdUyPiHUctmPgcbZZF0AGSvgtJLROuHNzd+J/ImXcsXlLrJVKUxlY1bxwdEbSDTPKnpf7UiWk
+	 QxFelbZPWJjjG6a13j+AFGyPe/dgi5FsgX5wPDjNQEih/jiO9HochWJfbi4LelOtYhD0ImruB9Pf
+	 IWFiTAEKjI0hic/yU5BxkxD2WpkZCYtjX1x+upiGPZM95FgQciJRUF1rJkSiAZcwPNtugwnC3Eah
+	 dTPkUMmO/D5MMfz1IJ4llyPwgNSC2U1P3bcBhjI36OknuNVlz49nZuUa2j5joirFIYtyuugMpWbu
+	 eD3/Y4JRlSUWxfHDDQY+cg2cKygs8GDb5158OIrqoJ7z0cipmqh560JqAY6nkMEyw32YFki4uxOP
+	 Q5LaNtKDJL5p6ohIlj78PYjEuZnIl0FmlBGlP1QjexNnTkgahLa5B9a4x8dLfWcNBtMDeg6ji8PR
+	 v4R2AGJuVzwyWElu7zROmekxNRfGSmaxR/8LW7d/w6umUC/MtbEoqQddjWbPd7+FQPqSl/sMCT3G
+	 suEbGNHF3qDtr+vN9fl+QF+zgnumdKsYrLXKOjEqsrftH53+CEWcksvnrxLRUyAu0cfTQUoSgUWj
+	 e48a/+0wgXhY4SB5ThBixZV3uWHrSgFQuZE1yweQ4huKtwhDcc1YD5MvkOQJzQNnXHRdGw8h1z0y
+	 7J2VmlI5oqFKkc0IezuXPlJ01PV3IvzJtOE5Ty34h6fXVnKlFH8hBlYDQn7RVsGgM3iLCSZl9Ou3
+	 2S84t+DuU+/rfSblrBMbXqVyZYHRyUDxZ/vCgtSNG+cn03mPRMwmnH4VPn99M=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Jingyi Sun <1045704958@qq.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	bcm-kernel-feedback-list@broadcom.com,
+	linux-pwm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing prescale factor
+Date: Wed, 16 Dec 2026 20:47:56 +0800
+X-OQ-MSGID: <20261216124756.1110-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213041123.29782-1-1045704958@qq.com>
+References: <20261213041123.29782-1-1045704958@qq.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -66,48 +84,21 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="oczp32gs6itxbfzb"
-Content-Disposition: inline
-In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
+Content-Transfer-Encoding: 8bit
 
+Hi Uwe,
 
---oczp32gs6itxbfzb
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
-MIME-Version: 1.0
+Thanks for the review!
 
-Hello,
+To be completely transparent: this was found by a cross-architecture
+static analyzer we are developing for 32-bit vs 64-bit integer width
+issues, followed by manual code inspection. I don't have access to
+Broadcom iProc hardware to test larger changes to iproc_pwmc_apply().
 
-On Thu, Dec 10, 2026 at 08:10:42PM +0000, Lee Jones wrote:
-> Lee Jones (5):
->   pwm: mxs: Return early when disabling and fix error-path clock leak
->   pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
->   pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
->   pwm: tiehrpwm: Enable runtime PM before registering PWM chip
->   pwm: img: Unregister PWM chip before disabling runtime PM and clocks
+Given that, I agree it's safer not to touch the other overflow/refactor
+items without hardware to test. Please feel free to apply this minimal
+fix and track the remaining issues on your todo list.
 
-Applied patches #1-#4. #5 has feedback by Sashiko which (I think)
-contains a valid concern. As noted separately I dropped the stable tag
-on two of the patches, please disagree in reply to there if applicable.
+Best regards,
+Jingyi
 
-Thanks
-Uwe
-
---oczp32gs6itxbfzb
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsif5MACgkQj4D7WH0S
-/k6LAQf+N+tOi+iV/bVr5d+Q3pdB83jxQNPCD4hfWt/ydzfCFfp4W6CIXGcmHxfR
-J12j1q90gMiWNZwAG+vdoFpbT0Ls05SBj9GWhPkszx72U8x4kPdibVHbSs9StSIw
-ltAILUJeE9Bf5U1ZWnEQSv83QLktdlwkSxLATRxwqzIlarYU0zxrIDuP/JoyL1EB
-2DOxyq3btWcFHu+nuFwW1HAR9AsgEypmOwcG0eEE9xq8HuiCfPP7jdBxNUjcmzNh
-5XkaL4yPbIE77E1TSz/iwxmxC8PR+1CulvCj8PgFIQNklcE6eYQkIJXZzByDGM0O
-5h/wRphiSGl+sXtQW0YGsTEoumCT4Q==
-=RwPJ
------END PGP SIGNATURE-----
-
---oczp32gs6itxbfzb--
