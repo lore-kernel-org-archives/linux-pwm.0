@@ -1,56 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419488;
-	b=bwPA7bWQ79pPGwourMUEeOie5xAbfrH1nfQA6bBIcDYLBtzaFRT2l9oYYfIuBfbi08bF
-	 MMYFjqkXFVkl4aWBQIaZm9MgcLVznBS9ssb4MEXwlFQr/4Bi6jfzEUWFkeeOaNVA8j6kv
-	 uZ5oBWA7ItZQsOTWLC9BElbA0Xc2KLMV2aRbER3nZjRiXD4L5h1jXyb6G7KbXpIjy+ofs
-	 mQbVZ5P0wGDvp+ZFttRz37AokejCaqjlZ3LN05wlwh0P7MKo3bLc7I3P0tgwmrnJfkBYz
-	 l+bYglK/1ophVv9y5H5MJxvzKqVVSnK5wdHj7e/AldShQWp1mmT/OIffPPjE38JYepQ==
+	t=1797421794;
+	b=GwXRY9CY1+vdEImPYttByXB2LfT2g2CF5TxBvGLdYhxrq5ayvlRIli2Qv7RLWrI1riHB
+	 Zl1iaOWVgHBjXfpAUOlGKPCk6YFNTq5P/qqbkLvT+7NW74MuU0/FoS1zFU8kuivTbXzYc
+	 qeOfUizkS7K84fGMqySVB/664L4D12nhcQirmRsyqvSrxWZ+A1xjs7vsU2+gnC3rN5Vy0
+	 l8pKwQKWZwL0Q0iGQ2znbYc2upuGxHqDptXhilR64tkpcbrVJaYxWkB3vHrn836xpOO18
+	 zhTOrSNRYQvWLt+l9s9yx3Zd0t2xGslcsCFcyjYDT3yyLapxysUy5PpG/l692XstjnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419488;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mmpuLkZT1ORS0BfkUBPEWQLO5Ko9jmW8J7mfz0N/zDc=;
-	b=e+XrclNqBHsJbSvZ0qbhSgekG6vG26YZjlG+kjTDMlku9EO6WBlv9KM7VBL1iyfBWmaN
-	 6SZCcR99UzGM8edp6LNwVPreX4kYx5yRgI9X6RsfIxUFdY6sppS+kab4hnyuEz5r/BhGM
-	 YTo4FWEls/07sq50C5Z5/lF1pwOm0Y4N8Y/GfqzhasTsDHvc6lSfD6ieiwVNGEUk1z+Dx
-	 9+O+7ArnQvX2sBz8a5YXdh/nYtdkLqmSq6K1YXwUEfN+9Qthgegpom6rRJXXppVwvoGCt
-	 ekv5RuNu6VTpqcV0tvSzMOYuj7/59S7Vcb7pJcuDn4Dsp1NxP4tTUuw5OZHQqLg7Owg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421794;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GtviEPrPZ3h4S7vDumjovLbbCSfpp5HdhU3gRB8jjEY=;
+	b=dy1BKg3TSzEBO8WKnhBgRQiQE3RO+Jbuoef2yJ7dfRqhuOM5nivz6i+VleZ1ZoOBBshs
+	 Fgk/3YMkaFO4OojuN15K9Z1VrOhiYnvVay95tm7MupfYXQCHVDAgy1FIXuvFKUWfigMyJ
+	 t527p3hxsevFIePe2Lu+K6Eo1v2OorPkL71F+/inu+jRkNes68evGT32+vZYV6g/w78i+
+	 6NVNj9J/vbzmM4wZR0IcF9dSGwfXjnuFidYKInK/COxalUnAak32KRCHq/3xnD0OgB03r
+	 2mYtj34RXVEZc2VA+oxT1hZxlzhpdFkIlMODkpX4l2Uau2WtGAcer823DErUmU2nZjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLfM1OVN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+QybRa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41D5606A322;
-	Wed, 16 Dec 2026 11:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A1B606A31D;
+	Wed, 16 Dec 2026 11:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLfM1OVN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C8671F00936;
-	Wed, 16 Dec 2026 11:11:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+QybRa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C78E1F00936;
+	Wed, 16 Dec 2026 11:49:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797419488;
-	bh=mmpuLkZT1ORS0BfkUBPEWQLO5Ko9jmW8J7mfz0N/zDc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KLfM1OVNAYugIXGZ7uM3icvfM0eG5fq+Za4bJB52qX/dfn6BghnR+QfyTwQIxGGNV
-	 2BbqrCcUmqgAu/jTa2+reqgWnJ65fgdr5BPvbdi8HEnnXAIo66/EWDxkblpu1ciROE
-	 rOpPEoX2Lq0nGz8yTQe8lEXwCMvvWy+Yz0HWoo0tt3CmIZuWhWj8+N2wxozfSnM7Cm
-	 8aAcHhoueFBByVGqgnbPVukgiznsAGuUyk0Rg+fKMTmrUy/KBy60+VPSt4luXeC7PC
-	 zjEw86O53/8dviImRLm3lfewRQ08w/OE1oip8n2jK9coB4wt+ojALNuhkke2m741GG
-	 elKZftgp0RmXw==
-Date: Wed, 16 Dec 2026 12:11:26 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Ghennadi Procopciuc <Ghennadi.Procopciuc@nxp.com>, 
-	Daniel Lezcano <daniel.lezcano@linaro.org>, Xiubo Li <Li.Xiubo@freescale.com>, 
-	Thierry Reding <thierry.reding@gmail.com>, "shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, 
-	linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [RESEND v2 2/5] pwm: fsl-ftm: Enable ipg_clk around
- regcache_sync() during resume
-Message-ID: <ayJvgr6hgLYQgng3@monoceros>
-References: <20261210201114.3564859-1-lee@kernel.org>
- <20261210201114.3564859-3-lee@kernel.org>
+	s=k20260515; t=1797421793;
+	bh=GtviEPrPZ3h4S7vDumjovLbbCSfpp5HdhU3gRB8jjEY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UB+QybRa7XD1wXYqGUbFATqLR5CXGyRWgtKuuPqvpz49LPJLtxsus9rbQmcgCao/3
+	 pz51QATQVkLY9/u7Pd9+4GMY1uYV4+CpB3i3w1WBEWGZbegJizIMNaiGRXbDkYz/1s
+	 2n/Dh02YdwIiVVTkoFPs4rp54UdX9epYf6oHMWRRVygkRndAyeeu7GWjIWfFySwsox
+	 Cm9CFlKTVlyKR92uk+BSlPOZfebzf/BC1mt00N1A6SMUezyzmqBYmLzEFGMdZAaIGD
+	 cf8qWhggoMUKI1ItjkyIckPoU5ysvB4iGtqdGSNO88FEFdJiMdI1TXlgATbWX87vWl
+	 mySwnVbksZ3Fg==
+Message-ID: <sashiko-outbox-272934@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v24 1/5] rust: alloc: add `KBox::into_non_null`
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Lyude Paul" <lyude@redhat.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Christian Brauner" <brauner@kernel.org>, "Rafael
+ J. Wysocki" <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
+ Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
+ Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
+ Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
+ Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Pavel
+ Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Ira
+ Weiny" <iweiny@kernel.org>, "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>, "Johan
+ Hovold" <johan@kernel.org>, "Sumit Semwal" <sumit.semwal@linaro.org>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Dave
+ Jiang" <dave.jiang@intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Saeed
+ Mahameed" <saeedm@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Jonathan
+ Cameron" <jic23@kernel.org>, "Markus Probst" <markus.probst@posteo.de>
+Cc: "Philipp Stanner" <phasta@kernel.org>, "Oliver Mangold" <oliver.mangold@pm.me>,
+ =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@kernel.org>,
+ =?utf-8?b?QmVub8OudCBkdSBHYXJyZWF1?= <benoit@dugarreau.fr>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261215-unique-ref-v24-1-ceae387e3f20@kernel.org>
+References: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
+ <20261215-unique-ref-v24-1-ceae387e3f20@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -60,106 +86,47 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="hzsb4jxqefkg24e5"
-Content-Disposition: inline
-In-Reply-To: <20261210201114.3564859-3-lee@kernel.org>
+Date: Wed, 16 Dec 2026 11:49:50 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rust: alloc: unnecessary unsafe block in Box::into_non_null()
+--
 
---hzsb4jxqefkg24e5
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [RESEND v2 2/5] pwm: fsl-ftm: Enable ipg_clk around
- regcache_sync() during resume
-MIME-Version: 1.0
+commit ceb269cb7d7c098e974bfbe3aea34d762150fc54
+Author: Andreas Hindborg <a.hindborg@kernel.org>
 
-Hello,
+rust: alloc: add KBox::into_non_null
 
-[extended the audience to include Ghennadi Procopciuc and Daniel Lezcano
-who touched that driver last]
+This commit adds Box::into_non_null() to consume a Box<T, A> and return its
+inner pointer as a NonNull<T>.
 
-On Thu, Dec 10, 2026 at 08:10:44PM +0000, Lee Jones wrote:
-> On SoCs with a dedicated IP interface clock (ipg_clk), register accesses
-> require ipg_clk to be enabled in addition to the ftm_sys clock managed
-> by regmap_mmio.  In fsl_pwm_resume(), ipg_clk is only enabled inside the
-> channel loop for channels with PWMF_REQUESTED set, so if no channels are
-> currently requested, regcache_sync() writes to the hardware registers
-> while ipg_clk is disabled.
->=20
-> Enable ipg_clk around regcache_sync() in fsl_pwm_resume(), matching
-> fsl_pwm_init().
->=20
-> Fixes: 82a9c55a2bb0 ("pwm: fsl-ftm: Added a dedicated IP interface clock")
-> Closes: https://sashiko.dev/#/bug/linux-858851cf-55a9-4776-883c-69c05f396=
-1f2
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/pwm/pwm-fsl-ftm.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->=20
-> diff --git a/drivers/pwm/pwm-fsl-ftm.c b/drivers/pwm/pwm-fsl-ftm.c
-> index 35406b2e1925..a73cea34dd82 100644
-> --- a/drivers/pwm/pwm-fsl-ftm.c
-> +++ b/drivers/pwm/pwm-fsl-ftm.c
-> @@ -501,6 +501,7 @@ static int fsl_pwm_resume(struct device *dev)
->  {
->  	struct pwm_chip *chip =3D dev_get_drvdata(dev);
->  	struct fsl_pwm_chip *fpc =3D to_fsl_chip(chip);
-> +	int ret;
->  	int i;
-> =20
->  	for (i =3D 0; i < chip->npwm; i++) {
-> @@ -518,10 +519,21 @@ static int fsl_pwm_resume(struct device *dev)
->  		clk_prepare_enable(fpc->clk[FSL_PWM_CLK_CNTEN]);
->  	}
-> =20
-> +	/*
-> +	 * regmap_mmio only manages ftm_sys, whereas register accesses on SoCs
-> +	 * with a dedicated IP interface clock also require ipg_clk.  Enable
-> +	 * ipg_clk around regcache_sync() in case no channels are requested.
-> +	 */
-> +	ret =3D clk_prepare_enable(fpc->ipg_clk);
-> +	if (ret)
-> +		return ret;
+> diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
+> index 2c929eb1c3d65..7e8ce3b366739 100644
+> --- a/rust/kernel/alloc/kbox.rs
+> +++ b/rust/kernel/alloc/kbox.rs
+> @@ -211,6 +211,15 @@ pub fn leak<'a>(b: Self) -> &'a mut T {
+>          // which points to an initialized instance of `T`.
+>          unsafe { &mut *Box::into_raw(b) }
+>      }
 > +
->  	/* restore all registers from cache */
->  	regcache_cache_only(fpc->regmap, false);
->  	regcache_sync(fpc->regmap);
-> =20
-> +	clk_disable_unprepare(fpc->ipg_clk);
-> +
->  	return 0;
->  }
->  #endif
+> +    /// Consumes the `Box<T, A>` and returns a `NonNull<T>`.
+> +    ///
+> +    /// Like [`Self::into_raw`], but returns a `NonNull`.
+> +    #[inline]
+> +    pub fn into_non_null(b: Self) -> NonNull<T> {
+> +        // SAFETY: `Box::into_raw` returns a valid pointer.
+> +        unsafe { NonNull::new_unchecked(Self::into_raw(b)) }
+> +    }
 
-Given that the patch was developped on an AI claim and I assume
-"register accesses require ipg_clk to be enabled" wasn't checked against
-the reference manual or verified on a running machine if ipg_clk off can
-happen at all, I'd like to get some feedback from someone with the
-hardware to judge the urgency of this patch. Given that the fixed commit
-is from 2018 I consider dropping the stable tag.
+[Severity: Low]
+Does Box::into_non_null() need an unsafe block here?
 
-To still get the fix in, I'll apply without the stable tag, will readd
-it if feedback suggests it's relevant.
+Box<T, A> already stores its pointer as a NonNull<T> in field 0, which
+Box::into_raw() extracts in safe code via ManuallyDrop::new(b).0.as_ptr().
+Returning ManuallyDrop::new(b).0 directly avoids the round-trip through a
+raw pointer and drops the unsafe block.
 
-Thanks and best regards
-Uwe
-
---hzsb4jxqefkg24e5
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsicdsACgkQj4D7WH0S
-/k4vSgf/U0wDqOWqNu12nxJvKACOSZ5tTlrdsPWnTEAwGsF8BLQwvvxjpvmvUhDS
-Ezw03/2f8RcaHPUZWVhRZLjuu7MKT2o1tXqat8fpECH+EsAsZ6KoGXZxZXblcIaZ
-90G76HkQfLzAes+ea6j7lYUIQkQFbnNYQVubikuAsEqB2aKUXy1MGfihDH527nfu
-GcwWbbOTaXDH5UWspRMnj1Suh1KQajDUOhY5/CcEGwaWzHR+wNswS93TjGaMpfLj
-T3o2weFaeki6ZytfC/bBkdeVBPx43FHTD7VTmUSMP1xUQXiasXG2Oxt8m+Le2oEg
-cUk2m1LveJL+PY0hU9xuvnsD63avZg==
-=mzMO
------END PGP SIGNATURE-----
-
---hzsb4jxqefkg24e5--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-unique-ref=
+-v24-0-ceae387e3f20@kernel.org?part=3D1
