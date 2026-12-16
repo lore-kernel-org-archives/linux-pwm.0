@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417609;
-	b=w/WVufg7+8BYauRZfzIXxDOPVLZXH9xFWA+5VFLbQ3fIXqR3eoxjbKO0rfEaCOxfhV70
-	 DUizE+465dUGiyZU4WOiY5mW24A2ZsL9m7snJNQ0afMIvRHJgoqusv80ABo5M6ajs0T8T
-	 Mq8cUw8rxqz66RAHRax0YrhqA7mVvuiXJ40mPC1J9iZht5G0vr7QCMgFjK8U+T1xOlVnZ
-	 Fw/tLj+3EPulfMYR7ugXHWzH4lSX7ly2lsBRceM4C3lEYVpQ85g6+SG8eQq49UcUmr++u
-	 SAvi780jghjgo29ct/qXEm6hW9LYkdVciOfmgtqyIk9ECBtqetlpMuIA7RilO4byzZg==
+	t=1797419488;
+	b=bwPA7bWQ79pPGwourMUEeOie5xAbfrH1nfQA6bBIcDYLBtzaFRT2l9oYYfIuBfbi08bF
+	 MMYFjqkXFVkl4aWBQIaZm9MgcLVznBS9ssb4MEXwlFQr/4Bi6jfzEUWFkeeOaNVA8j6kv
+	 uZ5oBWA7ItZQsOTWLC9BElbA0Xc2KLMV2aRbER3nZjRiXD4L5h1jXyb6G7KbXpIjy+ofs
+	 mQbVZ5P0wGDvp+ZFttRz37AokejCaqjlZ3LN05wlwh0P7MKo3bLc7I3P0tgwmrnJfkBYz
+	 l+bYglK/1ophVv9y5H5MJxvzKqVVSnK5wdHj7e/AldShQWp1mmT/OIffPPjE38JYepQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419488;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p2Wv1glkBtSqhlSwLYJCP3szQmkJDoth5jMypPHHrmw=;
-	b=ulK2fM2JF3WtAjbACFpSEJ1p2z88m9UL9K2u+J6mDy+FzkB1dH4NOtXaWSNKmDQQigPK
-	 FeWB6uNSFPDP4GjUAutbJLQMskJvpIYHoMlLOplKGhb1bCJ9/YXZLFab9BuBPf1zyslZX
-	 PauDDIw4McNkVj6XOpDL8xc/qAytmnbX9HVElFrTsnIy6Qsmx7J9z1ZDDSONzGRXn7uSJ
-	 Cb8Wi2APzC757ROgdeF9oAfiT3htZVlPHWnXWmjhAkHfR4ae+dRjOUT15ZPKzEp2lFdaw
-	 UZheuZat0aDDSBROGHpSFFaePKzwPi6SOhTFCnbNcVG8bpC5p6K2TLw5FeS8lZ8QVxw==
+	bh=mmpuLkZT1ORS0BfkUBPEWQLO5Ko9jmW8J7mfz0N/zDc=;
+	b=e+XrclNqBHsJbSvZ0qbhSgekG6vG26YZjlG+kjTDMlku9EO6WBlv9KM7VBL1iyfBWmaN
+	 6SZCcR99UzGM8edp6LNwVPreX4kYx5yRgI9X6RsfIxUFdY6sppS+kab4hnyuEz5r/BhGM
+	 YTo4FWEls/07sq50C5Z5/lF1pwOm0Y4N8Y/GfqzhasTsDHvc6lSfD6ieiwVNGEUk1z+Dx
+	 9+O+7ArnQvX2sBz8a5YXdh/nYtdkLqmSq6K1YXwUEfN+9Qthgegpom6rRJXXppVwvoGCt
+	 ekv5RuNu6VTpqcV0tvSzMOYuj7/59S7Vcb7pJcuDn4Dsp1NxP4tTUuw5OZHQqLg7Owg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc0DkkMJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLfM1OVN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FBD60A2638;
-	Wed, 16 Dec 2026 10:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41D5606A322;
+	Wed, 16 Dec 2026 11:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc0DkkMJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FCA1F0157F;
-	Wed, 16 Dec 2026 10:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLfM1OVN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C8671F00936;
+	Wed, 16 Dec 2026 11:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417608;
-	bh=p2Wv1glkBtSqhlSwLYJCP3szQmkJDoth5jMypPHHrmw=;
+	s=k20260515; t=1797419488;
+	bh=mmpuLkZT1ORS0BfkUBPEWQLO5Ko9jmW8J7mfz0N/zDc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lc0DkkMJ7+a9hBptLQ/38V006/1CuI4D9K4v6wdEtABoD7yklyrws4cK/4b67L+Gf
-	 1KvSX/tVS8j/LMj1DPfBJifTSJVtgb04HQG+iFCOizpwdvG9DHeJ3tY0ZrW/4kzoi0
-	 V/7yUOfWTnCYUN2kEqVusDygK6zpNMvv9eEmX5aJLvKAJOGYUKIKB+i19syLbvW1TL
-	 qgWOPYrXu19AWIPcP6uKsFBaKjfhcbnAOz4KyH70/PO3Uzat9GLBZzJ5Oh0Sd53n0I
-	 DkrvgUckHmSxL4ECliOrM7i0sHvY2NL9wbIT0Jb4tMAOw5g0I6RIqJKEBHLurgHsgO
-	 Us7vWUIi+1ROg==
-Date: Wed, 16 Dec 2026 11:40:06 +0100
+	b=KLfM1OVNAYugIXGZ7uM3icvfM0eG5fq+Za4bJB52qX/dfn6BghnR+QfyTwQIxGGNV
+	 2BbqrCcUmqgAu/jTa2+reqgWnJ65fgdr5BPvbdi8HEnnXAIo66/EWDxkblpu1ciROE
+	 rOpPEoX2Lq0nGz8yTQe8lEXwCMvvWy+Yz0HWoo0tt3CmIZuWhWj8+N2wxozfSnM7Cm
+	 8aAcHhoueFBByVGqgnbPVukgiznsAGuUyk0Rg+fKMTmrUy/KBy60+VPSt4luXeC7PC
+	 zjEw86O53/8dviImRLm3lfewRQ08w/OE1oip8n2jK9coB4wt+ojALNuhkke2m741GG
+	 elKZftgp0RmXw==
+Date: Wed, 16 Dec 2026 12:11:26 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Ray Jui <ray.jui@broadcom.com>, 
-	Scott Branden <scott.branden@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, linux-pwm@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing
- prescale factor
-Message-ID: <ayJnL5jN0VIiFWaM@monoceros>
-References: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Ghennadi Procopciuc <Ghennadi.Procopciuc@nxp.com>, 
+	Daniel Lezcano <daniel.lezcano@linaro.org>, Xiubo Li <Li.Xiubo@freescale.com>, 
+	Thierry Reding <thierry.reding@gmail.com>, "shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, 
+	linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [RESEND v2 2/5] pwm: fsl-ftm: Enable ipg_clk around
+ regcache_sync() during resume
+Message-ID: <ayJvgr6hgLYQgng3@monoceros>
+References: <20261210201114.3564859-1-lee@kernel.org>
+ <20261210201114.3564859-3-lee@kernel.org>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -59,109 +61,105 @@ List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="flrmm732x4lwqhjf"
+	protocol="application/pgp-signature"; boundary="hzsb4jxqefkg24e5"
 Content-Disposition: inline
-In-Reply-To: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
+In-Reply-To: <20261210201114.3564859-3-lee@kernel.org>
 
 
---flrmm732x4lwqhjf
+--hzsb4jxqefkg24e5
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing
- prescale factor
+Subject: Re: [RESEND v2 2/5] pwm: fsl-ftm: Enable ipg_clk around
+ regcache_sync() during resume
 MIME-Version: 1.0
 
 Hello,
 
-On Sun, Dec 13, 2026 at 12:11:23PM +0800, Jingyi Sun wrote:
-> In iproc_pwmc_get_state() and iproc_pwmc_apply(), prescale is an
-> unsigned long bounded by IPROC_PWM_PRESCALE_MAX (0x3f =3D 63), and
-> NSEC_PER_SEC is 1000000000L.  On 32-bit ARM SoCs, multiplying
-> NSEC_PER_SEC by (prescale + 1) is evaluated in 32-bit arithmetic before
-> being stored in the u64 variables multi and div.
+[extended the audience to include Ghennadi Procopciuc and Daniel Lezcano
+who touched that driver last]
+
+On Thu, Dec 10, 2026 at 08:10:44PM +0000, Lee Jones wrote:
+> On SoCs with a dedicated IP interface clock (ipg_clk), register accesses
+> require ipg_clk to be enabled in addition to the ftm_sys clock managed
+> by regmap_mmio.  In fsl_pwm_resume(), ipg_clk is only enabled inside the
+> channel loop for channels with PWMF_REQUESTED set, so if no channels are
+> currently requested, regcache_sync() writes to the hardware registers
+> while ipg_clk is disabled.
 >=20
-> For any prescale >=3D 4 (60 out of 64 valid hardware prescaler settings),
-> the product exceeds UINT_MAX and wraps modulo 2^32 (e.g. prescale =3D 5
-> computes 1,705,032,704 instead of 6,000,000,000), producing wrong period
-> and duty cycle values in both get_state() and apply().
+> Enable ipg_clk around regcache_sync() in fsl_pwm_resume(), matching
+> fsl_pwm_init().
 >=20
-> Cast NSEC_PER_SEC to u64 before multiplying by (prescale + 1).
->=20
-> Fixes: daa5abc41c80 ("pwm: Add support for Broadcom iProc PWM controller")
+> Fixes: 82a9c55a2bb0 ("pwm: fsl-ftm: Added a dedicated IP interface clock")
+> Closes: https://sashiko.dev/#/bug/linux-858851cf-55a9-4776-883c-69c05f396=
+1f2
 > Cc: stable@vger.kernel.org
->=20
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
-
-Did you hit that issue on such a hardware in real life, or are you just
-fixing an issue found by an static checker or an AI?
-
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
->  drivers/pwm/pwm-bcm-iproc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/pwm/pwm-fsl-ftm.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
 >=20
-> diff --git a/drivers/pwm/pwm-bcm-iproc.c b/drivers/pwm/pwm-bcm-iproc.c
-> index dc1e792b1e08..873e577afa84 100644
-> --- a/drivers/pwm/pwm-bcm-iproc.c
-> +++ b/drivers/pwm/pwm-bcm-iproc.c
-> @@ -97,7 +97,7 @@ static int iproc_pwmc_get_state(struct pwm_chip *chip, =
-struct pwm_device *pwm,
->  	prescale =3D value >> IPROC_PWM_PRESCALE_SHIFT(pwm->hwpwm);
->  	prescale &=3D IPROC_PWM_PRESCALE_MAX;
+> diff --git a/drivers/pwm/pwm-fsl-ftm.c b/drivers/pwm/pwm-fsl-ftm.c
+> index 35406b2e1925..a73cea34dd82 100644
+> --- a/drivers/pwm/pwm-fsl-ftm.c
+> +++ b/drivers/pwm/pwm-fsl-ftm.c
+> @@ -501,6 +501,7 @@ static int fsl_pwm_resume(struct device *dev)
+>  {
+>  	struct pwm_chip *chip =3D dev_get_drvdata(dev);
+>  	struct fsl_pwm_chip *fpc =3D to_fsl_chip(chip);
+> +	int ret;
+>  	int i;
 > =20
-> -	multi =3D NSEC_PER_SEC * (prescale + 1);
-> +	multi =3D (u64)NSEC_PER_SEC * (prescale + 1);
+>  	for (i =3D 0; i < chip->npwm; i++) {
+> @@ -518,10 +519,21 @@ static int fsl_pwm_resume(struct device *dev)
+>  		clk_prepare_enable(fpc->clk[FSL_PWM_CLK_CNTEN]);
+>  	}
 > =20
->  	value =3D readl(ip->base + IPROC_PWM_PERIOD_OFFSET(pwm->hwpwm));
->  	tmp =3D (value & IPROC_PWM_PERIOD_MAX) * multi;
-> @@ -133,7 +133,7 @@ static int iproc_pwmc_apply(struct pwm_chip *chip, st=
-ruct pwm_device *pwm,
->  	while (1) {
->  		u64 value, div;
+> +	/*
+> +	 * regmap_mmio only manages ftm_sys, whereas register accesses on SoCs
+> +	 * with a dedicated IP interface clock also require ipg_clk.  Enable
+> +	 * ipg_clk around regcache_sync() in case no channels are requested.
+> +	 */
+> +	ret =3D clk_prepare_enable(fpc->ipg_clk);
+> +	if (ret)
+> +		return ret;
+> +
+>  	/* restore all registers from cache */
+>  	regcache_cache_only(fpc->regmap, false);
+>  	regcache_sync(fpc->regmap);
 > =20
-> -		div =3D NSEC_PER_SEC * (prescale + 1);
-> +		div =3D (u64)NSEC_PER_SEC * (prescale + 1);
->  		value =3D rate * state->period;
->  		period =3D div64_u64(value, div);
->  		value =3D rate * state->duty_cycle;
+> +	clk_disable_unprepare(fpc->ipg_clk);
+> +
+>  	return 0;
+>  }
+>  #endif
 
-The patch looks good, however looking into iproc_pwmc_apply() there are
-a few more overflow issues:
+Given that the patch was developped on an AI claim and I assume
+"register accesses require ipg_clk to be enabled" wasn't checked against
+the reference manual or verified on a running machine if ipg_clk off can
+happen at all, I'd like to get some feedback from someone with the
+hardware to judge the urgency of this patch. Given that the fixed commit
+is from 2018 I consider dropping the stable tag.
 
- - `value =3D rate * state->period` might overflow
- - `div64_u64(value, div);` might return a value bigger than U32_MAX
-   that is then discarded when assigned to period (which has type u32).
+To still get the fix in, I'll apply without the stable tag, will readd
+it if feedback suggests it's relevant.
 
-The same two issues happen identical on the two following lines for the
-duty cycle calculation.
-
-Then orthogonal to the overflow issues there is more opportunity for
-improvement:
-
- - calculate prescale without a loop
- - convert the driver to waveform
-
-Not sure addressing those is sensible without the hardware to test.
-
-If you want to address all overflow issues, I'd wait. Otherwise I apply
-your patch and add fixing the remaining issues on my todo list.
-
-Best regards
+Thanks and best regards
 Uwe
 
---flrmm732x4lwqhjf
+--hzsb4jxqefkg24e5
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsiaoMACgkQj4D7WH0S
-/k7SyAf9GnJ1oN7ssUynLr5oMjPoWxj+PufrHWUIpnTnBCYI/kqqLx/QQr3HeYp0
-4Gh3w5C7z9GC0Xrs6oo6CjLtfwlx33FwRbdPZNpMsnBpztcN/1KQi0yqcRbaRrwe
-U2Wp41XTAWuT6W6tTG/HVdfZm2nEyGvBtblQc4AUV+u96BxmOAtz1lwP78akd05I
-/Ly7PG/uUPZu5OQcdWncxdNbQVbehdizSvlAvi1rSoD5MjQ5/PNOgxCUmY6D3ZR3
-+Caz6Dyj+LjPcV340lco/TUrf8lciWly/r4YvHtGbvg7+s3NsVs9Pb6b59lUKsem
-3NPCizFOERN/vGqSWLGefQ8ft3aIrg==
-=W8eD
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsicdsACgkQj4D7WH0S
+/k4vSgf/U0wDqOWqNu12nxJvKACOSZ5tTlrdsPWnTEAwGsF8BLQwvvxjpvmvUhDS
+Ezw03/2f8RcaHPUZWVhRZLjuu7MKT2o1tXqat8fpECH+EsAsZ6KoGXZxZXblcIaZ
+90G76HkQfLzAes+ea6j7lYUIQkQFbnNYQVubikuAsEqB2aKUXy1MGfihDH527nfu
+GcwWbbOTaXDH5UWspRMnj1Suh1KQajDUOhY5/CcEGwaWzHR+wNswS93TjGaMpfLj
+T3o2weFaeki6ZytfC/bBkdeVBPx43FHTD7VTmUSMP1xUQXiasXG2Oxt8m+Le2oEg
+cUk2m1LveJL+PY0hU9xuvnsD63avZg==
+=mzMO
 -----END PGP SIGNATURE-----
 
---flrmm732x4lwqhjf--
+--hzsb4jxqefkg24e5--
