@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493921;
-	b=Gx7KElXELd2HX2DFhZvBK+tZIslb4ubnWOXL18XqAb61juq++PPeRA4EpSN5UVPyHXtW
-	 2YPEdZkPPtzzqkSa8yiph1titcXBW42yaEsq1tF8kRTIcVLlhdxEskH2NA8iBP5efv3nj
-	 HsU4QsPRTbx2FTmMmy7HORncLq38mva82Dl8aAIqwEu3LGXXdXZbl7hxX0FTiWI9IH11A
-	 IKWcaMsBeJQ6TXiWX7DitAuvSypHN5Cgz5hmOWwEUEh0B3w0XrRBMPYn00+LFGPiGvTx2
-	 KUPLyRQiaY5EsVOTIuBYtfcyOZHifx6rw2txrfG1H4UwyYsBWfIP16ma4h9UMJd+TfA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493921;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VvlSsRoYW6ftzfF72jkkL4hIGgFNhQ+5ANbTkuBMwsM=;
-	b=F/sY43gmgT+p8w0ASLyGLYq0IFu3pcQGAcZcYUxyg+HZejpeNAgRQPxLsKtlqIoMyHU0
-	 kN80DbAXmL1AtHYqfJTrZVY3CZfub7IFKqdU+wrztQkylavIOAanh8Jdwi8sBVKY+Ho9O
-	 JcYwstUsE+RCTiKWu9nyhjYLPu5idFX7fTJHVJ/J6PtVW4u3lSbQMf/r9OWDh0KnPQncC
-	 cG+HPjHyEUKKDw2h+QNYcDS7IxFqySBRufM0jMx8QMyAJ8juqPfGd/Gfq4EexxKhKj7f7
-	 QD/l81nDDoA7GjP9ammp0rgCFotub0AVGcCgeYQg+682xaJay8NzPQd3ZbahmDrBPwg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsgeTOgi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797495876;
+	b=vIMS+fVhV88ECDcXqYTO1Q27p3qhUJ7AQPVDcZDuEFZ5ZTqh23HR6igUzE/It86q2kIm
+	 W2YalxBVLnVxDKl75zJvBGc+hwzF2j+erb3T2t5XdEeLCgjNmiiwVrygyJAHOf5y6r4bf
+	 3FbAV5Kbxqx6KIO7y6bmNSzaoeFGCy/iGHGQAH6ul1bFgOpOimsNNZotkaugee9jWb+Fx
+	 /sdbziNKlvMDLqHysy/83ifWE9KA2GYxXMXtZC7DGfa+0xL6fVUtWcnB+6sjv/cukIkGu
+	 wb+9EBjw+RS20l6sJDAD4Jg//Ce/cT9VEZgfCc+8A4b+qauH7JAO36xiL3bSafhfWxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495876;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=byvyccWtSroyGgseY4Jjb63LsInuo1pyHIFy9O9qDxc=;
+	b=oG+4taeSyMzdcQn254XOBj+hqwlYdzCv8S4I+ha42VZUYLQfsp+Y+yqoSbrJ7CwChlcB
+	 wnYLvvA2cLhK29vR1T0u6SqsCTVM4q9axpOMnlGYmOBLFixKz+wM3k9Yj02xuqmeK+IHH
+	 CA4MbqSSzY/LUM1Gg2eVP46B/UD9duVU1XKxejB1S6t0HUyOFhV4ff7POUb81vQoKfZQL
+	 Cgg1IiPVYLxfDev0T9Kc1+zXcV6NDHAPp5Ja5rv5GRxDOH8VabZgCo9raYNuk/Cgwmfte
+	 zgHZSr3fmEIUqFpKwRA9q2eA8xdtVWmar3EubUgyKfxHuoxmITg5axHOaHP+tmeDpjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xANvnS+b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2413D606A31D
-	for <linux-pwm@vger.kernel.org>; Thu, 17 Dec 2026 07:52:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FDF606A681
+	for <linux-pwm@vger.kernel.org>; Thu, 17 Dec 2026 08:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FDF606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsgeTOgi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91EA1F01566;
-	Thu, 17 Dec 2026 07:52:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493921;
-	bh=VvlSsRoYW6ftzfF72jkkL4hIGgFNhQ+5ANbTkuBMwsM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jsgeTOgigjI9oP+TCp9njyN3QEA+Aawj+YCvEW1IFmd/J8xRjO8mK6Mvlneg+N3tK
-	 OxTjm4Owv/0IaQbdyEZVH0fyi6qc2gkDaeIKu2Q/DqrL/rZNPoKVQc3D/6Z3b1cctx
-	 GwJQrPGnijQ1tPseWyzV1OxoIFPJsk1whrEkQAWIgKmhYbuxgfcu3ipxvfDy6UBAH7
-	 7AMOl9I3RPbQXwZETIaO+ChKoS9VMqSAStNwLoUBDS0luDffBYid5G69HTBiQ7vSPN
-	 ywde9anLLGoFaUKK7DjWOjKZ8Jgx74h3LEnFjkh8EG9l1Jmf/ovDXsXIW5fqAX2IwU
-	 nagen1uKMuJRQ==
-Message-ID: <sashiko-outbox-274733@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] pwm: th1520: preserve polarity after a channel has
- started
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shengqiang Zeng" <poilandgginchi@gmail.com>
-Cc: linux-pwm@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261217-batch4-work-v1-1-aace55174d80@gmail.com>
-References: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
- <20261217-batch4-work-v1-1-aace55174d80@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xANvnS+b
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02b618e6cso543881fa.2
+        for <linux-pwm@vger.kernel.org>; Thu, 17 Dec 2026 00:24:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797495874; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BWHjKbUbAkKLkrcDy2Hz1UCkpVoQmMyn+VPxvUzEm7VI2TFHutUbw/VPgw6x+HO31p
+         Vtb2aMj+WMjBsn4sXZEKf4aMqEQ+WFeB2z3ASVhzq8qCFddhEkeNyjA+eT66w9HSSEgw
+         R4gRne9kcvsp2mFezpqqbfOH50Kz8zrgCUrfUaYEph+FJH8oCaqA/6S91W1Z29ntNbwo
+         xczzdgb2emvhaAxRs1QAd+DEze37QP0f48fMUobIiiaFhjWBxiYvqnqMoYSHvcDUFf/i
+         4Cu2lj/8TZ4OkJI+rVy8pCaLxQqI01WZ0Ajxnc1jJ8RRDwJyRtyJMaZtylq1q5MwOAS1
+         XR4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=byvyccWtSroyGgseY4Jjb63LsInuo1pyHIFy9O9qDxc=;
+        fh=oZC64x84cdNv37Cl7ry4HvUuBuxGwhB/LFnRSH2Gfpg=;
+        b=AhnTFIGuiXFoVjFUFPcRMh3j7Ih9eYrkiCIj4+XPYl/JRmizsdGXbyxNttISMjGjMa
+         1dHl7TkLkq7+Yp0X3mkTt+/dDz+SO3cjKwabNLBVRH1iD6OzcI/j0wRGWfTOQ0gY1eIg
+         GzHivt2+SQgD7Q4yPAAyw2PnMRucN9+d2CPDgPx3aNaYm+WWxssrGY/VnwpKewKtjfBj
+         +Ce5CPbxLBvJO2sCzozWpfCeCq821Kndl5vtBNibYNDT/pm7+JXgzPHSSgu3vaBmWZUy
+         OCqm8OS7r5EyrumYvaAMHVUwnANe0XWk0AatQ9b/k0J/oDlWsGRZg2HqATgQ1sQ/boCe
+         1Gtg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797495874; x=1798100674; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=byvyccWtSroyGgseY4Jjb63LsInuo1pyHIFy9O9qDxc=;
+        b=xANvnS+b95jqf+lz0PrriQPA7aYnomEAKcyCpKN26y7pTOWAuLAh6UYujiWmQq7wld
+         waRJEF9O9Y9UgiEpAToQeS/UpcnV3sOye1RqpUBtq5UDTbdB5Ph3JunrtQHBkIavV11c
+         rYPoawH3fbaTPDBnwK3TBUktZc214GrX4RumNknUh+nz/1uCXsUTyT9ShAfX0Mn5kUKo
+         TyYmCnJ6do81pGebWvsjmv9bNZX/QaG1668oDbJTEG2jfA156be0i072BVaQCEerIyf5
+         7Yzs8wE11se64HOqpyqRKhPbrmqikSL+KeVdaZmFJ105w3Cqbte5v3f/vh6mc8oS9x00
+         FWwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797495874; x=1798100674;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=byvyccWtSroyGgseY4Jjb63LsInuo1pyHIFy9O9qDxc=;
+        b=xq2WnBXsW6L//hvGMCyQoBl1ww9mU+nqBaAsvt4Q5eyasXmF8/wtaTVZb9HmaO6wHK
+         yZEU48VhW/+RaAH1DXdPd8HI3xgHOeRBprOmUH+RuJFMG4Ry0a+YhQhQBa4WIAfhi0T5
+         Vj0F7luJHAIxxbj3lnplfA3f9M7wsWEvVuq3cVTr+HRB+/GyHr2tlNwJIwENlw9w4e0B
+         H/yQntoCjeWaiyB8vm+oWhT5KKUj1ASWQqwcb/WWjTN5aWaTOMoYa21g3ydhNgmwdL5M
+         /sMyp+gV+5qK9ex8vzvqbrlLkDkB2qJO+BJqYAe3Xa9Cx7zlwtU/zWMpJ02WvXj6uE59
+         Yj9g==
+X-Forwarded-Encrypted: i=1; AL+hErHIr7VuR0wNB4R3uY2JeAirN4HymPgdpk/pam1n486T+WeFjg+loI0m8ot+c/WNGNGzJKxw0Xnzuyk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4erP3h4fQRq2UtEAkvvx2qKPFaQ4I99qhJR6tc3gpSV92adO0
+	mdFOr/t7MweBluYWEnTNsqq0qw5PAYwyAsTAUSkNc47tJ0Rnft2uwslA+3fqogNQvkcTPgoDr7j
+	tV+w40JngGL/0e+6IErj0SmU5t39L03Q=
+X-Gm-Gg: AZFdTZeTByNNOV/NgHYRL29KZelem9w4yuY/hiM/j/oKyMYsuNOXP96F0rMgQoTwft/
+	RwT2yy/+SAWDlW0FuFkckgitT0pILL9Q0O2x26Da8A9UwN2UqnC4M/gNgZ8hD3lWOIKrhpL2htZ
+	cOD+p9sRgU2EWHJ8KLoug2ijb0s926V5ELHNI3m/5ey1vTOsVBFohoHlR/1byHaQPzaScEYzD6g
+	064gjVTB+YfA+BF4c6/nvTooaKXIdFKKc+MKg0nRMtv+4vB4XvZfB3d9dO0ipOnbyzeSwn1CE/c
+	4KykhZIVqN1YF3kCihXWuZl0q/pznexg9FKBk3mdZ9BwRcc7Nw+8ULO36jyrSWosoV+xb8y1sQg
+	u36JDhLZVjzaLbzwkU1xce/KeS4PbEYyd1sLWeb6G+ZXtMOOpbPQmTs8cJczKgPBIH+a8z4t0+L
+	4OfLeJsOlv5qZ980ONZNulAmWoikqn9azUyjoZZqnAGhT9GRa+gapbZ+0yZEliu45hB24V4M9Px
+	JVZ2nMQX51GAsQn/IB5pN3X29JefJxREciPE3ZFjQsBKWKU8Hs7ED/K6VkddCa8N9W5CcIkwday
+	5fTf6AW43tqSt3lJIj4=
+X-Received: by 2002:a2e:bf07:0:b0:3b0:3bf2:dc4d with SMTP id
+ 38308e7fff4ca-3bb9ec6a0cemr1877281fa.0.1797495874336; Thu, 17 Dec 2026
+ 00:24:34 -0800 (PST)
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -61,180 +107,45 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:52:00 +0000
+References: <20261216200806.1110049-1-gary@garyguo.net>
+In-Reply-To: <20261216200806.1110049-1-gary@garyguo.net>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 17 Dec 2026 09:24:22 +0100
+X-Gm-Features: Aa3M54q7NKPcFDjLU3dKJywA0HhKMmROkPYQ1YvFltAI9IFi3W-fjCBGIIEenMA
+Message-ID: <CANiq72kG8q6oqsS7ddx09OOAS7NRJ82a=8_g_J2jmiPXrQ_8OA@mail.gmail.com>
+Subject: Re: [PATCH] rust: doc: fix incorrect rustdoc indentation
+To: Gary Guo <gary@garyguo.net>
+Cc: Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Bjorn Helgaas <bhelgaas@google.com>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, 
+	Markus Probst <markus.probst@posteo.de>, rust-for-linux@vger.kernel.org, 
+	linux-pci@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-pwm@vger.kernel.org, linux-serial@vger.kernel.org, 
+	linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] pwm: th1520: write_waveform() breaks 0% and 100% duty on
-  inverted channels
-- [Medium] pwm: th1520: round_waveform_tohw() ignores post-start
-  polarity lock
-- [Medium] pwm: th1520: probe() misses started channels after live
-  update and zero duty
-- [Medium] pwm: th1520: write_waveform() writes START with CFG_UPDATE on
-  disable
---
+On Wed, Dec 16, 2026 at 9:08=E2=80=AFPM Gary Guo <gary@garyguo.net> wrote:
+>
+> Rustdoc strips shared common indentation from code blocks. These code
+> blocks have a "///```" instead of "/// ```", causing the common indentati=
+on
+> to be zero and thus the leading space of code block is not stripped. As a
+> result, the rendered docs have a spurious leading space. Fix it by adding
+> the missing space.
+>
+> Signed-off-by: Gary Guo <gary@garyguo.net>
 
-commit c7efd35ac0bd9b4b29617d05596c02c9642f60a0
-Author: Shengqiang Zeng <poilandgginchi@gmail.com>
+By the way, I requested a Clippy lint for this a while ago, so:
 
-pwm: th1520: preserve polarity after a channel has started
+  Link: https://github.com/rust-lang/rust-clippy/issues/15023
 
-This commit tracks which PWM channels have been started, rejects
-subsequent polarity changes in write_waveform(), and preserves the
-existing control register bits when disabling a channel.  It also seeds
-the started-channel mask in probe() from the hardware start and duty
-registers.
-
-> diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
-> index 728993998446e..1c05df338e430 100644
-> --- a/drivers/pwm/pwm_th1520.rs
-> +++ b/drivers/pwm/pwm_th1520.rs
-
-[ ... ]
-
-> @@ -252,18 +257,36 @@ fn write_waveform(
->          let data =3D chip.drvdata();
->          let hwpwm =3D pwm.hwpwm();
->          let iomap =3D data.iomem.access(parent_dev)?;
-> +        let ctrl =3D iomap.try_read32(th1520_pwm_ctrl(hwpwm))?;
->          let duty_cycles =3D iomap.try_read32(th1520_pwm_fp(hwpwm))?;
->          let was_enabled =3D duty_cycles !=3D 0;
-> =20
-> +        let mut ever_started =3D data.ever_started.lock();
-> +
-> +        // The hardware only allows changing the output polarity before =
-the channel is started
-> +        // for the first time.
-> +        if wfhw.enabled {
-> +            let was_inverted =3D (ctrl & TH1520_PWM_FPOUT) =3D=3D 0;
-> +            let is_inverted =3D (wfhw.ctrl_val & TH1520_PWM_FPOUT) =3D=
-=3D 0;
-> +
-> +            if (*ever_started & (1 << hwpwm)) !=3D 0 && was_inverted !=
-=3D is_inverted {
-> +                dev_dbg!(
-> +                    chip.device(),
-> +                    "PWM-{}: Cannot change polarity after start\n",
-> +                    hwpwm
-> +                );
-> +                return Err(EINVAL);
-> +            }
-> +        }
-
-[Severity: High]
-Does this polarity check break 0% and 100% duty cycles on inverted-polarity
-channels?
-
-In pwm_state2wf(), an inverted state with duty_cycle =3D=3D 0 has
-duty_offset_ns =3D=3D 0, and duty_cycle =3D=3D period has duty_length_ns =
-=3D=3D 0.
-Because round_waveform_tohw() only clears TH1520_PWM_FPOUT when both are
-non-zero, both endpoints always arrive with TH1520_PWM_FPOUT set:
-
-drivers/pwm/pwm_th1520.rs:Th1520PwmDriverData::round_waveform_tohw() {
-    ...
-        let is_inversed =3D wf.duty_length_ns > 0
-            && wf.duty_offset_ns > 0
-            && wf.duty_offset_ns >=3D wf.period_length_ns.saturating_sub(wf=
-.duty_length_ns);
-        if is_inversed {
-            duty_cycles =3D period_cycles - duty_cycles;
-        } else {
-            ctrl_val |=3D TH1520_PWM_FPOUT;
-        }
-    ...
-}
-
-On a channel already started with inverted polarity, moving to 0% or 100%
-duty now fails with EINVAL even though constant-high and constant-low
-outputs do not depend on polarity.
-
-Conversely, if a fresh inverted channel is first enabled at 0% or 100%
-duty, write_waveform() writes TH1520_PWM_FPOUT and sets ever_started,
-locking it to normal polarity so later intermediate inverted duty updates
-fail with EINVAL.
-
-[Severity: Medium]
-Should the post-start polarity constraint be enforced in
-round_waveform_tohw() rather than only in write_waveform()?
-
-Because round_waveform_tohw() ignores _pwm and ever_started,
-pwm_round_waveform_might_sleep() reports an opposite-polarity waveform on
-a started channel as achievable even though write_waveform() rejects it
-with EINVAL.
-
-This also breaks pwm_set_waveform_might_sleep(): exact requests fail with
-EINVAL instead of EDOM, and non-exact requests fail with EINVAL instead of
-rounding duty_offset_ns to the channel's locked polarity.
-
->          if !wfhw.enabled {
->              dev_dbg!(chip.device(), "PWM-{}: Disabling channel.\n", hwpw=
-m);
->              if was_enabled {
-> -                iomap.try_write32(wfhw.ctrl_val, th1520_pwm_ctrl(hwpwm))=
-?;
-> +                // Preserve the control bits (including polarity) used b=
-y the running channel.
-> +                let ctrl =3D ctrl & !TH1520_PWM_CFG_UPDATE;
-> +                iomap.try_write32(ctrl, th1520_pwm_ctrl(hwpwm))?;
->                  iomap.try_write32(0, th1520_pwm_fp(hwpwm))?;
-> -                iomap.try_write32(
-> -                    wfhw.ctrl_val | TH1520_PWM_CFG_UPDATE,
-> -                    th1520_pwm_ctrl(hwpwm),
-> -                )?;
-> +                iomap.try_write32(ctrl | TH1520_PWM_CFG_UPDATE, th1520_p=
-wm_ctrl(hwpwm))?;
->              }
->              return Ok(());
->          }
-
-[Severity: Medium]
-Can this write TH1520_PWM_START and TH1520_PWM_CFG_UPDATE together when
-disabling a channel?
-
-When disabling right after enabling from a disabled state (or on a
-bootloader-started channel), ctrl still has TH1520_PWM_START set.  The
-final write then sets both bits at once, contradicting the rule later in
-write_waveform() that TH1520_PWM_START is written separately on enable.
-
-Masking out TH1520_PWM_START alongside TH1520_PWM_CFG_UPDATE would match
-the live-update path.
-
-[ ... ]
-
-> @@ -343,12 +368,25 @@ fn probe<'bound>(
->              return Err(EINVAL);
->          }
-> =20
-> +        let iomap =3D request.iomap_sized::<TH1520_PWM_REG_SIZE>()?;
-> +
-> +        // Account for channels left running by the bootloader, includin=
-g those
-> +        // producing a constant level with a zero duty register.
-> +        let mut ever_started =3D 0;
-> +        for channel in 0..TH1520_MAX_PWM_NUM {
-> +            let ctrl =3D iomap.try_read32(th1520_pwm_ctrl(channel))?;
-> +            if ctrl & TH1520_PWM_START !=3D 0 || iomap.try_read32(th1520=
-_pwm_fp(channel))? !=3D 0 {
-> +                ever_started |=3D 1u8 << channel;
-> +            }
-> +        }
-
-[Severity: Medium]
-Can probe() miss a previously started channel if it was live-updated and
-then disabled or set to zero duty?
-
-In write_waveform(), a live update on a running channel writes
-wfhw.ctrl_val and wfhw.ctrl_val | TH1520_PWM_CFG_UPDATE without
-TH1520_PWM_START, clearing TH1520_PWM_START in hardware.  If the channel
-is later disabled (writing 0 to the duty register), both TH1520_PWM_START
-and FP read back as 0 even though polarity is already latched in hardware.
-
-Across a driver unbind/rebind, module reload, or similar bootloader
-handoff, probe() leaves that bit clear in ever_started and allows
-write_waveform() to rewrite FPOUT instead of returning EINVAL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-batch4-wor=
-k-v1-0-aace55174d80@gmail.com?part=3D1
+Cheers,
+Miguel
