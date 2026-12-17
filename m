@@ -1,92 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457627;
-	b=Sv50xXhYIb+MqmqpNjOGZXmH1mLTv6SmCwF2oq1iJlbV4828cUTb1/FuIjAGGX0t9iHS
-	 LmjBQl2uQClzjuhnS0geIImW2zUmIC7oGudLGthyPyZegkGecgzCC+o99py8otHfKp2vX
-	 13pjP2DjXIH8EXj7xjsM8wUlj3MsIrDE36o9lrRH1dy3VfzNGCnVR7DsWkZ7leJ0t/d8U
-	 BwmkUXlGE8FpI1c8A3ec8X/xiNVmbjEA8xtVroFxPnUBo6EwbYYSVq7ESIk4Wlaxll3Up
-	 KOV/4p/PdFP+rXkb3lZwKTGTEB75HwWynVtdqG8qxUmMqWcPiDS/PM6AnfPBBB/vJ1A==
+	t=1797493207;
+	b=u6SjY+QhoKzWDTArmhxwXS5CNhs8iyHpYcCxtVlyhR1Wbdb79fGcq3cQr5uQpdR/tp2+
+	 nRJhJyYpFfQqt9giSPfi7ToS00fI0ar3ffyWLBWEhmPLyKRDI5sJyOI3iXWokcJK4k0nX
+	 QbjnA69q0TO++ajQFNIrQtZShfuNmjnEwscgeq54wVjxaZYGupLPpUoKvebnmRBONsTT/
+	 RkqK4pH4SNcpIOQV6zW8ITUqH3r2X6gyT6LT1GHSsPr03hab7cGXyNGzKY+oo6iCIlAvG
+	 pIRWEXMjE2cSfLj9WnEkwIqoyPjsHPe0wEKK1fKBQo2poI1L3D/4zPoKy2kjdfn0V7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457627;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CukeYUDb99ckCA74RGFKI1yCIdcyM5REeVdGXbPoetA=;
-	b=wVDOGA+XZ+KCZcSWTvthSiu0150af3/4pUqQXmx8CPqUmmD1+QKJURlCRz6a8PX4IP/a
-	 Vzrl1gecJzmRxYzD1DKKvWucLAlmJBTID4WOh2vPk3FzJb3KcLnxdmbZAYCxXKiUqBUcA
-	 XHIcvr8eup45Ru1RsXE+WhaKs+P9zDDjki4tOgbH7mMyJNL7HcmDvRsVd2iDDwZGy6pS0
-	 tdftHe4gj0B+46tM5Sr7urOZgc3pnwaPWw8ourbeiw+tiDoBLnhL0pl26Vtc9rMYzkUDJ
-	 ZIz3cEQAvoewL308JikQ/hvw6BmD5JuzBAuJTHyZyzjtpZZEYO58KFN+jcHv7eDh+4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493207;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=MGWLYikB4duWtDTVgMbchhSInEf8trXff4OVedGdZ7g=;
+	b=v04yfNIfYExEf1AjM5nMBPBSAL9/CofIslXVRU9lJ9LTwXqkLOz6+DBCnvGsFR6pafOH
+	 DLC/iBcYp9dOWyJJqhH/aq+xa/OOfkQRmlxAWJaYgLXBXpt44CVJbSI8U2A6gl4W8+Y5g
+	 3GGvzRPfkfLmLMUJscRYvWIcaXRnfBqYSngUbuiZaToam82NtZ43W/o4zePPEQdIJOOLy
+	 Hx8X1WRjHLQFYWP6VQvV7Cg1peya7+8AwOdL+la4XrfcaTTJZxFlv5nBulZrvY5lQk1hN
+	 /I3ZWIBD0MmEDknh+7dfzPIgGyoEm3PG2LMzyIGU4uuqU7bloWSXiieUKuFS8bJliEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPzd4f0M;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58EA606A321
-	for <linux-pwm@vger.kernel.org>; Wed, 16 Dec 2026 21:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58EA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CB9606A329
+	for <linux-pwm@vger.kernel.org>; Thu, 17 Dec 2026 07:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63CB9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso888825e9.3
-        for <linux-pwm@vger.kernel.org>; Wed, 16 Dec 2026 13:47:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457625; x=1798062425;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPzd4f0M
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso336802a12.2
+        for <linux-pwm@vger.kernel.org>; Wed, 16 Dec 2026 23:40:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797493207; x=1798098007; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CukeYUDb99ckCA74RGFKI1yCIdcyM5REeVdGXbPoetA=;
-        b=YUrXN23turOWAteFlbszkLAkM0b4kBly0DLhdSN1kdXuQj40CcUfgK+ownP3ujFj7+
-         CLhAnEuOng7YodtqRbsFdOuVCDq5XEXydJf2HeF7kt52JvGwtbIcwSwNsH9JpySMoNOI
-         rhLn6/datTvMIPKPaDE0qMbXXV84UAUvNpW25LGu2mxj3UcYpvPB34AhBSAZtXYi5IBZ
-         siv/t5oYFqjlNfJe1my9IFe8+2F/Dgw+kvasQCoRml9iGJhZiU8f+o0vVm+JF8w8BcTB
-         ucBLZ0JAMrK4qmrSnZgOa6p4g7us+dXC3RTVz8GGi+IC83BbPuz+X1yVuftm9hDlvO/j
-         FoDg==
-X-Forwarded-Encrypted: i=1; AL+hErFRqr6SJ14yiaRPbysTur1WNQQGgUEML53R4sBVx8/7CWOIs4fSnlB4Zqb32dGeaJju3PaNhM06Cj0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnBfSfQuCr5A91wUfWBAOZmIqmnlhF6s054CedSRXeprOzd2gv
-	3o5e1ZtYt/XfgIpv68nRxAt9AUXk5WEia8doNcaLTsDwkD2rRdx2xWUd
-X-Gm-Gg: AZFdTZcvkFUHwKxGSKe+3MvuWDpYfAPeTYPZ/Jw4X6cI40cLx0Z2pTGZvi7tThYz4on
-	Lj38z8U2g9cZpRAN43KSizMxjZLQLsEVx9ZrpBM3xCyYB7ud2y39Xh4lt6cGPHy/fvdlEPveg98
-	V/cOHkPUwirYmrB7R3qY62Ab/CLCTlem5Op6445ShzvXESjwHlZADjwG1ZXSC9MQWVqxoxg2Uh6
-	VWFXcyVyUX2+cRQlrBbRnQq1X9lRS+TtuZm4Nbgj/KFfqOVwFQ9AN5ko78yiEn7MEeMFv39J9ib
-	fRpVklKlRmHO0JzDsnOqbedxrfN+r7xDTDauixdEFHx1fyQ2eUHsM8790Eq0qieNqtDiNm4B7zU
-	uWpKrpGexf20GCfcBd0mV0xCqx1jtDhRqOKR1wrM8tK2Ai91+sxWR9SiFHIuXPsMOEBBJhpnrjU
-	xwXWZzFvjA+vilfmQeffFn+YCzwDqP1LLzva+2Oa2eIhX0UW1j84aG8LzjJwM923gwsyePd8W1V
-	PwGK65rStBfUSMuZHSsoVbbH3DtIDj0f3oURqNeYZ1hFrhj0RyD365/f4824tQdI6WtwDPomrcM
-	WAzl+8JavWH9PF0uMdL5Dt3eBMiyeRaqxqp3o4hcjVwQfBSQ0RYdJEUtmTYSE9pr8PQimciG1uN
-	Ut5Wsb8COs01sgkKihqc32OYRoLOvagJsnBXaFhgAS5RAnw==
-X-Received: by 2002:a05:600c:4ecc:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bd940be0a4mr66132235e9.25.1797457625044;
-        Wed, 16 Dec 2026 13:47:05 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm8493886f8f.53.2026.12.16.13.47.04
+        bh=MGWLYikB4duWtDTVgMbchhSInEf8trXff4OVedGdZ7g=;
+        b=EPzd4f0MeJNR4TeglRUz0yJGFmJ7zN+wg5w1MiuyKrSV/J1+HIY2ONhCvWLKL1jyvI
+         vTzW1NSXj6DXLnnRd40UNrs5bg2LiA6KS/8yIfH6EhtFoa6+RmPK7n/nUr/kVEt3Dg6A
+         NVd/t58+ArZ/rTJBL+BeNN8iCBx4ODmxgPNIllunw8RXbGbmEFlVwJjiF4glYh+aRiZx
+         GetZl6kU494HRJecaN9TvYDYK9yYb3DkdoOorNEAFFHML7qQa3Aag6c3GEM0NZsIQaiU
+         7aA8TyQAiBy5U1yLTcxwtiaNstB1uyeJU6sDQG9SAAcidtZiiHT6wE5gSD8xRSh+ijl+
+         J0wA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493207; x=1798098007;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MGWLYikB4duWtDTVgMbchhSInEf8trXff4OVedGdZ7g=;
+        b=Oi3ufexr2P9OF8OAcPZCgrTzbWRRgR9w1u3MiiQzWkvfG9BxpuIAorwO+OG75enlj9
+         hLYBWpp3uCGQpiQmQCB6qXblnk7HApSa0vapubdf0dKndNqXm0icKkPdowaluDQAcXtg
+         blGAXZsyT9qA1D59QH/YiwzTKbtIIjhu/3C3gkuFnyHBy7Kc5ETQ5wwNHvw29hgshWHr
+         gby3YbBBkBTE3vmhJPyrqXuMg+Bq8qU8aGWjpO0lbpm9iyHZLYlt1upZ8cNz6zOf7VGb
+         YgO1zGfRcOoasbCRgpjqRjn/mw333awy4ewsGp//R4a5foirnassw79C+zW6lewDLRfu
+         HEbA==
+X-Forwarded-Encrypted: i=1; AL+hErHujXCNlbMAoKdJnd9IN273FfVXxhiSFmLQYHJPAebt/g0lPYGC2X7RMH7SdPXdfCjvtI3DF7sy8gQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYljcP8OuJr7KvCusw/ntKBPmWJXjMpd0DavSPoN02MfABke3h
+	mQz33R7fwe/4jA27zPfSZjbjOK6WYwzyuWlC/f1BWcSzP9Nk/OnyIzYL9NLDDCcKymE8Xxv8
+X-Gm-Gg: AZFdTZcCB5GURPS20M0LveS7Pn27FMu1qNuu8DqYUJc5gp9ZOmIJnT2M4lvCnWhqg1C
+	XlBi8MeMGwJ8eBDxneSin1NHIpWM8bxhpMnWcPk6r29/eXcw9zsfYoxiDkvy5OPV6/+0I8oSvE2
+	wTSaHW0VQhBRHTmUoyXlhmgYkCyWmID9UlC7LYXwuRdeh2Be4ml/dN3LQ9aCYqpbEo+DT2BkA7z
+	u7FSCTLjW0xCQlJjAxzAkSvxNe8z6jZFrI/n299eQWRh2S1dwlQGXOWMlriYOM3aXkgg9VWMrL6
+	FWbV3iV0E/tYOHLr9cEkVvYjJL8Tk/eAGyl3lAocWkzFnJI0rYLp+LB+D6ORl2p+trD2k3v8HvG
+	OWXh3UUdYClXvG5ZC0JQp5BICRCS1hOdegO8O06Al/vHPNTqbShcrP76NKWuVyiWFmiPo/qg6uU
+	oeD1Fd8yZH5l4ZUr4XUGjkCbqufhFR9X9jG6PQylOnsEDc2V+hHoKM1iIKncenWfi0L9OkucmkR
+	nzCoKJKTbHIEZ6ck82lQibjdDo+YJDboGAKUUGwLxxRkt6eG7W96+IuCAFuU6awcfhkAxZO++9K
+	nL6/NigAT8zwuBXF8LiTySCCoyD8LHzGCAXrOa32NKroncUy8l5dH1i9P+TVyZZ5SwiYFPzlmOP
+	niD4XbiuTafduxkau4huekWMHQpNzKtv5lFvZeUqjSNMHiT4ZsLzBBzjVZ4mo9aN6dB5S
+X-Received: by 2002:a17:903:2b0d:b0:2ef:f656:2dc2 with SMTP id d9443c01a7336-2f548ed3c01mr12142105ad.31.1797493206442;
+        Wed, 16 Dec 2026 23:40:06 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm73163855ad.31.2026.12.16.23.39.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:47:04 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
+        Wed, 16 Dec 2026 23:40:05 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Drew Fustini <fustini@kernel.org>,
+	Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	=?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Elle Rhumsaa <elle@weathered-steel.dev>
+Cc: linux-riscv@lists.infradead.org,
 	linux-pwm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH v5 0/3] Add T7 PWM bus clock support
-Date: Wed, 16 Dec 2026 21:47:02 +0000
-Message-ID: <20261216214702.1919282-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
-References: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/2] pwm: th1520: fix polarity handling and waveform rounding
+Date: Thu, 17 Dec 2026 15:39:43 +0800
+Message-ID: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -96,26 +105,35 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261217-batch4-work-8b0ed732ed2d
+X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Hi Ronald,
+Track channels that have started so that subsequent writes preserve
+their output polarity, including when disabling them. Select polarity
+from rounded cycle counts so that an inverted request cannot produce
+an offset above the requested value.
 
-On 14/12/26 20:59, Ronald Claveau wrote:
-> The PWM controllers on the Amlogic S4 SoC have a system clock that
-> controls access to the controller, in addition to the two input
-> clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
-> this third clock too.
+The series applies to v7.4-rc5. Each intermediate commit was
+build-tested on x86_64 with COMPILE_TEST, LLVM=1 and CLIPPY=1 for
+rust/kernel.o and drivers/pwm/pwm_th1520.o. Source-derived host tests
+passed six-channel start, disable and restart cases and 1,333,208
+waveform conversion inputs. The final exported patch emails pass
+git am --whitespace=error on a clean base.
 
-Tested on the Khadas VIM4 (T7), on next-20261215, without
-clk_ignore_unused.
+---
+Shengqiang Zeng (2):
+      pwm: th1520: preserve polarity after a channel has started
+      pwm: th1520: choose polarity from rounded cycle counts
 
-Without this series, the PWM A/B bus clock is switched off as unused at
-boot, the 32 kHz pwm-clock for the WiFi module (BCM43752 on SDIO) stops,
-and brcmfmac fails with "brcmf_sdio_htclk: HT Avail timeout". With it,
-the firmware loads, and WiFi scans, connects (WPA2) and gets an address.
+ drivers/pwm/pwm_th1520.rs | 62 ++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 53 insertions(+), 9 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261217-batch4-work-8b0ed732ed2d
 
-Tested-by: Lucas Tanure <tanure@linux.com>
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
-Thanks,
-Lucas
