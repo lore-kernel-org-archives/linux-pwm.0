@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493910;
-	b=COnwJ0sSipzUaMYoYtnKDSZMt4XZns8rSm6dNJXQ53jhWl3h2Lv5mF8QOHQYPNaD0Br6
-	 hCKtUcV2xmG+oCMlf8jT33nEMrUuNPow4Pjm42xPAscpVYXYdeNXgtOXh4deqYA+T3wAo
-	 LGU82CfYLSuoFSAPCLs+IkIhZktK5z2EZy6dFTmgs3D244/RcRZJ90XG+GPXXBX1GntbL
-	 FhCetlYzz03f4gsPhDyD5yvI9+3fRGXM5iuK+wft02G4xdS3Ic7+FXnDAAob5V6Dn7HTB
-	 bqcSjvnkzDfkx0neqNCsw3QadLTiNByeMoUeQpQIERxJksL0t86QnEAzxhzFt49TupQ==
+	t=1797493921;
+	b=Gx7KElXELd2HX2DFhZvBK+tZIslb4ubnWOXL18XqAb61juq++PPeRA4EpSN5UVPyHXtW
+	 2YPEdZkPPtzzqkSa8yiph1titcXBW42yaEsq1tF8kRTIcVLlhdxEskH2NA8iBP5efv3nj
+	 HsU4QsPRTbx2FTmMmy7HORncLq38mva82Dl8aAIqwEu3LGXXdXZbl7hxX0FTiWI9IH11A
+	 IKWcaMsBeJQ6TXiWX7DitAuvSypHN5Cgz5hmOWwEUEh0B3w0XrRBMPYn00+LFGPiGvTx2
+	 KUPLyRQiaY5EsVOTIuBYtfcyOZHifx6rw2txrfG1H4UwyYsBWfIP16ma4h9UMJd+TfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493921;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kZsD94X7JkQRODMbZK/paqE9rVtA8egWkm2/XLoKTTw=;
-	b=lrZfRwCMFfSE3VfJLhoL0NvjySCr2KGmM2cMphA2O9goGcqQD3hAxfKF55ZQpEelzwZl
-	 oBtYQOVMcnKFxrV6x4Fa263ayHhVmazCSUEpcdHnxKgT1bPT+falcjYXFRXVY5ERgvYs9
-	 FZiirRcRC50u3KPO0elmzR87PwUkSRKXv94Qj6uXd4NzSqWe5ion1baQTE9dWWDuX9O76
-	 ShpTzqdnEwJU/3zPQH2ZXxsGrMRYmu30IhFRYAPZZ2AG4So/0iBNFlO3rbMWlThI2UZcF
-	 uvePZBqIA3CimtAApg/VkqCBPdL0RApwmt8M0us2/v7n0yFFD/o4W9hkXIKIiZLEc5A==
+	bh=VvlSsRoYW6ftzfF72jkkL4hIGgFNhQ+5ANbTkuBMwsM=;
+	b=F/sY43gmgT+p8w0ASLyGLYq0IFu3pcQGAcZcYUxyg+HZejpeNAgRQPxLsKtlqIoMyHU0
+	 kN80DbAXmL1AtHYqfJTrZVY3CZfub7IFKqdU+wrztQkylavIOAanh8Jdwi8sBVKY+Ho9O
+	 JcYwstUsE+RCTiKWu9nyhjYLPu5idFX7fTJHVJ/J6PtVW4u3lSbQMf/r9OWDh0KnPQncC
+	 cG+HPjHyEUKKDw2h+QNYcDS7IxFqySBRufM0jMx8QMyAJ8juqPfGd/Gfq4EexxKhKj7f7
+	 QD/l81nDDoA7GjP9ammp0rgCFotub0AVGcCgeYQg+682xaJay8NzPQd3ZbahmDrBPwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cskunDJk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsgeTOgi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC43C606A331
-	for <linux-pwm@vger.kernel.org>; Thu, 17 Dec 2026 07:51:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2413D606A31D
+	for <linux-pwm@vger.kernel.org>; Thu, 17 Dec 2026 07:52:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cskunDJk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224A81F01566;
-	Thu, 17 Dec 2026 07:51:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsgeTOgi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91EA1F01566;
+	Thu, 17 Dec 2026 07:52:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493910;
-	bh=kZsD94X7JkQRODMbZK/paqE9rVtA8egWkm2/XLoKTTw=;
+	s=k20260515; t=1797493921;
+	bh=VvlSsRoYW6ftzfF72jkkL4hIGgFNhQ+5ANbTkuBMwsM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cskunDJkapYaOM5YTcT79VpcYP7bp/IFMP3NSxxW6bPGPVaqo6A4vwgFvSuE7VI2l
-	 eW4jlVI9bprbEs4kS5Kofv7Ps6Fpf9V8qJXCB5LmWASVZcTb8l789tWe/i18jWtGCG
-	 +/eh19ZgDdXy/0kuvW/IcubBuXozOvz0KG1gRZSvZosH3jr1Pzs3sU3yn+sWq6qDlU
-	 0K1TojJSJR2Lq3Vq34LMWI9is8sRx55ym+3mhGnXirsK5b9YUu2i8cT0M5uB9Vlre5
-	 DQOrc4PHyLurjbBTQQ38rG3+KmR2Xq+aLZdrIjVfpNALQR6NiyRPvLpmTynSF/0h/m
-	 eiwvw2RbxYBWg==
-Message-ID: <sashiko-outbox-274731@kernel.org>
+	b=jsgeTOgigjI9oP+TCp9njyN3QEA+Aawj+YCvEW1IFmd/J8xRjO8mK6Mvlneg+N3tK
+	 OxTjm4Owv/0IaQbdyEZVH0fyi6qc2gkDaeIKu2Q/DqrL/rZNPoKVQc3D/6Z3b1cctx
+	 GwJQrPGnijQ1tPseWyzV1OxoIFPJsk1whrEkQAWIgKmhYbuxgfcu3ipxvfDy6UBAH7
+	 7AMOl9I3RPbQXwZETIaO+ChKoS9VMqSAStNwLoUBDS0luDffBYid5G69HTBiQ7vSPN
+	 ywde9anLLGoFaUKK7DjWOjKZ8Jgx74h3LEnFjkh8EG9l1Jmf/ovDXsXIW5fqAX2IwU
+	 nagen1uKMuJRQ==
+Message-ID: <sashiko-outbox-274733@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] pwm: th1520: choose polarity from rounded cycle
- counts
+Subject: Re: [PATCH 1/2] pwm: th1520: preserve polarity after a channel has
+ started
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shengqiang Zeng" <poilandgginchi@gmail.com>
 Cc: linux-pwm@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261217-batch4-work-v1-2-aace55174d80@gmail.com>
+In-Reply-To: <20261217-batch4-work-v1-1-aace55174d80@gmail.com>
 References: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
- <20261217-batch4-work-v1-2-aace55174d80@gmail.com>
+ <20261217-batch4-work-v1-1-aace55174d80@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
@@ -61,96 +61,180 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:51:49 +0000
+Date: Thu, 17 Dec 2026 07:52:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] pwm: th1520: round_waveform_tohw() polarity flips conflict with
+- [High] pwm: th1520: write_waveform() breaks 0% and 100% duty on
+  inverted channels
+- [Medium] pwm: th1520: round_waveform_tohw() ignores post-start
   polarity lock
-- [Medium] pwm: th1520: round_waveform_tohw() sets inverted zero duty at
-  100% duty
+- [Medium] pwm: th1520: probe() misses started channels after live
+  update and zero duty
+- [Medium] pwm: th1520: write_waveform() writes START with CFG_UPDATE on
+  disable
 --
 
-commit 573fbb41c8d231185a9d50939abb66547c77fdff
+commit c7efd35ac0bd9b4b29617d05596c02c9642f60a0
 Author: Shengqiang Zeng <poilandgginchi@gmail.com>
 
-pwm: th1520: choose polarity from rounded cycle counts
+pwm: th1520: preserve polarity after a channel has started
 
-This commit updates round_waveform_tohw() in the TH1520 PWM driver to
-select inverted polarity from the rounded cycle counts rather than the
-requested nanosecond values.
+This commit tracks which PWM channels have been started, rejects
+subsequent polarity changes in write_waveform(), and preserves the
+existing control register bits when disabling a channel.  It also seeds
+the started-channel mask in probe() from the hardware start and duty
+registers.
 
 > diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
-> index 1c05df338e430..3ea0c2e6e5780 100644
+> index 728993998446e..1c05df338e430 100644
 > --- a/drivers/pwm/pwm_th1520.rs
 > +++ b/drivers/pwm/pwm_th1520.rs
-> @@ -139,12 +139,18 @@ fn round_waveform_tohw(
->          }
+
+[ ... ]
+
+> @@ -252,18 +257,36 @@ fn write_waveform(
+>          let data =3D chip.drvdata();
+>          let hwpwm =3D pwm.hwpwm();
+>          let iomap =3D data.iomem.access(parent_dev)?;
+> +        let ctrl =3D iomap.try_read32(th1520_pwm_ctrl(hwpwm))?;
+>          let duty_cycles =3D iomap.try_read32(th1520_pwm_fp(hwpwm))?;
+>          let was_enabled =3D duty_cycles !=3D 0;
 > =20
->          let mut duty_cycles =3D ns_to_cycles(wf.duty_length_ns, rate_hz)=
-.min(u64::from(u32::MAX));
-> +        let offset_cycles =3D ns_to_cycles(wf.duty_offset_ns, rate_hz).m=
-in(u64::from(u32::MAX));
-> =20
->          let mut ctrl_val =3D TH1520_PWM_CONTINUOUS_MODE;
-> =20
-> -        let is_inversed =3D wf.duty_length_ns > 0
-> -            && wf.duty_offset_ns > 0
-> -            && wf.duty_offset_ns >=3D wf.period_length_ns.saturating_sub=
-(wf.duty_length_ns);
-> +        // Select the hardware polarity from the rounded cycle counts, n=
-ot from
-> +        // the requested nanoseconds: truncation during the conversion c=
-an make
-> +        // `duty_cycles + offset_cycles < period_cycles` even when
-> +        // `duty_length_ns + duty_offset_ns >=3D period_length_ns`. Choo=
-sing
-> +        // inverted polarity in that case would round the reported offse=
-t up
-> +        // above the requested value, violating the PWM rounding contrac=
-t.
-> +        let is_inversed =3D
-> +            duty_cycles > 0 && offset_cycles > 0 && duty_cycles + offset=
-_cycles >=3D period_cycles;
->          if is_inversed {
->              duty_cycles =3D period_cycles - duty_cycles;
->          } else {
+> +        let mut ever_started =3D data.ever_started.lock();
+> +
+> +        // The hardware only allows changing the output polarity before =
+the channel is started
+> +        // for the first time.
+> +        if wfhw.enabled {
+> +            let was_inverted =3D (ctrl & TH1520_PWM_FPOUT) =3D=3D 0;
+> +            let is_inverted =3D (wfhw.ctrl_val & TH1520_PWM_FPOUT) =3D=
+=3D 0;
+> +
+> +            if (*ever_started & (1 << hwpwm)) !=3D 0 && was_inverted !=
+=3D is_inverted {
+> +                dev_dbg!(
+> +                    chip.device(),
+> +                    "PWM-{}: Cannot change polarity after start\n",
+> +                    hwpwm
+> +                );
+> +                return Err(EINVAL);
+> +            }
+> +        }
 
 [Severity: High]
-Can toggling TH1520_PWM_FPOUT on the truncated cycle sum break duty-cycle
-updates on PWM_POLARITY_INVERSED channels?
+Does this polarity check break 0% and 100% duty cycles on inverted-polarity
+channels?
 
-For inverted channels, pwm_state2wf() sets duty_length_ns =3D period -
-duty_cycle and duty_offset_ns =3D duty_cycle.  When period is tick-aligned
-(such as 40000 ns =3D 960 ticks at 24 MHz) and duty_cycle is not (19921 ns),
-ns_to_cycles() truncates both so duty_cycles + offset_cycles is 959 < 960.
+In pwm_state2wf(), an inverted state with duty_cycle =3D=3D 0 has
+duty_offset_ns =3D=3D 0, and duty_cycle =3D=3D period has duty_length_ns =
+=3D=3D 0.
+Because round_waveform_tohw() only clears TH1520_PWM_FPOUT when both are
+non-zero, both endpoints always arrive with TH1520_PWM_FPOUT set:
 
-Commit "pwm: th1520: preserve polarity after a channel has started"
-rejects TH1520_PWM_FPOUT changes in write_waveform() with EINVAL after
-first start.  An inverted channel started at a tick-aligned duty cycle
-then fails subsequent non-tick-aligned updates with EINVAL.
+drivers/pwm/pwm_th1520.rs:Th1520PwmDriverData::round_waveform_tohw() {
+    ...
+        let is_inversed =3D wf.duty_length_ns > 0
+            && wf.duty_offset_ns > 0
+            && wf.duty_offset_ns >=3D wf.period_length_ns.saturating_sub(wf=
+.duty_length_ns);
+        if is_inversed {
+            duty_cycles =3D period_cycles - duty_cycles;
+        } else {
+            ctrl_val |=3D TH1520_PWM_FPOUT;
+        }
+    ...
+}
 
-Conversely, starting at a non-tick-aligned duty cycle silently locks the
-channel into normal polarity and rejects later tick-aligned updates.  In
-both cases, pwm_round_waveform_might_sleep() returns status 0 for a
-waveform that write_waveform() immediately rejects with EINVAL.
+On a channel already started with inverted polarity, moving to 0% or 100%
+duty now fails with EINVAL even though constant-high and constant-low
+outputs do not depend on polarity.
+
+Conversely, if a fresh inverted channel is first enabled at 0% or 100%
+duty, write_waveform() writes TH1520_PWM_FPOUT and sets ever_started,
+locking it to normal polarity so later intermediate inverted duty updates
+fail with EINVAL.
 
 [Severity: Medium]
-Can missing a duty_cycles < period_cycles check in is_inversed emit an
-inverted zero-duty waveform with enabled set to true?
+Should the post-start polarity constraint be enforced in
+round_waveform_tohw() rather than only in write_waveform()?
 
-When duty_cycles =3D=3D period_cycles and offset_cycles > 0 (including large
-waveforms where both clamp to u32::MAX, such as 400 s period, 200 s duty,
-and 50 s offset at 24 MHz), is_inversed becomes true and sets duty_cycles
-to 0 with TH1520_PWM_FPOUT cleared.
+Because round_waveform_tohw() ignores _pwm and ever_started,
+pwm_round_waveform_might_sleep() reports an opposite-polarity waveform on
+a started channel as achievable even though write_waveform() rejects it
+with EINVAL.
 
-Because read_waveform() and write_waveform() treat duty_cycles =3D=3D 0 as
-disabled, later calls misclassify the running channel as disabled,
-skipping the disable path and re-asserting TH1520_PWM_START.  It also
-triggers spurious EINVAL polarity errors on started normal channels.
+This also breaks pwm_set_waveform_might_sleep(): exact requests fail with
+EINVAL instead of EDOM, and non-exact requests fail with EINVAL instead of
+rounding duty_offset_ns to the channel's locked polarity.
 
-Requiring duty_cycles < period_cycles in is_inversed would avoid this.
+>          if !wfhw.enabled {
+>              dev_dbg!(chip.device(), "PWM-{}: Disabling channel.\n", hwpw=
+m);
+>              if was_enabled {
+> -                iomap.try_write32(wfhw.ctrl_val, th1520_pwm_ctrl(hwpwm))=
+?;
+> +                // Preserve the control bits (including polarity) used b=
+y the running channel.
+> +                let ctrl =3D ctrl & !TH1520_PWM_CFG_UPDATE;
+> +                iomap.try_write32(ctrl, th1520_pwm_ctrl(hwpwm))?;
+>                  iomap.try_write32(0, th1520_pwm_fp(hwpwm))?;
+> -                iomap.try_write32(
+> -                    wfhw.ctrl_val | TH1520_PWM_CFG_UPDATE,
+> -                    th1520_pwm_ctrl(hwpwm),
+> -                )?;
+> +                iomap.try_write32(ctrl | TH1520_PWM_CFG_UPDATE, th1520_p=
+wm_ctrl(hwpwm))?;
+>              }
+>              return Ok(());
+>          }
+
+[Severity: Medium]
+Can this write TH1520_PWM_START and TH1520_PWM_CFG_UPDATE together when
+disabling a channel?
+
+When disabling right after enabling from a disabled state (or on a
+bootloader-started channel), ctrl still has TH1520_PWM_START set.  The
+final write then sets both bits at once, contradicting the rule later in
+write_waveform() that TH1520_PWM_START is written separately on enable.
+
+Masking out TH1520_PWM_START alongside TH1520_PWM_CFG_UPDATE would match
+the live-update path.
+
+[ ... ]
+
+> @@ -343,12 +368,25 @@ fn probe<'bound>(
+>              return Err(EINVAL);
+>          }
+> =20
+> +        let iomap =3D request.iomap_sized::<TH1520_PWM_REG_SIZE>()?;
+> +
+> +        // Account for channels left running by the bootloader, includin=
+g those
+> +        // producing a constant level with a zero duty register.
+> +        let mut ever_started =3D 0;
+> +        for channel in 0..TH1520_MAX_PWM_NUM {
+> +            let ctrl =3D iomap.try_read32(th1520_pwm_ctrl(channel))?;
+> +            if ctrl & TH1520_PWM_START !=3D 0 || iomap.try_read32(th1520=
+_pwm_fp(channel))? !=3D 0 {
+> +                ever_started |=3D 1u8 << channel;
+> +            }
+> +        }
+
+[Severity: Medium]
+Can probe() miss a previously started channel if it was live-updated and
+then disabled or set to zero duty?
+
+In write_waveform(), a live update on a running channel writes
+wfhw.ctrl_val and wfhw.ctrl_val | TH1520_PWM_CFG_UPDATE without
+TH1520_PWM_START, clearing TH1520_PWM_START in hardware.  If the channel
+is later disabled (writing 0 to the duty register), both TH1520_PWM_START
+and FP read back as 0 even though polarity is already latched in hardware.
+
+Across a driver unbind/rebind, module reload, or similar bootloader
+handoff, probe() leaves that bit clear in ever_started and allows
+write_waveform() to rewrite FPOUT instead of returning EINVAL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-batch4-wor=
-k-v1-0-aace55174d80@gmail.com?part=3D2
+k-v1-0-aace55174d80@gmail.com?part=3D1
