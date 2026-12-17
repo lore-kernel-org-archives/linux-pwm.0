@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797506316;
-	b=EIFEuSDbdL/ticCFp2S8mEkoWtI6+LcWuoHkWY9s3UieiegzRfcO+1N/wsaPvlfWTLQr
-	 hWMImQAh0KKBfBkTg9d8277Ncb4hpjp5aQk4MiBbhDl6prrZW1XfWAT/q3nzfjOnr4IYb
-	 K6Pv6zTKHMVPxgT75cTQjhkYAsRuMtQypVMUbl1KgcIVC4D3rgchV0xz3pArw0F9+VDNd
-	 W2z0bZeSwKVy0A2njfyH0ejUqkbBRPI59t/jNaBfbnPm7HoUJ1dvqh/9D2fIuP8W5dViH
-	 s1CFqR3r9YKJOJqVg//4h02H8tlKad61o5I7CEx+FbtcPSKp1jxGzgmJqRveKmfwX5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506316;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nzYIyht8+hgTmjw+eiwao++Jh1yyeLbo+o1QWhu9DlI=;
-	b=1XENWSe/F/9utMaAd7eopMAr96S7sLRnwLrGG7GlGjPc5DPi0UIUTD0uAySC1j4caIKa
-	 3fYLdaHte87vrTm3ONKmfVPjTmjN1VpAOK88KnjZfZdo2/ABHHGjJUISwbqVD0vkRTUrG
-	 A5llWssk5vUzA0Rtt19KJy3vAcXt89683TrhWz8wOHKZ1SAbdnrvDsgQgvbnDLyvB3W1w
-	 pKyzD9lRkA4CIwXykt3yFLygNhiVNWNpWL9rPfYBIYg90Eth6O4IBoKXiZuPQ8PFNWHOc
-	 nPIyUDItbkDYrT4geYK4+fOEUfr1x6Ysc7asHjgTR9COvxqe86C7pYH384DlnjiPmNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bzSMXf3E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797513443;
+	b=vkEX66evn+duvuTxqHGH/1fNvvtj1sF7YwXJphEVE6d5SGRbHiUipDacdYZjuvBqUpty
+	 YZSguj3TlEs4tpBiQ/JXLHX1u6PbrlbvXoxsNqMHiljLpdkrADGwRkmgR+kcQyT2BmyZN
+	 cjZ5P+ZzPzaeZtFMdZmPJg1VXCeHaIs9L1e8M6CG8ARscCAE/dUtvafgSRoStoz5F1+lz
+	 KPkNYetPdw2OIcrG6Ga0M2872FiZVPukpUh9h/YXfxL112HApYsNM+tM690HptwSkKc1B
+	 Q9T4QRXXVXphiAtgXK3tX0Pd9s6+ApUTgyI0D9PIu29awQf6fqv163GTo9tB+VEagEA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513443;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6/kd3yjrBBNssCjdUMfI1/d/jbYb495kMG4Kz0ys2hA=;
+	b=KlFFvcBUfb/wdfSre8LLuTEHqqoHjQ7sZA5bnLMYh/gLPbL5MGK3mkluenGgN3XObuEI
+	 LwZhWJTmXVMywtTtdKl44kvN9KI656/iRmcdVZD2C287ztvsLsK1SGV22a1T1TaAqjUcP
+	 VE6N7+ctLixJj4Ju0IPfZytk4pL0wdpIH9uURlqAPc2/+IOv9fyQBq6djM8key0PCfH4Z
+	 GhqBs7NRWVZpIVALV5UVpytIP4EtiB4raOqM6OIztYnxHOLH+kSdyizKawApLcqkizX/f
+	 nfCNhRK4bEACfMUbCQqOWkEMJws0oS9OvIPuq2Lv+uKW146lUjoKZ/auwk1s1mU97cw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Il71vkx7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B5F606A329
-	for <linux-pwm@vger.kernel.org>; Thu, 17 Dec 2026 11:18:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B5F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3EE606A323;
+	Thu, 17 Dec 2026 13:17:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bzSMXf3E
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so6665605e9.1
-        for <linux-pwm@vger.kernel.org>; Thu, 17 Dec 2026 03:18:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797506314; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fyYp99ao2DuuPxl2cq/Batvr2L4MwhCKESRDnR5ynzvy652bc+EN4i2AnW4I0KLMz1
-         UZ+x7/NgreTeoxN/Fa3ScPYJd11sdPp7vNkn7Nq8N9WCILBliI1WIHMB5yxeWukSAsGV
-         ViEdc9R+J//6+OP5rK6SjsiHNsfRYBreJ06tTQastsysD0dnBELM6P8VLGKit7Kl/yea
-         q8z9s4frhxaG8FEHX908NLp87CvZ6TrswPTaD4F/h0S/ITwrXHUR3v3mFWYFcXDvJFFN
-         JxNRLEGbPQO+yAbVSaV68onSE93J+4e8j45TNENeWvSlapq9xmlO3/RiI28h5zhDLpyw
-         Pn0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nzYIyht8+hgTmjw+eiwao++Jh1yyeLbo+o1QWhu9DlI=;
-        fh=INx2dNxBo7ixNAiojWSipSnqppqJHFXM0uYiJQh/zcA=;
-        b=bqOg3PphKiU8z727ybt03NpMDC5FjA+lQoi8kr031FCz+O5EUD+Cl0Y7joUnnxEd8A
-         FemF4L35uS2pZEj3319D1dpZBIoH2iDjox/TAXBDHPOwJ8T7FutXkdY2618VtqJn+oY/
-         SAyaaUtB1WtB+bboIMCjkT2WPrFWsn0FjZkJPw51UehuAbS3N5t6+CR+PvXhAR74gPmf
-         oEt71+HMRA/yyknny235EJ05aTl/5RUxF9uAwAFlqpgogZqHfRB8HvQ/5x+l68lmhDlM
-         otbWiwEYyiWc3iHv5M0ZI2kUcmPBUdrd/JZirBJsRWl+P+3e9DtEsAZn4fkxbVpgAd81
-         AtLw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797506314; x=1798111114; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nzYIyht8+hgTmjw+eiwao++Jh1yyeLbo+o1QWhu9DlI=;
-        b=bzSMXf3EVJWrZ/rbKWVPkmKh6w3EeNYluA++GLEJpLRJnq0jnkKd8uHD25BHuGHxkL
-         9XGnmkdMX+AKohpUZk046K/HlZEbCpYAslPXOVhg1hicQpQH30O8zm32v7lxrHRkCM8L
-         bpzdrqjTtLDLBxdKxIfoiM5KuLAkAnSsJLGY+LD7mDWUOUWwGkyolJ4fkrJ0YUauG3RV
-         uFyNX6txzO02+P7Ewq8kNkBEjbIv8U9DsTEWgitGVR3x0Rsh3zixlLCKNk1gucontk2M
-         ueMViIarFWIuuQ393/XuEavSmSM9k/CC+GQy782aKVGYePQH1fpga2ozp6unfumSjVf+
-         Kyog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797506314; x=1798111114;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nzYIyht8+hgTmjw+eiwao++Jh1yyeLbo+o1QWhu9DlI=;
-        b=Wm8HUKO0bQH7/F86CjaaULYuX1xKJRsXGEmT/Jh+y6NwwmCEXN5mDN4Fwlseovwi4r
-         PwB8PDP0q99gTO/w6sx52Xg2bslvDB2FwbE1BhTmyrtgkRx25kIDtpown3t5zAYmRsLI
-         PkmRnPR9wErXYYRtNWzCc6lXdcdmcgABtSBfXPiOPHsxdhXJ5z8n7nkknMRIEFFGj2Z1
-         7bo/Np9E6u0/cU80h9d4tRQ31TOhMZA00Y9a/0hAx4lWrp6NH831tUrTDezBpdwzxTa1
-         9Cw2WQ0A7KhsoZz56hPJIYvZceRxaatsMBVR65vOQ9Udd/IpGSpiwwrfj8z8fvxRVsAz
-         fG9Q==
-X-Gm-Message-State: AB4q+uFCvEeFTAbY0SkAhEQPb+kxwTX406LuetmYbeR4R0nAupAlKPkp
-	N1Bb2VN4aRWJ6uCjRfqH3K+ifSM3s93aYQkMTBpd4qeUssglS9sCGc4Zp9Gv5lpp5ZP5yWbsGux
-	phtemSbI3r/R2LoX6FFRDT+2icJ7Fz0PF+qpViwrqzLkIMMA=
-X-Gm-Gg: AZFdTZeZzcOiatThIx9slW50clHddza8bXsnp2JQ8en0+QJIfOeVWA9D60upALpHjsp
-	qrNw4UGkle1ctFmSug4zmsxlvt0lPfNLEqq2oxMITdrShYbxXy7tXb+Qx6PzIPwR76I8L1Ofqte
-	4E9Tw9Fg2TWTl+4Xwo2D6w8QmV+jsMode5P7MjOPmwQCNZDIMND0nJkzO00B9LrQLvnaIwFXErU
-	GzttuZzApsNUGsp2QWMoFE2d2FjBRFzXjKviDO27Z7J8w93ujJ4OAlP9SbQcwZyZX5BVLYI9KpQ
-	n7dXATjQIkTxQkjdDmoXqlCWnYR7ujUTduhI8aMlHtiRlnkE69B1A9bEv5zBoPlF6zeJXvM/wNT
-	MeORl87o7bMAPSFjqjqs4Fp6PWGO+urI3foKUrDjbRPg2d8v3Je7tgDTIMPYDm47uo9mDPt+6r/
-	okJzxf2ZxrXQtLZGQKHzZ93R6abQGM26UhNS+3
-X-Received: by 2002:a05:600c:34cb:b0:4bd:8f9e:f225 with SMTP id
- 5b1f17b1804b1-4bd9df4bd02mr28411885e9.2.1797506314366; Thu, 17 Dec 2026
- 03:18:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Il71vkx7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A89AC1F00936;
+	Thu, 17 Dec 2026 13:17:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797513443;
+	bh=6/kd3yjrBBNssCjdUMfI1/d/jbYb495kMG4Kz0ys2hA=;
+	h=From:To:Cc:Subject:Date;
+	b=Il71vkx7xFi6cy1PfzZG9C5JBvAxbFSANYjoi20qhJ6S4fPV0nW2tLsQjsqD+S8d5
+	 aWObiVb4sQtjwkj6RndOTlx79caVeVjdIJ4YPDHZEq6XeczfXBT8X/4y6uCQmQhxnZ
+	 Iu/4GXHoV/47DR7zPk2iWLqwyeF+al2RAIlMw4jjAlxEgBAFXMfa2wjLQdlejlIYoj
+	 DcGaDD/C0kTc9Pi8M7ZMx7yY7dV06dCAax7S3+6ou2V1VLmKwBboZB0Io0qVJYGTRg
+	 jHiYjpbamLTIuCOB3c46bfDaEjpipckgeUP6YOQCbJAAtpxhkYXd9iYGQH77MAc7bm
+	 S8a1BRhv908bw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Sai Masarapu <Sai.Masarapu@imgtec.com>,
+	Andrew Bresticker <abrestic@chromium.org>,
+	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>,
+	Naidu Tellapati <naidu.tellapati@gmail.com>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	linux-pwm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] pwm: img: Unregister PWM chip before disabling runtime PM and clocks
+Date: Thu, 17 Dec 2026 13:17:08 +0000
+Message-ID: <20261217131719.2704773-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -104,66 +64,59 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-batch4-work-v2-0-41a94471a302@gmail.com>
- <20261217-batch4-work-v2-2-41a94471a302@gmail.com> <sashiko-outbox-274911@kernel.org>
-In-Reply-To: <sashiko-outbox-274911@kernel.org>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Thu, 17 Dec 2026 19:18:15 +0800
-X-Gm-Features: Aa3M54rGnLgcjKliodz7XZpCJ2WfFItomRi4aCJ9z4EA9tv7makWKwQ17rqP-9c
-Message-ID: <CAGdLfDf_a5GRTJphB_QhP+u+7WH8OZJt62hwB3yoEH_E9uk4JA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] pwm: th1520: choose polarity from rounded cycle counts
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pwm@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 09:42:23AM +0000, sashiko-bot@kernel.org wrote:
-> Does round_waveform_tohw() actually report success for this case on top o=
-f
-> commit "pwm: th1520: preserve latched polarity when rounding waveforms"?
+img_pwm_remove() disables runtime PM and gates the PWM clocks via
+img_pwm_runtime_suspend() before calling pwmchip_remove().  While the
+PWM chip is still registered, a concurrent consumer calling
+img_pwm_apply() can access the controller registers with clocks gated
+and runtime PM disabled.
 
-I'll update the commit message to reflect the behavior after patch
-1/2 and incorporate any further review feedback before posting v3.
+Call pwmchip_remove() first so all active consumers finish before
+disabling runtime PM and suspending the clocks.  Because the PWM chip
+and its driver data are allocated with devm_pwmchip_alloc(), they
+remain valid across pm_runtime_disable() and img_pwm_runtime_suspend()
+until devres cleanup runs after img_pwm_remove() returns.
 
-Shengqiang Zeng
+Fixes: 277bb6a29e00 ("pwm: Imagination Technologies PWM DAC driver")
+Closes: https://sashiko.dev/#/bug/linux-b06bab8d-dbf2-4ba2-9f5d-c5e141076abd
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-<sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8817=E6=97=A5=E5=91=
-=A8=E5=9B=9B 17:42=E5=86=99=E9=81=93=EF=BC=9A
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] pwm: th1520: commit message misstates round_waveform_tohw()
->   status
-> --
->
-> commit 2f49b12809e57c7ed2793855af0dd7c345d64c31
-> Author: Shengqiang Zeng <poilandgginchi@gmail.com>
->
-> pwm: th1520: choose polarity from rounded cycle counts
->
-> This commit updates round_waveform_tohw() to select the initial polarity =
-of
-> an unstarted channel using rounded cycle counts instead of requested
-> nanosecond values, requiring the rounded duty cycles to be strictly less
-> than the period cycles.
->
-> > For a 3000 ns period, 1500 ns duty and 1500 ns offset at 1 MHz, selecti=
-ng
-> > inverted polarity from requested nanoseconds produces a 2000 ns offset
-> > after rounding. The callback reports success even though the offset gre=
-w.
->
-> [Severity: Low]
-> Does round_waveform_tohw() actually report success for this case on top o=
-f
-> commit "pwm: th1520: preserve latched polarity when rounding waveforms"?
->
-> That earlier patch already sets status =3D 1 when the inverted offset exc=
-eeds
-> wf.duty_offset_ns (2000 ns > 1500 ns here), so the callback returns 1
-> (rounded up) rather than 0 (success).  Relative to its parent, this patch
-> avoids unnecessary inversion when normal polarity succeeds with status 0.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-batch4-w=
-ork-v2-0-41a94471a302@gmail.com?part=3D2
+v2 => v3:
+ - Resubmit standalone after patches 1-4 of the five-patch v2 PWM series
+   were applied
+ - Remove the redundant pm_runtime_dont_use_autosuspend() call (driver
+   never enables autosuspend) and rebase onto latest linux-next
+
+v1 => v2:
+ - Clear autosuspend in img_pwm_remove() and document why driver data
+   remains valid for runtime PM callbacks after pwmchip_remove() (Uwe)
+
+ drivers/pwm/pwm-img.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
+index 34e6d68b1d0d..d7c51551abaa 100644
+--- a/drivers/pwm/pwm-img.c
++++ b/drivers/pwm/pwm-img.c
+@@ -337,11 +337,11 @@ static void img_pwm_remove(struct platform_device *pdev)
+ {
+ 	struct pwm_chip *chip = platform_get_drvdata(pdev);
+ 
+-	pm_runtime_disable(&pdev->dev);
+-	if (!pm_runtime_status_suspended(&pdev->dev))
+-		img_pwm_runtime_suspend(&pdev->dev);
+-
+ 	pwmchip_remove(chip);
++
++	pm_runtime_disable(&pdev->dev);
++	if (!pm_runtime_status_suspended(&pdev->dev))
++		img_pwm_runtime_suspend(&pdev->dev);
+ }
+ 
+ #ifdef CONFIG_PM_SLEEP
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
