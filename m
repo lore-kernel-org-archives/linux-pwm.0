@@ -1,50 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626043;
-	b=KyXZbE4pxjcN1Fv+V0BZA4UdrshJfz4elKy/UjJRYjSRwTdX2vLv6IjZVQZK3NS/mZOg
-	 h68xFMtp1oDXRnJXPWm3Hjb47iCp7BqaLxRIKwz9QlsZru7gm9lh4BO6SZUTCwN8fTwKb
-	 r2FAM0iqjB02ERtBhsbMJZmidnj35HJSP2xbKGYpXF6/KgVKjqj0uDzrO61lMoMjH2yeU
-	 M1GzcUD1ktxKFXH+SzETaX++Qm/i4zxWOGIcVIh/H0mimIB6XhRIYTbu0OHZVCQ9ng82B
-	 OYelW5Z29GQqLVMEjyq/2ZXwyC2vaJt2y2bGRrpP8l8WfNULhmtHOR5+4OKfKJB8Mcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626043;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=jb4pTCf4Z8+yZVsFjsvzRTvJEs59Gvdli0++8gsVDBg=;
-	b=Si45uanVNetsNdDP5T5BsUzC3FXWRyMDzeSZOTTx6kgaXbHrknKxMfsxEoX5DckiirsL
-	 SQdTMZIL7TWPNoDQDlnzvgX1gzjPXuaqv/yXIfJ2szSNNWleDSf3W1BIFptbnTa9T/e3l
-	 gPOAfqBSU4Z3hx62djJkM0C83a0ZtgbO0rh5/NA6MN6TsJtD5urTaPOKnz0wt/OewpQWo
-	 5fgHx3katGhC/1aC8IJZWADWm9jM3+qme2d456dTnr95gQHLzPzoS6yG5ZSb9Y60FYBI3
-	 bsyNZzfJ6LjuTFnNTgXKqCY6nObsCGhhUIcXoJkXuRi0824EiRbYfIyAVeZ04x/LMMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmY5W8lc;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797678490;
+	b=hk7X6LopXUGun7T79jb9Qgl8uFXYXAwITbqrcbsCq+fD4hcQPgMvfZHVdotqdrJBCcTJ
+	 f1JhcGVsscaWjzt/KZrm/MJ9vUSCP+834n4Jp0Td9rSBwtVIqd+OwGoSncsKOEbEWXGwc
+	 76axokRcH+B9vNhnvZrx2V+g51cSSCuGGroifD/ZDc9YtQ9yUU9tMj6h99Zd6fpslUzxY
+	 wXPXB13a6sFW8QvWvbZJBQstRLCI0/8/glxVjfPxjOa36c/mf1Ovh5HLYbtCxyipMbwck
+	 Msgr41xKnsbSOe2OpYuec3BP+AnkBJjR+Drz3n7U/V7zTuTZ1o/7Rv7FkEeY9bigINA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678490;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9/80+lfCgeeZIQR5M4+0GsbXXeBUmYNCsPWvf8huv3k=;
+	b=Zou9COQTlgZ2RQKNVCKZSNN7eq0rE9HWbQcp0EeM/ix5vta4i2v+nKD75BZvS7S6pEQZ
+	 +bZNZ8TMEZdSh61Mck/iwRxY+RIwL04CvmE2Vs658fdmmeXhR0y8leGgYixeSQpaLUvUy
+	 i+4s+UCeH7lcuIuJXywENBAn6VLy5Zo9/3y4MUKAc5jQZLhMn3HGb3FtLHppNVk5mp6iC
+	 vON0hVbqfap0LRkME3WSgtark4RN7YtdMfQDg6oajzoBeTrD4jAIRmceOnmkamymxsA9s
+	 62KZayR5kVWPzczdSn/guPMRhNnAlicSEzEpn+vTZZEuU5ILdPrzEufj51qHfp69Y6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lq07nos7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F6D606A32D;
-	Fri, 18 Dec 2026 20:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A59606A333;
+	Sat, 19 Dec 2026 11:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmY5W8lc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E6561F000D9;
-	Fri, 18 Dec 2026 20:34:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lq07nos7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797678490;
+	b=dZhQTIkAM8mzy1kT8TTRKCyaXHzyVvDejZykhh1n/2qYa4MbDd05XUwui4h865OgdmSC
+	 Kda9VpWRXQWHzy5oRpnleNgaz8QeyQNdlW7ok/PPr3EaW3soXRxvDGLF+ibdHeh4Yrel8
+	 yPzskGIvldXlAOuSWXfnGk03D/Zd9+P8uv7G11W9gykuV18Ivf1ZLhCq9B2+EYWYVY0oD
+	 yZnO/WUjo4C6eoWq/CED57H/ByXcLxfYxnqX1+Tux54uCvEjIP4uG04ogKpO48k7Z1gZO
+	 bQa5STgeMnz6f0fTlkBmqmQ3odHa53btpFA6S/VlbXOtjGqGJz4x1ZPqL/HfO6rDQsA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797678490;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9/80+lfCgeeZIQR5M4+0GsbXXeBUmYNCsPWvf8huv3k=;
+	b=FsFAuyvOjc8H4YZkyfJVyjql0Ifx2VZA5W6lgAvXL8CCxKc+cOZzGqEmqPrGSgq5i1Jc
+	 uDFjSGC+LwsJQPMJO6BrypIWaDp7B3zBbzki57uzqPV02m7hxoBrXb9PwV5uRaNSotW0o
+	 CllyflF9dh5zBeoMu0lvKDx6tzIXhIHTqNCzeY79JDZ5YGOHNNJ+Lh4a7ZeYwIYmdXogr
+	 dPWA7Nm00YSYX+tARa0Dq+NSJM3mdjoq6+DAEbSBgbM7OcRrOmLkqbdBkiMk4mbkfVqKC
+	 W4I8wtDccqUASLc1OHEwYXbad4SdXEfmPaM7yVXt5AlJvbvO+hy/ujjWbZe+KImqw7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 809091F000D9;
+	Sat, 19 Dec 2026 11:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797626043;
-	bh=jb4pTCf4Z8+yZVsFjsvzRTvJEs59Gvdli0++8gsVDBg=;
-	h=Date:From:To:Cc:Subject;
-	b=KmY5W8lcrR/sssCxy5/UPIw2D8BumETfPvjVhROd0hS0FVAcF0ZVVklCDqQyUdmbj
-	 vS1CTLwlfKEji+KyveYN9YSra5Dc+QxptMRVmlHrKaGAKPIub8Hx4Z2FJzi6LFCwHe
-	 gY7RyCOPgr9o6ekgB8OEffSf90wFdSqm9ebMpc5Y3Ek/sPZn4ZURu9WmJx0HXCBtf3
-	 9DwHNandPe/fNr5I9dPhRiwZ3XrIPAruFjeZDA3m/ESbQRppPeW7QS/vqXQqTzTtrS
-	 elHn5S9fM1RBcy2W0mVfG0unT96gPjIPkrKpTtb21k49W1B1wuWhkRKc8J3jXAUvxC
-	 UEfsz/JR0iAjw==
-Date: Fri, 18 Dec 2026 21:33:58 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] pwm: Changes for 7.5-rc1
-Message-ID: <ayWTepvgCSNXp8WF@monoceros>
+	s=k20260515; t=1797678490;
+	bh=9/80+lfCgeeZIQR5M4+0GsbXXeBUmYNCsPWvf8huv3k=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Lq07nos7qvP9YwA5nxYl2ZoSRWzyllsFh9GlCs9pTOHS1i80ux0HcNCXZgrxH0Xob
+	 x5B8HE92CAhsXsHMjOFNkQPaaGCaz9yrsaptD2U4sphhzHSIIBUvFL1Q+SaKdH+zGW
+	 T8w7xcmkIttu4eu1Hl+ZW9yd4RsWwmAQCxkNE18k4Wf/hKy907CwJQSrcEcqDMCPWx
+	 mh48NsciD01bdj6w1c/bMQ/nbNyLZ17ERrXI3ixHRVg5bErXvPP8Wvzch0HlLDSs9f
+	 fpqfAoHAPHJLUwTU0uKYea8E/ZElpIWt6CP99eH32K8L4KnsRLsxZoRxWEbqbkVtHG
+	 blYCBdCsfj3Kg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F25205582A;
+	Sat, 19 Dec 2026 11:08:08 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 11:08:08 +0000
+Subject: [PATCH v4] pwm: Don't read the chip after dropping the reference
+ in __pwm_put()
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -54,155 +83,125 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uxitctnc7eux3hdw"
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-pwm-v4-1-b4b691da5f67@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAJdlJmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyTHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NL3YLyXN1U40Sz1CTLREtTkyQloMqCotS0zAqwKdGxEH5xaVJWanI
+ JSKtSbS0ASh1kiWcAAAA=
+X-Change-ID: 20261219-pwm-e3a6eb9a954b
+To: ukleinek@kernel.org, m.wilczynski@samsung.com
+Cc: linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678487; l=3858;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=I+GerU21ksTKGbbdAvkI+VvSgGIuimmnFHopdaR7Zi4=;
+ b=UoRtj2O83XtpmynAhdnWWaavjpub8IVCRuqgdGBnOKVhMk+p0k1k7NClNXGBKbFt3wNJW0F1D
+ soYr8icEcRqDnPWkevieeSAuLZuhfkP5nTalTrBdmIVSJ7jvtWiXi0N
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
+
+From: Suyuan Wang <stevewong@hust.edu.cn>
+
+__pwm_put() drops the chip reference the consumer took and then reads the
+chip to drop the module reference:
+
+	put_device(&chip->dev);
+	module_put(chip->owner);
+
+If that put_device() drops the last reference, the chip is freed and
+module_put() reads freed memory.
+
+Usually it is not the last reference. An open /dev/pwmchipX keeps the
+chip device alive, and a consumer that is linked to the provider with a
+managed device link is unbound before the provider puts the chip.
+
+It can be the last one when the provider's probe fails after
+devm_pwmchip_add(). A consumer can get the PWM while the provider is
+still probing, for example through a pwm_lookup table; the device link
+is then created in the consumer-probe state. When the provider's probe
+fails, devres removes the chip and drops the provider's reference, but
+the device link only becomes dormant and the consumer stays bound. When
+the consumer is unbound later, its pwm_put() drops the last reference.
+
+With a test driver that forces this order, KASAN reports:
+
+  BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
+  Read of size 8 at addr ff11000004b85530 by task swapper/0/1
+   __pwm_put+0x21c/0x260
+   devm_pwm_release+0x23/0x40
+
+Read chip->owner before put_device() and drop the module reference
+afterwards. The module reference has to be dropped last: Rust PWM
+drivers set chip->dev.release to a callback in the provider module, so
+the module must stay loaded until put_device() has returned.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Changes in v4:
+- Go back to the v1 code: read chip->owner into a local before
+  put_device() and call module_put() after it. v2 and v3 called
+  module_put() first, assuming that the chip is always released by
+  pwmchip_release() in the PWM core. That is not true for Rust drivers:
+  rust/kernel/pwm.rs sets chip->dev.release to a callback in the
+  provider module, so the module could go away before the release
+  callback runs (pointed out by the Sashiko review of v3).
+- On Uwe's question on v1 whether the compiler can move the read of
+  chip->owner after put_device(): it can't, as put_device() is an
+  out-of-line call that may free the chip.
+- Change the subject to match.
+
+Changes in v3:
+- Rewrite the commit message to describe the failed provider probe
+  case and add the KASAN report. No code change.
+
+Changes in v2:
+- Call module_put() before put_device() instead of reading chip->owner
+  into a local first (Uwe).
+
+Tested again in QEMU (x86_64, KASAN) with the same test driver that
+adds the chip, lets a consumer get the PWM through a pwm_lookup table,
+and then fails the provider probe. With v4 there is no report.
+
+v3: https://lore.kernel.org/linux-pwm/20261217-pwm-v3-1-7b0fd5aed642@gmail.com/
+v2: https://lore.kernel.org/linux-pwm/20261119-pwm-v2-1-fe761df4f272@gmail.com/
+v1: https://lore.kernel.org/linux-pwm/20261119-pwm-v1-1-adeff0cc366a@gmail.com/
+---
+ drivers/pwm/core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
+index 4c6d716e5fde..8988a7dbe5b1 100644
+--- a/drivers/pwm/core.c
++++ b/drivers/pwm/core.c
+@@ -2020,6 +2020,7 @@ EXPORT_SYMBOL_GPL(pwm_get);
+ static void __pwm_put(struct pwm_device *pwm)
+ {
+ 	struct pwm_chip *chip = pwm->chip;
++	struct module *owner = chip->owner;
+ 
+ 	/*
+ 	 * Trigger a warning if a consumer called pwm_put() twice.
+@@ -2038,7 +2039,7 @@ static void __pwm_put(struct pwm_device *pwm)
+ 
+ 	put_device(&chip->dev);
+ 
+-	module_put(chip->owner);
++	module_put(owner);
+ }
+ 
+ /**
 
 
---uxitctnc7eux3hdw
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: [GIT PULL] pwm: Changes for 7.5-rc1
-MIME-Version: 1.0
 
-Hello Linus,
 
-the following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git tags/p=
-wm/for-7.5-rc1
-
-for you to fetch changes up to ec556da6a372f7799edc2053a39a5c9f5ba790b2:
-
-  pwm: img: Unregister PWM chip before disabling runtime PM and clocks (202=
-6-12-17 17:17:34 +0100)
-
-=2E This is the first development cycle where I have the impression that
-many AI supported contributions fill my review queue and there are still
-more patches open in the PWM patchwork than I'm comfortable with. I plan
-to work on my workflow to improve here and get back on par with the
-submissions.
-
-Apart from the topmost fixes by Lee Jones the changes are in next since
-next-20261209. It merges fine into your current master and there were no
-reports about issues from the next integration tree, so as usual I don't
-expect any complications.
-
-Please pull this during the upcoming merge window for 7.5-rc1.
-
-Happy holidays =F0=9F=8E=84
-Uwe
-
-----------------------------------------------------------------
-pwm: Changes for v7.5-rc1
-
-The big part of this cycle's changes are small fixes for corner cases
-in individual hardware drivers. Apart from that very few changes from
-the usual mix: 1 driver converted to waveform, 1 dt binding conversion
-to yaml and 1 driver for an obsolete platform removed.
-
-----------------------------------------------------------------
-Alexandre Mergnat (1):
-      pwm: meson: Convert to waveform API
-
-Jeremy Dean Clifton (1):
-      dt-bindings: pwm: Convert NXP PCA9685 PWM controller to DT schema
-
-Joshua Crofts (1):
-      pwm: img: Remove redundant pm_runtime_dont_use_autosuspend() call
-
-Lee Jones (7):
-      pwm: loongson: Fix 32-bit control register truncation in pwm_loongson=
-_set_polarity()
-      pwm: axi-pwmgen: Enable clocks before accessing hardware registers in=
- probe()
-      pwm: mxs: Return early when disabling and fix error-path clock leak
-      pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
-      pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
-      pwm: tiehrpwm: Enable runtime PM before registering PWM chip
-      pwm: img: Unregister PWM chip before disabling runtime PM and clocks
-
-M=C3=A0xim Pedraza Padilla (1):
-      pwm: tiecap: Implement .get_state() and keep a running PWM
-
-Pengpeng Hou (1):
-      pwm: sti: Select REGMAP_MMIO
-
-Priya Bala Govindasamy (1):
-      rust: pwm: Track the owner module when registering `Chip`
-
-Rob Herring (Arm) (1):
-      pwm: Remove orphan HiSilicon hibvt driver
-
-Shao Mingyin (1):
-      pwm: dwc: Fix 32 bit overflow when computing duty/period in .get_stat=
-e()
-
-Shuoqi Yu (1):
-      rust: pwm: Remove unsound Device::chip helper
-
-Uwe Kleine-K=C3=B6nig (2):
-      pwm: tegra: Fix value discarding for duty and period
-      pwm: lp3943: Mark parent device's platform data as const
-
-Xianwei Zhao (1):
-      pwm: meson: Use bulk API for per-channel clocks
-
-Yu Zhang (1):
-      pwm: gpio: Unregister the chip on driver unbind
-
-Zhu Jun (1):
-      pwm: atmel-tcb: Fix the channel restart write on resume
-
- .../devicetree/bindings/pwm/nxp,pca9685-pwm.txt    |  27 --
- .../devicetree/bindings/pwm/nxp,pca9685-pwm.yaml   |  62 +++
- .../devicetree/bindings/pwm/pwm-hibvt.txt          |  23 --
- drivers/pwm/Kconfig                                |  11 +-
- drivers/pwm/Makefile                               |   1 -
- drivers/pwm/pwm-atmel-tcb.c                        |   4 +-
- drivers/pwm/pwm-axi-pwmgen.c                       |  20 +-
- drivers/pwm/pwm-dwc-core.c                         |   6 +-
- drivers/pwm/pwm-fsl-ftm.c                          |  12 +
- drivers/pwm/pwm-gpio.c                             |   2 +-
- drivers/pwm/pwm-hibvt.c                            | 285 -------------
- drivers/pwm/pwm-img.c                              |   5 +-
- drivers/pwm/pwm-loongson.c                         |   2 +-
- drivers/pwm/pwm-lp3943.c                           |   4 +-
- drivers/pwm/pwm-meson.c                            | 442 ++++++++++++-----=
-----
- drivers/pwm/pwm-mxs.c                              |  34 +-
- drivers/pwm/pwm-omap-dmtimer.c                     |  54 ++-
- drivers/pwm/pwm-tegra.c                            |  34 +-
- drivers/pwm/pwm-tiecap.c                           |  71 +++-
- drivers/pwm/pwm-tiehrpwm.c                         |  19 +-
- drivers/pwm/pwm_th1520.rs                          |   1 +
- rust/kernel/pwm.rs                                 |  19 +-
- 22 files changed, 507 insertions(+), 631 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/pwm/nxp,pca9685-pwm.t=
-xt
- create mode 100644 Documentation/devicetree/bindings/pwm/nxp,pca9685-pwm.y=
-aml
- delete mode 100644 Documentation/devicetree/bindings/pwm/pwm-hibvt.txt
- delete mode 100644 drivers/pwm/pwm-hibvt.c
-
---uxitctnc7eux3hdw
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslmLQACgkQj4D7WH0S
-/k6vFggApC7ES/SZ+7+RSrVt7295J5PgOvQrc+agoGYiOrwOH9ek6uBAuRvGWL0r
-WbiJGmt/Yc4Nrpx93cz8ur4V+6mSCGJdtZXQujSklYesuwy5lpqqrx4n+IKOn1Od
-YaGnXlC1J04dasfQ9UQG+Um6xVwjeL54UAUoERGk/t1m3MVKAQNRK6xH4CIJBZSe
-dJfGW++D0odqlyFzaVCWErjF0NHR+IdjujRj7ZlimBB+y67hJTPVhRfa/dOlJejB
-QvzRYSdbDGjs9pP4LNWR37mBb5l1oWuMIXu0/R0alPeVe6eluIDgCA90kQ3KjUPo
-0+27FBN1A+w2Zz2BewwyISvkd7+0wg==
-=4UGu
------END PGP SIGNATURE-----
-
---uxitctnc7eux3hdw--
