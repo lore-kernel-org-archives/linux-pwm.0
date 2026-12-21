@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838902;
-	b=1MDbvX91YhUyjEs2w5eZGB0QFHCSST3y+df/Dwz4L1kih58IRhSUa2vHlmsCnI5spvdM
-	 J/Fe4cGdcxydthUUuXyjWxcpIw1AE4IbDlizyT6PGmafVi9uLm/WebhQsLOkXXBhXV74l
-	 8Hx3lXQ9wcqLUX+GE0hq7wAGwHY/vpdy5S1JskacY32ZMHuVGn2S7NEWb7aErQblZhK02
-	 Fy8pxGzUnny3FAvupVyL5sbiLMuwG/JWk39HWNPBwtkO4zH9RYljezSNbQsVLy/3Qp1rw
-	 KrYbvOxRlZV9C2X+vO5PleyKspqekQVyrb/8n9I0qshyNfvnNbgTW5F67SAKkKu0qwg==
+	t=1797839512;
+	b=Es+BH91EYJhAzw8OoaRnK0le5CTx4ODHcWDud24HMblcq935obEEeLZ5mvlwTjj1w9Q0
+	 ESNQV1wh6tC9KIl66UfmgHaFc1Ea9Gz4p0JY8BXKolCt19ljT3mHcRFQUcF/uads9M2bo
+	 QZMHlEj2FyzEtDd71uz7aIZjUwSWDeSZJxKqHlQQyEBSIm15LilCZRbvevQMvkjtPUwDE
+	 WaKj1cKkAaY5wAHnGW6a3RFmFKMqX/ZWf0NVhG5nZJS+3Mh/9xHs6jkuw1I/UCg8MQTha
+	 EHoeSSt681g7LGyJ55Vbl3wfK3Y8Bk9cZ2wFmO0fyEWg/hcO9bfV8atsMmhgVnb+PcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839512;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wIfXhSfIhkdemFf+/EFNS/gGnnvRUj3JExZega0iHz0=;
-	b=IBbXygEtCWDhn3zartKlwxm1bOghvamoENAOGaa6AKCdw+kfHMYsSlT4t1osdLqJoqIW
-	 tHDQmtUo681pzhNUJryM+UjsvQz5qU3fTGWdY02MwfYlltnEbmceBPENKq6XB486c4pWY
-	 4AOfi4HeSKx/LK/0Qh0SVDGwsnPHyaSrVG41cLz3nGseeoWfgx2bSBK02PV1Y9ze+TF9T
-	 3UM5p9Q54JqlCRZRlpW9PkFELFhyiHAzGd7gNliAnEQpYw+24KjwVBuguPzKaGZz9tkZW
-	 KqINMx0gkISLPwL6wiO8m6FFAb/YGd/xdhcNaMeu+wby+HlingwvUv7gEHk7/hVKYcA==
+	bh=jP/6stOF75+E7+TnikLjMLctgyPGsZ37OpQA27QjcJM=;
+	b=IxtCeUXS60h+HO/M2h5X3V3MJd6jc4SwEplC4QFgc0azFSHcTDF0V6xHHLBgecZBucl6
+	 g9DUr/g0OSJWma9Jvuk7n44XvQw0eaMv0FDSzYiNGPzCQUcCj1aDCDhxaUx0C9uUcVBvN
+	 YmYyhBM2mI6CEECUFAqTOpVokByuhIPvB+tNYnez1iZdpn09k/u+xTHiXwyhrvEbdA2Dr
+	 mcs/OXK6POivIij4J0beGd4TicP73cuWt3mfNz70JBZk2PWNL4WLShssQqgB0etq/MXrB
+	 OKsErAQTLntvlZMMAXJ1Xd5TZJg+SUUu3ZI7UHaWqPt0KI2t91H9tyzlm8pCmJ2fZ3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1GKj7ma;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRg9pETA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0E606A31A;
-	Mon, 21 Dec 2026 07:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A3B606A31A;
+	Mon, 21 Dec 2026 07:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1GKj7ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982EA1F000D9;
-	Mon, 21 Dec 2026 07:41:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRg9pETA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3ED1F000D9;
+	Mon, 21 Dec 2026 07:51:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838902;
-	bh=wIfXhSfIhkdemFf+/EFNS/gGnnvRUj3JExZega0iHz0=;
+	s=k20260515; t=1797839511;
+	bh=jP/6stOF75+E7+TnikLjMLctgyPGsZ37OpQA27QjcJM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g1GKj7maONuQTUUChglXp8MaCMzcjBDB8lAkVZu4rL17UozSZ8vWHRdU8GdIfn1xe
-	 r+4DtK7j+g6gQ0PCIcTtcwrzExo6vMViBQytBD02dmllqkvdHD3BjY3D3Xw/g7/3RU
-	 ofGxOn6ssp2qWm/XELIE0ltZXJ2JCaUGawmwjGNN1DBDihKECJ/Pc0b6cgxd7gArfG
-	 ponHs+0b9BlfFeLmVJmCWo3S+pz/iguhjlXJ7bPVD3U6bfX7V1a4sV7GmNwvIOmQ6Z
-	 Bt3+VHB3ywfhSLje8m8xu/Ai+L0vIYBVw9B8zmJQh62/Qe0mOBJPcoVOIbZbl4C5zx
-	 +hpYlus5mt8gA==
-Date: Mon, 21 Dec 2026 08:41:39 +0100
+	b=GRg9pETAyFj9q786X+fDLMlUwlkB3F3zq2iyL/HcFRYghlGX5hQBIXe7xOcfcgl6i
+	 uxhhGFAdiei1K8oRzTRtclfZhSTk/ZFy9gilw5Ki5NJHO8ReysW4cqYygThs5KqB2H
+	 GYSDUDm6Jj4gtcqdEnynLe2rXz+wUZJMmOJI2p7hdaUKTiP6PAnv7WSvSb51C6Va+/
+	 Q0O8bpE+7ykaKcxTctT2vfmD1/zm7/XHApDnHjTNAGdq8Keu0lKSJwol+8I3+6DIOX
+	 WjI4N+ShUPLs4MRQdWUuth73g4Lvm/szwYAYBreVRUFZNmjowGaEr8DPHJBKLMMS2W
+	 d1em8UI4RYP6A==
+Date: Mon, 21 Dec 2026 08:51:49 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>, Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
- chip lock
-Message-ID: <ayjVtBhhDXiFiv4e@monoceros>
-References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
- <20261220115059.b3ca24f37e62f09c@analog.com>
+To: Mateusz =?utf-8?Q?Trzesi=C5=84ski?= <matjss3346@gmail.com>
+Cc: krzk@kernel.org, alim.akhtar@samsung.com, peter.griffin@linaro.org, 
+	linux-pwm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] pwm: samsung: keep the output running after a polarity
+ change
+Message-ID: <ayjZcIqAa4DD2QzZ@monoceros>
+References: <20261220221714.982616-1-matjss3346@gmail.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -62,110 +59,85 @@ List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="mvvhuatodbaedpe6"
+	protocol="application/pgp-signature"; boundary="njylpwnd5nvoqnbr"
 Content-Disposition: inline
-In-Reply-To: <20261220115059.b3ca24f37e62f09c@analog.com>
+In-Reply-To: <20261220221714.982616-1-matjss3346@gmail.com>
 
 
---mvvhuatodbaedpe6
+--njylpwnd5nvoqnbr
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
- chip lock
+Subject: Re: [PATCH] pwm: samsung: keep the output running after a polarity
+ change
 MIME-Version: 1.0
 
 Hello,
 
-On Sun, Dec 20, 2026 at 11:50:59AM +0000, Nuno S=C3=A1 wrote:
-> On Fri, 18 Dec 2026 16:00:21 +0100, Alvin =C5=A0ipraga wrote:
-> > PWM chips' .ops calls are serialized through a per-chip lock in the
-> > core. If the chip advertises pwm_chip::atomic =3D true, an atomic_lock =
-of
-> > type spinlock_t is used. These locks were introduced in the blamed
-> > commit below.
-> >
-> > pwm_apply_atomic() may be called from any context, including hardirq.
-> > Indeed, of the few users of this API, pwm-ir-tx does exactly that: it
-> > calls pwm_apply_atomic() from a hrtimer callback which - on
-> > non-PREEMPT_RT kernels - runs in hardirq context.
-> >
-> > pwm_apply_might_sleep() is basically the same function, except that it's
-> > not allowed to be called in atomic context and contains a might_sleep().
-> > Internally, both can call ops->apply(), wrapped with the equivalent of a
-> > spin_lock(&chip->atomic_lock).
-> >
-> > This situation can lead to a deadlock. Consider an atomic PWM chip with
-> > two channels, one consumed by a user (P) in process context, and the
-> > other by a user (Q) in hardirq context (like pwm-ir-tx):
-> >
-> >   (P) pwm_apply_might_sleep()
-> >   (P)   spin_lock(&chip->atomic_lock);
-> >         // IRQ fires for (Q) on the same CPU
-> >   (Q)     pwm_apply_atomic()
-> >   (Q)       spin_lock(&chip->atomic_lock); // deadlock
-> >
-> > The problem is that (P)'s spin_lock() didn't disable interrupts, so it
-> > got interrupted by (Q).
-> >
-> > There are other APIs besides pwm_apply_*() which lock in the same way,
-> > and for which the above scenario can be rephrased.
-> >
-> > With a synthetic reproducer in QEMU, lockdep rightly complains with:
-> >
-> >   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
-> >   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
-> >   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_atom=
-ic+0x35/0xb0
-> >   ...
-> >   locks held by pwm-dl/0/64: 1, on CPU#0:
-> >    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply=
-_might_sleep+0x46/0xb0
-
-When you write about a synthetic reproducer, does that mean that you
-found the problem using some static checker or AI, or did that hit you
-"in real life"?
-
-> > Fix this by using the spin_lock_irqsave() variant instead. While it can
-> > arguably lead to longer irqsoff periods triggered from process context,
-> > the underlying PWM chip is atomic anyway, so it should be relatively
-> > brisk in its ->apply() op and the impact should be quite minimal.
-> >
-> > On PREEMPT_RT this change has no effect, since spin_lock_irqsave()
-> > doesn't disable interrupts there (it's exactly the same as spin_lock()).
-
-So on PREEMPT_RT there is no issue, or on PREEMPT_RT this patch doesn't
-help? I think it's the former, right?
-
-> > Fixes: 1cc2e1faafb3 ("pwm: Add more locking")
-> > Signed-off-by: Alvin =C5=A0ipraga <alvin.sipraga@analog.com>
-> > ---
+On Sun, Dec 20, 2026 at 11:17:14PM +0100, Mateusz Trzesi=C5=84ski wrote:
+> pwm_samsung_apply() stops a running channel before it changes the
+> polarity, but then decides whether to start it again by the old state,
+> pwm->state.enabled, which still says that it runs. So the counter stays
+> stopped while the PWM core reports the PWM as enabled, and the output
+> holds a constant level until the PWM is disabled and enabled again.
 >=20
-> IIRC, we should have ways to see if we're already in IRQ (or user) contex=
-t so we
-> could, in theory, decide what API to use based on that. But likely not
-> worth the trouble. So...
+> Start the channel when it was stopped for the polarity change.
+>=20
+> $An AI assistant (Claude) helped to find the bug, write the patch and
+> test it.
 
-I think you cannot. (P) above runs in user context and so would choose
-the non-irqsave variant yielding exactly the deadlock this patch should
-fix.
+Did it help hitting the bug, or only fixing it?
+
+> Fixes: daa986d5f8d8 ("pwm: samsung: Implement .apply() callback")
+> Signed-off-by: Mateusz Trzesi=C5=84ski <matjss3346@gmail.com>
+> ---
+> Tested on a Siflower SF21H8898 (Banana Pi BPI-RV2), whose PWM timers are
+> of this kind; OpenWrt carries the support for them. With the output
+> running, writing "inversed" or "normal" to polarity in sysfs left the
+> auto-reload bit in TCON clear and the counter (TCNTO) standing still,
+> while sysfs still reported the PWM as enabled. With this patch the
+> counter keeps running after each change of polarity. I have no Exynos
+> board to test it on.
+>=20
+>  drivers/pwm/pwm-samsung.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/pwm/pwm-samsung.c b/drivers/pwm/pwm-samsung.c
+> index a30bd7c305ee..da76774ffa6d 100644
+> --- a/drivers/pwm/pwm-samsung.c
+> +++ b/drivers/pwm/pwm-samsung.c
+> @@ -455,7 +455,7 @@ static int pwm_samsung_apply(struct pwm_chip *chip, s=
+truct pwm_device *pwm,
+>  	if (err)
+>  		return err;
+> =20
+> -	if (!pwm->state.enabled)
+> +	if (!enabled)
+>  		err =3D pwm_samsung_enable(chip, pwm);
+> =20
+>  	return err;
+
+I'm not yet decided if I want to send a fixes PR. Given the issue is old
+and nobody reported that issue since 2022 (5.19), I think it's ok to
+delay it till the next merge window. But if I send a fixes PR, I'll
+probably send it along given it's simple and obviously (to me) correct.
 
 Best regards
 Uwe
 
---mvvhuatodbaedpe6
+--njylpwnd5nvoqnbr
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso2CgACgkQj4D7WH0S
-/k6vLQf/a7fYdq51fzGQLRTyaLKohH00xpg6D+w8YvGtFBJPSx661Kj53gWMahzl
-tcYweb63NNKcKc+FFMrT/fPCpiaUk6qGfmiEHp7kBgeomXRjbnHSGkpq7r4vNZn0
-OzcC8arB1ppLE7760iVSgmrmrj3fDplkmgeyLOwYao1OAefRgG92ROvERsP3xiUk
-s/n13uncft7y/ZwiqxcShdzz5NsuKHtF6GZV3S81FsEuwS20H9oVRGy9KTYxwTQX
-ZJWuKtw4MYdFQVV521zvMhHN3zVIr9qm+/flDEkz3v/YHBFyBZIUWHHHH1o3wSTM
-xDHBPsPO7rYyOYYcuNMS0HlF6D5ITA==
-=PfEJ
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso2pIACgkQj4D7WH0S
+/k7IPgf/QZvDQil7+AfOdKr56S22w8dh6ORIDY6v4Wh0GA2m7729Fmxhm0e6cwO5
+FGj3uc+LGVCADjpuo547zGWgtuZn4lh79QHNY4tMnMs5z+LWA8k5W+2+BDl8hQgq
+0W/JO4/WprvWykWf5oAZ8cm1APeoY6oCoc67IN6rWMXYFpl6c7nlkHhyB2c4Vo8T
+NYSnEJA2Mff0ZgnKcm3iP9lk2bE7q/OlEBF+5iN309q3xHXCicQI3JckUU9HB9ah
+3q9oF4KfBe4jH7Vu+OCVZTTadXkHudkrhsbwN4aSW/q/wqh10ULbXAagxAtrWqOf
++UdnyRLoDyDIX6VXKPNA4nQJ99kBkA==
+=OnPJ
 -----END PGP SIGNATURE-----
 
---mvvhuatodbaedpe6--
+--njylpwnd5nvoqnbr--
