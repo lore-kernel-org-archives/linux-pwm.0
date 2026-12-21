@@ -1,99 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797855069;
-	b=hGuZeAKIrumJssxOmF1LXTqw3XYhgjgWzwd8iOHT+bcb7pEWKxf0/oBlRfuv4broqzQE
-	 uoMaGm0DCkj8BLnjPR5vkkzaW49NrlSGL0g+zJMhTv7pcqhO9Zd5GSzo+QnaL5wdOcklH
-	 yd6CLxc3IwyXwK/ovChUytWSHmU8OqoriT7X3Z08bOeTxFIyhAZOfuwwEbSTgvnsEXy1H
-	 6TLqIaJp7QH5GjCfpSWKkYGXiji7BCPzKHcli91lZiQKo5xaqSGkDac6NmkscIEm0jEkH
-	 c5eQrw/SGfi4sRbHaLoWJ10Vu8OobfZhImzLAVfCWDiHsHOd3eIutdYfbXnvOgIsE4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=K/Rb7zMrQih+DrrmntL2aIMGzFeq69yrVS15/W+HO3w=;
-	b=kbSaS8HCZ8EOxOnojHQXuirw8pL/1Zi3mQFqqEWexyblhBW96JlRhCT+RPx0+s8cOM4D
-	 w3QDvvQ4sw1v96pY6ZSfZD3MhCeFEZCYT5Ui6XMaDar5KRiBsnqX3A6voDHz24zmUwRXt
-	 Xe+DAy7ChRxt4VN346KiL0ZffspCb7QdlVkB7aQCMmMHrzcNUPBVB5zKlDZ1bl9gUyjtq
-	 7BixhOnPkfPpNu6PiW+JNQHbRZ8tmd6Tboa4euI0QuSh3VEEVFClMoMZufgP6En57ZcMd
-	 TZOUWfQrBZHeDWPCZRgvuL74aYJBBZTqTM9SgYTHRRFu5NB5wSGoYH13ZStTPdBhd3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3EpXaiJ;
-	arc=fail smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.243
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797855195;
+	b=sSCta5GYJjmQyLmDPaLHs2HmQARxdveDS0/9f7ktW8Tos0RKDaZ9h/MdjTYJGADP0bkI
+	 nlEyPUgvotzSgWuVulSDQS/dxDuMaQT4bUbV8PN8P/n/4xVERzrzBLhHYdPY1U/KqA/zo
+	 RWg6ewl6J4/KVkCxsBlYVMPH9Dqw6dewsYNTSCZhgpXakkZnH4d7uigd2+ApZfrlpuRiN
+	 5e6P3vfb4A9TNklJMSLJnGD04f7V2EpBt5J32craAAqGfMrhUP7fhQjlwFBlqLCmY2w3G
+	 CEZrXR561h5lifCavIbAI46LO+Hsm9sBbo+8Xy7ZqUNMqiGL0M7ko3DLLiVBhZ9jTnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855195;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=ee8e6YgXEPm4IgWrhDqMIIeVYVgJlFqsGo0q5RWW0Cs=;
+	b=ePns1SgoOjUJooSoPoSdvc6c2BKQ6lMm2HAvPph0MOZ+RX4mSMnsjM0Z1KIbtaHi9tj7
+	 gJIokCPyoqnt055B6yH5+8X2I2y+YHjM/0TnDqxh/hTG0tbn0XBIvvHBjJbrE/KpW4Djq
+	 JyY1zgAPCBI0ujVFfA394OGysdr00ZV6MESrW1+0tPrM8CW+VjF6t0lLwCfsfpmGXZcnE
+	 NVcuFN7rBfULbuMm+6eI2t9cpcm1bIeY6vHL0OYrHABTQnZ7qjZXooj/vVW2kEF2dKDZu
+	 A5/5PRJH2b9rgU4kX3Dv/qzL1qu9ix60uctZlVdSdIqEqt0aVP/7C6pkVtmzM8En6tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=TnFdrTH6;
+	arc=none smtp.remote-ip=210.79.60.243
+Received: from mail-m60243.netease.com (mail-m60243.netease.com [210.79.60.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E0C606A31A
-	for <linux-pwm@vger.kernel.org>; Mon, 21 Dec 2026 12:11:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E0C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD847606A31A;
+	Mon, 21 Dec 2026 12:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD847606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o3EpXaiJ
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c59b602888cso144419466b.2
-        for <linux-pwm@vger.kernel.org>; Mon, 21 Dec 2026 04:11:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797855068; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MnU6PGVaXs5AuVlk07aG790O3iwEdDCH9uKoIS6gNZ+eGHL/c13lKavgHFJ0secGPk
-         craqHIQ9FR5Xu5Sj4s7fpbWsNRhIjk4I/1p2NQS78tLqtL/Xc1Dok2qwqhb0qwMUL5ut
-         PRh7JaaMlcBcUlnpbrHoeuOi3Fp35J3ahxyoteW2WwpSR2C8GohSCEqgjpcTobfSWEwZ
-         8EGg01ocaFRVYJQNmy5Iz9B35JwM4cn1ckyprwmb5zJA7ECXjjpOeAT9Jl8ujlhWllNR
-         gkXx0dDAxTTvIN5/CuIHIgv8qichFMqfLlYHF96CQMdnufp0afYWFZa4Bq4YhkXr9eIl
-         iWFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=K/Rb7zMrQih+DrrmntL2aIMGzFeq69yrVS15/W+HO3w=;
-        fh=eZi07JYL3hS5iDyxQWoHoTBg7h1+cmJBs+J2g+LgQ9E=;
-        b=G0ZmXuDJNJGlqymJXYVbUm3E3DF6hUpSAURcckTIrXnjGe1cINMO1pl7m2koCRA8fB
-         yDO0Q+W4whEn1e5uqiCFzVnWG6/Ga46E80l1PA3mZN1YqhrE+A9FCMiFmkB75F402J6a
-         RBap/J4p7p966KS7svu0WgrH4uZUfIchW/zo7QKxZQq2M7m1Ty2BLUq9Vxm2XLeGsPLD
-         hKwjA/NeBdN2MJiK3iZpy1qKm5KADp61QHR5TeF8wivpT+a73boYPQuXNHNGK0onDLjV
-         2CHirTsDDIqNlyz2vEwy6JsYTIS4HQpcEMlFhjFhdV8V5lyoWmee4+YH/Xl7JLIvaZTt
-         CJfA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797855068; x=1798459868; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K/Rb7zMrQih+DrrmntL2aIMGzFeq69yrVS15/W+HO3w=;
-        b=o3EpXaiJshqNMtMIAnxBPZUKnB6IVI+lrXJGw/C+IFiAXCFBdkQOY3+F4W1MV0tum2
-         mqYzbfYOO9IgqqsGdq4wqxa6DRy488qgtyPQ82+KkeG1N+csH8X7nCC1lyg31+v3jCvP
-         vdye+2rNbSHlYP5YLdEicVHfxviljpEqBuVD3nrcUdPgwNCLZLbbBXFpJanqWmxLLqPG
-         Ff+Wrvp2OPaJKdQ3j1y2Fj2gynJ3oXzeTrBV+bOeCSbAjixwml8hLE73ymyIIPlazUVv
-         dhR61WSdoErjJcOX75cEtKGsX2VMOv9fMFIbnmFiXzLSaYl93SMbTkfWBsL2oH1OiBli
-         XJdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797855068; x=1798459868;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=K/Rb7zMrQih+DrrmntL2aIMGzFeq69yrVS15/W+HO3w=;
-        b=WET72nazUm4eWKuACK6ZtqUUX/WzA2sfE/dqyMqGHXE99njv/NJhDNgZhtJZbyRCUi
-         Y9CYVCEk6Ua39tEUEaU0n9twJNhRlEWahgvplEDjdt8eP87LpIIPCh63ScWrjIh6aC/r
-         qyQ+iLybB/qlpcD56ksmBaks/4dHReECmVHojNdJ+z9Y80oonhVMd9nr304EgMUrudeW
-         Y5JQCZ5zMmXEnnbGZuT2NT2CqhxLH/FqF6TBbIr68gPvKjKy4Y8GvyJ86orED4csGL0L
-         5SxAeI5S/YX4LKDsxBgVqc3v7VZan+vlZjXBTBe35m3KOCv7B9H87T2w1K/rxznLjbuA
-         W/PQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZvOGpckh6OgM0fwZbax0dfS1F6xrxrhagQ/S+aj/HpBFcWXNmsMxBXyIL/f02kmcGdyhYWpYBV/Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6L6nzp51ITlz5JQwP50HOchb1A4P6BXRS1jiJ5aDffQ13S25w
-	dKEVenGS03j74gONeewJsduyGa7iNXfuMRZwkxXRUW7MVRHq9X/s9wUHkDsE++DZ4qG2n7aIp7b
-	2SMBVvw2dzKnGwStmbvk7JOfTqqexZmc=
-X-Gm-Gg: AZFdTZeieEujPFclOytdJHmCgBF6FVoMzHwSYhZBMHWGG5kimvCd7cbuxUIzMHlTENj
-	3DudF9HVk30UBRyQ6zpvGIHc4vAgoUD+LIhle+s8z6yHEVq67GzFpQ1CeR1Y9a4USjOtVqeL1ki
-	AeI42gHxLLg4VRXzO4Mx3pAze4NfJeJVfkv3DZheqiKIlEqAqSjwORzb1QJWpH4wLVa3LRjOQmz
-	dn2K47DlPVfTBfZeLucxYGQYhVtDvIrQDg7U9y1mGIBgRt8WAtbAQNfpbniVFEaFJkwPxOrDj+f
-	VD9F4UKXt4As+UVafN1S4p37ojnTQ6W6Ky6603rqysCUzeaQ5iOZhH0iuUEUEJnkUQ6k/K+Aom2
-	JGoG7c8wzI5XjcOKblEAxI10CRcqU+IniBiKmYcuQRHZrxTYvQBoAvTZ2DA==
-X-Received: by 2002:a17:906:100b:10b0:c56:4f24:7459 with SMTP id
- a640c23a62f3a-c599c69a6b2mr258007066b.25.1797855067445; Mon, 21 Dec 2026
- 04:11:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=TnFdrTH6
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71b249511;
+	Mon, 21 Dec 2026 20:13:02 +0800 (GMT+08:00)
+Message-ID: <6f83f360-9c42-4c8a-9f82-3fc50c55b1d1@rock-chips.com>
+Date: Mon, 21 Dec 2026 20:13:02 +0800
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -103,38 +48,180 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220221714.982616-1-matjss3346@gmail.com> <ayjZcIqAa4DD2QzZ@monoceros>
-In-Reply-To: <ayjZcIqAa4DD2QzZ@monoceros>
-From: Mateusz <matjss3346@gmail.com>
-Date: Mon, 21 Dec 2026 13:10:54 +0100
-X-Gm-Features: Aa3M54qgEa6nGo6SOSucmDVRXUY7pwWZ8Y5leP6doZJ9pOzyHmaQhiQUblR1R7o
-Message-ID: <CAHuHQG1Z5Xf8d_zAsPMd5K0Mk1R=vqBFmLi_9ziEyO0yjLzbsw@mail.gmail.com>
-Subject: Re: [PATCH] pwm: samsung: keep the output running after a polarity change
-To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>
-Cc: krzk@kernel.org, alim.akhtar@samsung.com, peter.griffin@linaro.org, 
-	linux-pwm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 3/5] pwm: rockchip: Add support for PWMv4
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+ mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
+ <20261221093424.3662272-4-damon.ding@rock-chips.com>
+ <sashiko-outbox-281378@kernel.org>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <sashiko-outbox-281378@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa29884fdf203a8kunm0d385cd2215723
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSBodVkxOQk1JGklJSR1DS1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=TnFdrTH68x2SlJH83Hl6zJ/u5RR8svW8Nbcs52vJ8/31XQfpughjw/ij1ocMr43y6qEwpNHqxSyeAZ6KOeWpdtLykx6EclOWlTcaB4srqLrCQyfO4ILJjOTDN4RO6YVIleJO+mWnUSCE/nnEpgizp7FLaC4/z6s3AKW5QMDCODc=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=ee8e6YgXEPm4IgWrhDqMIIeVYVgJlFqsGo0q5RWW0Cs=;
+	h=date:mime-version:subject:message-id:from;
 
-Hello Uwe,
+On 12/21/2026 5:52 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] pwm: rockchip: unchecked regmap_write() calls in
+>    rockchip_pwm_v4_write_wf()
+> - [Medium] pwm: rockchip: missing system suspend/resume handling for
+>    PWMv4 channels
+> - [Medium] pwm: rockchip: PWMv4 ignores CLK_CTRL dividers and
+>    GLOBAL_CTRL_EN
+> - [Medium] pwm: rockchip: 100 ms fsleep() in rockchip_pwm_v4_write_wf()
+>    stalls pwm_lock
+> --
+> 
+> commit 4e360c4bce98616636f4f4ad888c876b23eedb47
+> Author: Damon Ding <damon.ding@rock-chips.com>
+> 
+> pwm: rockchip: Add support for PWMv4
+> 
+> This commit adds support for the Rockchip RK3576 PWMv4 IP to the
+> pwm-rockchip driver using the PWM core waveform API, obtaining its regmap
+> and clocks from the parent PWMv4 MFD device.
+> 
+>> diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
+>> index 050ca8aad0cad..e9a0ed232893f 100644
+>> --- a/drivers/pwm/pwm-rockchip.c
+>> +++ b/drivers/pwm/pwm-rockchip.c
+> 
+> [ ... ]
+> 
+>> @@ -236,6 +250,276 @@ static const struct pwm_ops rockchip_pwm_ops = {
+>>   	.apply = rockchip_pwm_apply,
+>>   };
+>>   
+> 
+> [ ... ]
+> 
+>> +static int rockchip_pwm_v4_round_wf_tohw(struct pwm_chip *chip, struct pwm_device *pwm,
+>> +					 const struct pwm_waveform *wf, void *_wfhw)
+>> +{
+>> +	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
+>> +	struct rockchip_pwm_v4 *v4 = pc->v4;
+>> +	struct rockchip_pwm_v4_wf *wfhw = _wfhw;
+>> +	unsigned long rate;
+>> +	int ret = 0;
+>> +
+>> +	if (wf->period_length_ns > 0) {
+>> +		rate = clk_get_rate(v4->core);
+> 
+> [Severity: Medium]
+> Can PWMV4_REG_CLK_CTRL dividers or PWMV4_GLOBAL_CTRL_EN be left set from
+> firmware and break the PWM timing calculations here?
+> 
+> rockchip_pwm_v4_set_clk_src() in drivers/mfd/rockchip-pwm-v4.c writes only
+> the WM16-masked PWMV4_CLK_SRC bits, preserving any firmware-configured
+> prescale, scale, or global clock bits, and PWMV4_GLOBAL_CTRL_EN is never
+> cleared.
+> 
+> Because rockchip_pwm_v4_round_wf_tohw(), rockchip_pwm_v4_read_wf(), and
+> rockchip_pwm_v4_write_wf() all assume an undivided local v4->core rate,
+> output timing and readback values will be wrong and the disable delay can
+> gate v4->core early.
+> 
 
-> > $An AI assistant (Claude) helped to find the bug, write the patch and
-> > test it.
->
-> Did it help hitting the bug, or only fixing it?
+We don't consider values left by an earlier bootloader stage here;
+the driver assumes the block's reset defaults (undivided clock and
+GLOBAL_CTRL_EN cleared).
 
-Only fixing it. Rani Hod hit the bug with an oscilloscope while testing
-the PWM support for the SF21 in OpenWrt. The assistant found the cause in
-the code, wrote the patch and tested it on the board. So my sentence was
-misleading (and the "$" in it is a mistake of my script). If you want to
-change it when you apply the patch:
+> [ ... ]
+> 
+>> +	if (wfhw->rate) {
+>> +		regmap_write(v4->map, PWMV4_REG_PERIOD, wfhw->period);
+>> +		regmap_write(v4->map, PWMV4_REG_DUTY, wfhw->duty);
+>> +		regmap_write(v4->map, PWMV4_REG_OFFSET, wfhw->offset);
+>> +	}
+>> +	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CONT_FLAGS);
+>> +	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
+>> +	regmap_write(v4->map, PWMV4_REG_ENABLE, enable);
+> 
+> [Severity: Medium]
+> Should the return values of these regmap_write() calls be checked?
+> 
+> The parent MFD initializes v4->map with devm_regmap_init_mmio_clk(), so
+> regmap_mmio_write() enables pclk on each access and can fail before
+> writing the register.  Ignoring errors here returns 0 to the PWM core and
+> leaves v4->core enabled and rate-locked on a failed enable, or releases
+> v4->core while the channel is still enabled on a failed disable.
+> 
 
-Reported-by: Rani Hod <rani.hod@gmail.com>
-Closes: https://github.com/openwrt/openwrt/pull/27465#issuecomment-7895131898
+The errors are ignored on purpose as [PATCH v10 2/5].
 
-An AI assistant (Claude) found the cause, wrote the patch and tested it.
+>> +
+>> +	if (!wfhw->rate && was_enabled) {
+>> +		/*
+>> +		 * In continuous mode, disabling only takes effect at the end
+>> +		 * of the current period. Wait for it before gating the clock,
+>> +		 * so the output settles at the configured inactive polarity.
+>> +		 * Cap the wait so a very low frequency cannot stall the PWM
+>> +		 * subsystem for minutes.
+>> +		 */
+>> +		delay_us = min(delay_us, 100000ULL);
+>> +		if (delay_us)
+>> +			fsleep(delay_us);
+>> +	}
+> 
+> [Severity: Medium]
+> Does sleeping up to 100 ms here stall the global pwm_lock mutex?
+> 
+> pwm_cdev_ioctl() holds pwm_lock across pwm_set_waveform_might_sleep(), so
+> disabling a low-frequency channel through /dev/pwmchip* blocks all other
+> PWM controllers and consumers for up to 100 ms in uninterruptible msleep().
+> 
+> pwm_class_suspend() also disables exported channels sequentially, adding up
+> to 100 ms of suspend latency per active low-frequency channel.  Deferring
+> the clock disable and rate-exclusivity release to cancellable delayed work
+> would avoid sleeping under pwm_lock.
 
-I can also send a v2 with that. The next merge window is fine for me.
+The wait only happens on disable of a running channel and is capped
+at 100 ms. Deferring the clock release to work would add
+cancellation and lifetime handling for a rare bounded case; holding
+pwm_lock over sleeping callbacks is a chardev layer property.
 
-Best regards
-Mateusz
+> 
+> [ ... ]
+> 
+>> @@ -394,6 +763,7 @@ static struct platform_driver rockchip_pwm_driver = {
+>>   	},
+>>   	.probe = rockchip_pwm_probe,
+>>   	.remove = rockchip_pwm_remove,
+>> +	.id_table = rockchip_pwm_driver_ids,
+>>   };
+> 
+> [Severity: Medium]
+> Does rockchip_pwm_driver need system suspend/resume callbacks for PWMv4?
+> 
+> The parent MFD's rockchip_pwm_v4_resume() restores only PWMV4_REG_CLK_CTRL,
+> and pwm_class_suspend() only handles sysfs-exported channels.
+> 
+> Across suspend/resume, an active channel used via /dev/pwmchip* loses its
+> period, duty, offset, ctrl, and enable registers, leaving the output
+> stopped while pc->rate_exclusive and pwm->state.enabled remain true and
+> v4->core stays enabled and rate-locked.
+> 
+
+Suspend/resume has never been implemented for any pwm-rockchip
+generation, and PWM state is left to consumers (e.g. pwm-backlight)
+and pwm_class_suspend(). The MFD core only restores CLK_CTRL
+because the clock source is a static DT property with no PWM API
+to change. A PM solution should cover the whole driver as a
+separate change.
+
+Best regards,
+Damon
+
