@@ -1,44 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847484;
-	b=V0CcrwSlTsi6KobCwXwWPHwZHBFjD8rxSxkK8KW+v9+Yhu7Borr2JkmMp1dgfjxv9t+Z
-	 0Mlb0k6us3nCqM96DKqZ+l8Do4f9QtzIeyXjNKXX9OAOenR/RsHXpLDhvID/6lsQgnJ+F
-	 DXIq2VhhlEMqZHXH3Ptp4zNcq2NiJvEt2uABdBjPk2rJsjElmVVmE+bsk27fVeyGektVL
-	 w+x5pKRcBfIeDSNCbe1lDJZW8NIbfa2M5NCSSHP8+DPdK2bys+EPi71ZmBpGNjFVsA6zi
-	 rVNKkfM4360Yg/PUOBbZzxrA5kMqywgCrYZQIrC6q6DmVr60MNN7tP+NgHpPJcNSGuQ==
+	t=1797849728;
+	b=UINPnRFjVednVv94teJlozidAF+ANFF1fGJ07hsniNPhvzev+DYoKaTjWDNuZ2ApyTv8
+	 oJL0piq0gQGLbFEi59uPRKQQEqkE6ovDmWjB8NAQX1/Awte1OdY2VHUfNvcnj82aTiWsS
+	 zsQFrovKHLX06OQqMkaHB3gCeAhTYl+JcEBhGZKkh/9CrC0+lPOg22NN4T7BsEQIp2qTk
+	 ELZyRlqK5rfuYrgIoDm74kP+F5cXPuvoAC17aoWW3ObCZ6J4P4WAfMr1K8I+qumf0zXqD
+	 3oJyWum7M8kgtiyYsx0pUXkKxCGZirKMdKiCRrdAAUeWiDwxrAwZ7qZi2Vx7FeknHTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847484;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=23b8dLVZO/BMTO5gc5pB1v7NAbzWIO0Layq1yBm+N0A=;
-	b=vGWPBG0Fj0rvnuc3ZtsISudNm6a/K59zeFd/d8lc2R7gGTiV+wwPjp+AO1vmpSro38iC
-	 xg+T23sCaKQ2tKNuAzfUTfk+n5Rdsm3p5QTZfwF7Oj2NpL1zanb+3JmIYUy575sM/YWMB
-	 +HvjU31bwUR4NmA3VZbClc0VpwJTAXPeV9O+QikeEXyqiSNRjTtxBLzzcy0AwEBsE+nx8
-	 SwIe2WeRRW3nk9GmMcoi02QBNpyZSt/sDtzlCC/fwQjjtXBWV3L3d6kUuBDvlswt8YA39
-	 DNjXlnmSHbhc9WGSPtSBeSPjG5eV7ScivcCVEKcEXOpjozS2U8uZtmGdE5fURMF1bBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849728;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=pG3nIJnfz2CNIFPKvjWBywNdeP2MRMP/vhggwCNj0RM=;
+	b=yllwqSVBzwnQ2DzNraUCjIQe9orncZN9kqK/4fjjTiwaHRENHdS0FmHlzf+zoRgvX/sE
+	 LvJZtDW9WBapom9erj4EGZ2vOhF4nvFrxK06Mv7HyeouERW2T8vtd31iTEDm2JZB5b9vy
+	 LEa27J6v8TYP7ERIwaf62A+38zRUJOAkhfFiMe6Pf/3Xihffbw7E+6OXgoquctTiUPlL6
+	 ZozKwEdAmX5LN0/7Yre7Oc2PkGmAa7ftsciF3pzZ9C8RMxaWvXmHZwz9G1PiqnSmz1DBR
+	 dvSUf75QiUl+nyfE3dR9/NDcT57jCzLVaB6GhJqFotzvITSPsgbt7q/CJmFY/r8CbKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=h5SrkMp8;
-	arc=none smtp.remote-ip=103.209.128.49
-Received: from mail-m12849.netease.com (mail-m12849.netease.com [103.209.128.49])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EpWQ6FfG;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=frixoFZR;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D3C606A31A;
-	Mon, 21 Dec 2026 10:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D3C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88418606A338;
+	Mon, 21 Dec 2026 10:42:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88418606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=h5SrkMp8
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71aed64bc;
-	Mon, 21 Dec 2026 18:04:31 +0800 (GMT+08:00)
-Message-ID: <072c47af-0a05-4a40-a408-760697a1cbfe@rock-chips.com>
-Date: Mon, 21 Dec 2026 18:04:31 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EpWQ6FfG;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=frixoFZR
+Date: Mon, 21 Dec 2026 11:41:57 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797849719;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pG3nIJnfz2CNIFPKvjWBywNdeP2MRMP/vhggwCNj0RM=;
+	b=EpWQ6FfGZVCVitiswIcIgPUeKKG9g31eimcCf0QoMO3MdREB2nC1emwZ2A6H95TlPDHw6y
+	up+HhDtZ3uXCNzkI1icsXbeqCb/tGTUAsfM2HRCcd2cCHTapVWnM1LbRK7ZszS+3Er8Tag
+	5Uy3AUaLFJ02qjy8BjcjadaH51bUBz20YnhorZHXW2E0GhrwSig5Aa3lzJ17wv1/3Le7Ah
+	2sZYwFSEcVkgKyvb5DM1pJLHtkyHNfVu2v9ApqE3jea4g6OGp1JFnfCZrlB1jqDIAvOjp1
+	zvOy1UKVLJfZdkjZpEgsrbgMnhKiE7Ceuay7lPZdUGzbbb7n1BUaxBgoL05FCw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797849719;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pG3nIJnfz2CNIFPKvjWBywNdeP2MRMP/vhggwCNj0RM=;
+	b=frixoFZRS1PK8UYR8NkosMjCQ38STXTtmgSPjFBCgw19NbfHnUDkfQwGYJSGpC9+um/BMp
+	2XHzA7/8VG5+rbBg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin@pqrs.dk>,
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] pwm: core: disable interrupts when acquiring the atomic
+ chip lock
+Message-ID: <20261221104157.h6xlZXrT@linutronix.de>
+References: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -48,115 +79,69 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 2/5] mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core
- driver
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
- mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
- <20261221093424.3662272-3-damon.ding@rock-chips.com>
- <sashiko-outbox-281360@kernel.org>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <sashiko-outbox-281360@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa2980f571d03a8kunm046a1344207f14
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHU5CVkIYSh5IGBhLSUoeGVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=h5SrkMp886oAo0KfYHZZa5jWpXCUKkLuLRF//zytHDeB0VBDUqzEe5wV0JHRtHy7Vl+6pmlqaV8O6Yzj0n80p92e6fzThjdARdagDdy9XNZ68cqVOr34Ve8wEvH5ksxPwF4bIl8BJcJud5BeosHZjYk4uaH+EWyD7hKOvu/J9z0=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=23b8dLVZO/BMTO5gc5pB1v7NAbzWIO0Layq1yBm+N0A=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218-pwm-atomic-irqsave-v1-1-d154b40cfec6@analog.com>
 
-On 12/21/2026 5:44 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mfd: rockchip-pwm-v4: ignored regmap_write() errors in probe
->    and resume
-> - [Medium] mfd: rockchip-pwm-v4: rockchip_pwm_v4_set_clk_src() switches
->    live mux
-> --
-> 
-> commit deeacbb4b35bb8cbfc05cf51d95e89e409e2945d
-> Author: Damon Ding <damon.ding@rock-chips.com>
-> 
-> mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core driver
-> 
-> This commit adds the Rockchip PWMv4 MFD core driver, which owns the shared
-> MMIO registers, clocks, and interrupt for a PWMv4 channel and registers the
-> child function device selected by the "rockchip,pwm-mode" device-tree
-> property.
-> 
->> diff --git a/drivers/mfd/rockchip-pwm-v4.c b/drivers/mfd/rockchip-pwm-v4.c
->> new file mode 100644
->> index 0000000000000..82c80194a1ed1
->> --- /dev/null
->> +++ b/drivers/mfd/rockchip-pwm-v4.c
->> @@ -0,0 +1,176 @@
-> 
-> [ ... ]
-> 
->> +static int rockchip_pwm_v4_set_clk_src(struct rockchip_pwm_v4 *ddata)
->> +{
-> 
-> [ ... ]
-> 
->> +	ddata->core = devm_clk_get_prepared(dev, src);
->> +	if (IS_ERR(ddata->core))
->> +		return dev_err_probe(dev, PTR_ERR(ddata->core),
->> +				     "couldn't get and prepare '%s' clock\n", src);
->> +
->> +	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
-> 
-> [Severity: Medium]
-> Can writing PWMV4_REG_CLK_CTRL here break glitch-free handoff of a channel
-> that firmware already left running?
-> 
-> devm_clk_get_prepared() only prepares ddata->core without enabling its
-> hardware gate, and RK3576 PWMv4 working clocks are gated CRU clocks.  If
-> firmware left a backlight or regulator channel active on a different clock
-> source, switching the mux here onto a gated clock stalls the running counter
-> and freezes the output until the child driver probes and enables the clock.
-> 
+On 2026-12-18 16:00:21 [+0100], Alvin =C5=A0ipraga wrote:
+> PWM chips' .ops calls are serialized through a per-chip lock in the
+> core. If the chip advertises pwm_chip::atomic =3D true, an atomic_lock of
+> type spinlock_t is used. These locks were introduced in the blamed
+> commit below.
+>=20
+> pwm_apply_atomic() may be called from any context, including hardirq.
+> Indeed, of the few users of this API, pwm-ir-tx does exactly that: it
+> calls pwm_apply_atomic() from a hrtimer callback which - on
+> non-PREEMPT_RT kernels - runs in hardirq context.
+>=20
+> pwm_apply_might_sleep() is basically the same function, except that it's
+> not allowed to be called in atomic context and contains a might_sleep().
+> Internally, both can call ops->apply(), wrapped with the equivalent of a
+> spin_lock(&chip->atomic_lock).
+>=20
+> This situation can lead to a deadlock. Consider an atomic PWM chip with
+> two channels, one consumed by a user (P) in process context, and the
+> other by a user (Q) in hardirq context (like pwm-ir-tx):
+>=20
+>   (P) pwm_apply_might_sleep()
+>   (P)   spin_lock(&chip->atomic_lock);
+>         // IRQ fires for (Q) on the same CPU
+>   (Q)     pwm_apply_atomic()
+>   (Q)       spin_lock(&chip->atomic_lock); // deadlock
+>=20
+> The problem is that (P)'s spin_lock() didn't disable interrupts, so it
+> got interrupted by (Q).
+>=20
+> There are other APIs besides pwm_apply_*() which lock in the same way,
+> and for which the above scenario can be rephrased.
+>=20
+> With a synthetic reproducer in QEMU, lockdep rightly complains with:
+>=20
+>   inconsistent {HARDIRQ-ON-W} -> {IN-HARDIRQ-W} usage.
+>   pwm-dl/0/64 [HC1[1]:SC0[0]:HE0:SE1] takes:
+>   ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_atomic=
++0x35/0xb0
+>   ...
+>   locks held by pwm-dl/0/64: 1, on CPU#0:
+>    #0: ffff892601dc1e30 (&chip->atomic_lock){?.+.}-{3:3}, at: pwm_apply_m=
+ight_sleep+0x46/0xb0
 
-rockchip,clk-src is a static board property written before any child
-driver exists; the function driver recomputes period/duty for the
-selected rate on first apply. If a bootloader leaves a channel
-running, it has to honor rockchip,clk-src as downstream U-Boot does.
+So the intention is to have an atomic user without any sleeping locks.
+Why is there non_block_start()? It has been clearly demonstrated that
+lockdep would catch any of those.
 
->> +
->> +	return 0;
->> +}
->> +
->> +static int rockchip_pwm_v4_resume(struct device *dev)
->> +{
->> +	struct rockchip_pwm_v4 *ddata = dev_get_drvdata(dev);
->> +
->> +	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: Medium]
-> Should rockchip_pwm_v4_set_clk_src() and rockchip_pwm_v4_resume() propagate
-> the return value of regmap_write()?
-> 
-> Because ddata->map is backed by pclk via devm_regmap_init_mmio_clk(),
-> regmap_mmio_write() returns early without writing the register if
-> clk_enable() fails.  Ignoring that error leaves the hardware clock mux at
-> its default PLL source instead of matching ddata->core, so child drivers
-> would compute timing against the wrong clock rate.
-> 
+> Fix this by using the spin_lock_irqsave() variant instead. While it can
+> arguably lead to longer irqsoff periods triggered from process context,
+> the underlying PWM chip is atomic anyway, so it should be relatively
+> brisk in its ->apply() op and the impact should be quite minimal.
+>=20
+> On PREEMPT_RT this change has no effect, since spin_lock_irqsave()
+> doesn't disable interrupts there (it's exactly the same as spin_lock()).
+>=20
+> Fixes: 1cc2e1faafb3 ("pwm: Add more locking")
+> Signed-off-by: Alvin =C5=A0ipraga <alvin.sipraga@analog.com>
 
-The errors are ignored on purpose: pclk stays prepared for the
-device's lifetime and cannot fail to enable in practice; if it ever
-did, every later register access would fail loudly anyway.
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-Best regards,
-Damon
-
+Sebastian
