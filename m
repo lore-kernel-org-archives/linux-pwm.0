@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846280;
-	b=e3K/E9IM34BvEcCE9AOq5QikwQuJwQ6Pmvjfg7tg9LMSdg6hloMNCzZtD3XwyRX9yQC2
-	 vJO+bqmiUZWwrX+EQsLgXG8LVRRLo9SA45QYBDKVqTWdJQ67ASAv8j+q0BUs0B2L6H54m
-	 s5eXfzSNzHibMP1TopfZYOzeBWp9TieIiahNy59215TJ3W8Puce+qYRPfDsFxAiJi1h/v
-	 9m0RS0+CNU1EQL6OThom2tYCH8gUKPjKl4nSPgBETNn8j2NH9mEZrufSWyVDN1gppEJCO
-	 gJI6+LA018BRloVcDbYsZmR/oXaS4lDfAJtfb8snYENX3hHkTMV1eWXuVSkRbLXZpBQ==
+	t=1797846326;
+	b=TIIgAe4MgakSSOSc4wHEAZYGKqhuZ6wWIldnYb7GlN/rHjLLw9QPsQMH5wk8JaRjve8W
+	 45CpcztrgLx3R4xOnUpEUGaxpgVVMXndtpAlYsTmeJIxaDCD+o1JlmLDd0FpFGMR8hVQC
+	 PbQAIZVoh77G35mG2EE+CrC7OFkvq9A/E4INKw96gcUvC8KRFDIz4GItqARi2PtLJGEf5
+	 PotRToauMXLYRDthLW9nTmrhgi7/TgXpTi+HvI4TWKhXbI/Fsruthuq7J+CFI8bD4if00
+	 jD0nEkkG2J7S1TEHwqgsF8f++0+9bCjVSd5YmjmBOxKfSs6FoddQhR/WUSf6UOC0u8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846326;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vpse6A5Jdf5o4vfUlpFROMlGNQj9F8XogQO+Tv1wXNY=;
-	b=SSH6dkU3Sxx6zcUVH9KrqaMnwP0qHsQAJSmiB2j/U+lF1lcVcugKktkDLh5P+6nkzI9n
-	 CUp1n2NDc1kWH5zF9BkHvNWkh4/OBZdTISXH4C8c3yPaIWxeRcPHManGLihG3TkNuKOz+
-	 igD+ZEbj//5sUrTxBDCyzQwQ5dkj2Mwn/Tac0adDSAyrsIb9QRZS2heaRxphIEiJj3A7x
-	 7NK/QELNwxjxydfvLWoddxtuw9uLqfoe7OnuiMPnXG1+qPMerPoq9KsSUXZ8CD3y7+xeJ
-	 6oA8IuX/l9GL2lntZvL6STpMotvaQa9xnMZgOE8VIC6EOOWi4ga9O+t4BxTX1DA63CQ==
+	bh=PXQNYQ+TPqA8jVjFv8F8h86WRCiv2VmZySNYMvk715k=;
+	b=sv01XKHfMQH11pkXbhAqqeKChTzr1/R+BjzsbMLd8PIAB6pD0nzy9rA5uH4HOYGXG/Sr
+	 MpeF77TXn8GILSwM1f6/e7yUo5KWXUia/Cm2IWAdg3OBceMbd7j1TdpUCdelbz1DaoDlF
+	 DgD+iyod1VkJ/HJdchviYVzY3gCmSxwbfl5Byd3WSzbRWZzp+R0eX5o1OhQ+mrX9DdrTF
+	 gvCm5H92GQ3JIYk+MgNxmuSLRvv5uoVi7qnSJUcQ9r1NB9ZcKw/1moiPoWRDPe9MUNh/9
+	 PZM2OU54IGeSJVF3E5s5g5WHI7OhLNgTWU7agYrlWKp1XaGy42psgT1zF7yctMRPgUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmRyxLHX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmO1cxAm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2742606A33A;
-	Mon, 21 Dec 2026 09:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1793606A335;
+	Mon, 21 Dec 2026 09:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmRyxLHX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DFA1F000DB;
-	Mon, 21 Dec 2026 09:44:39 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmO1cxAm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB1E1F000DA;
+	Mon, 21 Dec 2026 09:45:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797846279;
-	bh=vpse6A5Jdf5o4vfUlpFROMlGNQj9F8XogQO+Tv1wXNY=;
+	s=k20260515; t=1797846326;
+	bh=PXQNYQ+TPqA8jVjFv8F8h86WRCiv2VmZySNYMvk715k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VmRyxLHXif3iKusLcPEqJ+9XKMvOdfrHyyiREIciJvC+ldi/V0YxCxUHd/E6cVZHW
-	 Pt+fApd4qTEpWvgQSQxA+1ICfGiaG8ifyAdMe9F2iHNHDP7VvYdGm1Gp4OT3GM7yyH
-	 7bM+GSeZwy+OGTC19UNK73WAThvcOx89p0/TzkE4S85LbxMaiQnF6HQ9EHnrZZN65N
-	 1Ov5aKPSlE675gH7x1LYLofbZJ5mrRbQ3ffi7wSx0je/gjNb5H/VuFpOI5AGizudY6
-	 6M30i9FSFQU7hHVvvv3cj60X4ZBu5kmxd5bUKLM95wEYjGdLKF4mCxBkFOq+vQPtws
-	 bpjhj43iuMfrQ==
-Message-ID: <sashiko-outbox-281360@kernel.org>
+	b=bmO1cxAmvm2R5vsAbkKJV7myG4GZZiXlboPYgxh1pYAP60mAA+6AjxFM9wzPfthqs
+	 IWNTUmAR/J6gzsa0M7URTOmkFMX+VCplZJIRpqtN7Do39IXFdevaMgWYqG9yjaKKRI
+	 WRL9CyesvSRrSot6R1u2PlTm/CxTgi60jCh/qYoTtf/XndWGkhi9OwkOTNS5v8/TsY
+	 V7u54u+YwXWqJfBWOiyp5ZYUhe4DkZgQrLy2Quf7OoN1vRNjxkP6N38N8IB7SBt1fy
+	 j/RlY5fawWYHmJfXpFrwNK2KAyn8kzvJB7avlB0R4oL1dvDvCyVwZM+eeTOZd0at+S
+	 S+8VZYP6Inh8g==
+Message-ID: <sashiko-outbox-281362@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/5] mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core
- driver
+Subject: Re: [PATCH v10 4/5] counter: Add rockchip-pwm-capture driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Damon Ding" <damon.ding@rock-chips.com>
 Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261221093424.3662272-3-damon.ding@rock-chips.com>
+In-Reply-To: <20261221093424.3662272-5-damon.ding@rock-chips.com>
 References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
- <20261221093424.3662272-3-damon.ding@rock-chips.com>
+ <20261221093424.3662272-5-damon.ding@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
@@ -61,80 +60,145 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:44:39 +0000
+Date: Mon, 21 Dec 2026 09:45:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mfd: rockchip-pwm-v4: ignored regmap_write() errors in probe
-  and resume
-- [Medium] mfd: rockchip-pwm-v4: rockchip_pwm_v4_set_clk_src() switches
-  live mux
+- [Medium] counter: rockchip-pwm-capture: leak counter ref on close
+  during remove()
+- [Medium] counter: rockchip-pwm-capture: rkpwmc_events_configure()
+  remove/resume races
 --
 
-commit deeacbb4b35bb8cbfc05cf51d95e89e409e2945d
-Author: Damon Ding <damon.ding@rock-chips.com>
+commit d0f60d1010db0093121b5a4a36b84a3a9b3bd42c
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core driver
+counter: Add rockchip-pwm-capture driver
 
-This commit adds the Rockchip PWMv4 MFD core driver, which owns the shared
-MMIO registers, clocks, and interrupt for a PWMv4 channel and registers the
-child function device selected by the "rockchip,pwm-mode" device-tree
-property.
+This commit adds a Generic Counter driver for the PWM capture function
+of Rockchip PWMv4 controllers, exposing high and low polarity cycle
+counts and capture events via the parent MFD device's shared regmap,
+clocks, and interrupt.
 
-> diff --git a/drivers/mfd/rockchip-pwm-v4.c b/drivers/mfd/rockchip-pwm-v4.c
+> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/roc=
+kchip-pwm-capture.c
 > new file mode 100644
-> index 0000000000000..82c80194a1ed1
+> index 0000000000000..a63f5d544a14f
 > --- /dev/null
-> +++ b/drivers/mfd/rockchip-pwm-v4.c
-> @@ -0,0 +1,176 @@
+> +++ b/drivers/counter/rockchip-pwm-capture.c
 
 [ ... ]
 
-> +static int rockchip_pwm_v4_set_clk_src(struct rockchip_pwm_v4 *ddata)
+> +static int rkpwmc_events_configure(struct counter_device *counter)
 > +{
+> +	struct rockchip_pwm_capture *pc =3D counter_priv(counter);
+> +	struct counter_event_node *event_node;
+> +	u32 int_en =3D PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false);
+> +	bool requested =3D false;
+> +
+> +	if (READ_ONCE(pc->removing))
+> +		return -ENODEV;
+
+[Severity: Medium]
+Can returning -ENODEV here leak the counter->dev reference?
+
+During rockchip_pwm_capture_remove(), pc->removing is set before sleeping
+in synchronize_irq() and devm_free_irq(), while counter->ops remains
+non-NULL until counter_unregister() runs.  If userspace closes
+/dev/counterX during that window, counter_chrdev_release() calls
+counter_disable_events() -> rkpwmc_events_configure() and skips
+put_device() on error:
+
+drivers/counter/counter-chrdev.c:counter_chrdev_release() {
+	...
+	ret =3D counter_disable_events(counter);
+	if (ret < 0) {
+		mutex_unlock(&counter->ops_exist_lock);
+		return ret;
+	}
+
+out_unlock:
+	mutex_unlock(&counter->ops_exist_lock);
+
+	put_device(&counter->dev);
+	...
+}
+
+Because VFS ignores the return value of release(), put_device() is never
+called for that file descriptor, permanently leaking the counter_device
+and its associated resources.  Returning 0 when counter->events_list is
+empty, or unregistering the counter before hardware teardown, avoids
+triggering this leak.
 
 [ ... ]
 
-> +	ddata->core =3D devm_clk_get_prepared(dev, src);
-> +	if (IS_ERR(ddata->core))
-> +		return dev_err_probe(dev, PTR_ERR(ddata->core),
-> +				     "couldn't get and prepare '%s' clock\n", src);
-> +
-> +	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
-
-[Severity: Medium]
-Can writing PWMV4_REG_CLK_CTRL here break glitch-free handoff of a channel
-that firmware already left running?
-
-devm_clk_get_prepared() only prepares ddata->core without enabling its
-hardware gate, and RK3576 PWMv4 working clocks are gated CRU clocks.  If
-firmware left a backlight or regulator channel active on a different clock
-source, switching the mux here onto a gated clock stalls the running counter
-and freezes the output until the child driver probes and enables the clock.
-
-> +
-> +	return 0;
-> +}
-> +
-> +static int rockchip_pwm_v4_resume(struct device *dev)
+> +static void rockchip_pwm_capture_remove(struct platform_device *pdev)
 > +{
-> +	struct rockchip_pwm_v4 *ddata =3D dev_get_drvdata(dev);
+> +	struct rockchip_pwm_capture *pc =3D platform_get_drvdata(pdev);
+> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
+> +	bool was_enabled =3D false;
 > +
-> +	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
+> +	mutex_lock(&pc->lock);
 > +
-> +	return 0;
+> +	pc->removing =3D true;
+> +
+> +	if (rkpwmc_hw_is_enabled(pc, &was_enabled))
+> +		dev_warn(&pdev->dev, "failed to read enable state\n");
+> +
+> +	/* Deassert the shared interrupt line before freeing the IRQ. */
+> +	regmap_write(v4->map, PWMV4_REG_INT_EN,
+> +		     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
+> +
+> +	rkpwmc_hw_disable(pc);
+> +
+> +	mutex_unlock(&pc->lock);
+> +
+> +	devm_free_irq(&pdev->dev, v4->irq, pc);
+> +	counter_unregister(pc->counter);
+> +
+> +	if (was_enabled)
+> +		rkpwmc_hw_put_clocks(pc);
 > +}
 
 [Severity: Medium]
-Should rockchip_pwm_v4_set_clk_src() and rockchip_pwm_v4_resume() propagate
-the return value of regmap_write()?
+Can a concurrent rkpwmc_events_configure() race with
+rockchip_pwm_capture_remove() and leave capture interrupts unmasked in
+PWMV4_REG_INT_EN?
 
-Because ddata->map is backed by pclk via devm_regmap_init_mmio_clk(),
-regmap_mmio_write() returns early without writing the register if
-clk_enable() fails.  Ignoring that error leaves the hardware clock mux at
-its default PLL source instead of matching ddata->core, so child drivers
-would compute timing against the wrong clock rate.
+CPU0                              CPU1
+COUNTER_ENABLE_EVENTS_IOCTL
+  rkpwmc_events_configure()
+    READ_ONCE(pc->removing) =3D=3D 0
+                                  rockchip_pwm_capture_remove()
+                                    pc->removing =3D true
+                                    mask PWMV4_REG_INT_EN
+                                    rkpwmc_hw_disable(pc)
+                                    devm_free_irq(...)
+                                    counter_unregister(...)
+                                      [waits on ops_exist_lock]
+    WRITE_ONCE(pc->int_en, ...)
+    regmap_write(...,
+      PWMV4_REG_INT_EN, int_en)   <-- re-enables capture IRQs
+
+Because rkpwmc_events_configure() runs under counter->events_list_lock
+without holding pc->lock (and pc->removing =3D true is an unmarked store),
+it can pass the pc->removing check before remove() sets it and then
+re-enable capture interrupts after remove() masks them and frees the
+shared IRQ.  Once counter_unregister() clears counter->ops,
+counter_chrdev_release() skips counter_disable_events(), leaving
+PWMV4_REG_INT_EN unmasked permanently.
+
+Similarly, rkpwmc_resume() restores PWMV4_REG_INT_EN from
+READ_ONCE(pc->int_en) without sharing a spinlock with
+rkpwmc_events_configure(), so a concurrent close via delayed_fput_work
+can race with resume and have a stale enabled mask written back.
+
+Calling counter_unregister() first in rockchip_pwm_capture_remove()
+drains active counter callbacks and removes the need for pc->removing,
+and a spinlock shared between rkpwmc_events_configure() and
+rkpwmc_resume() would serialize updates to pc->int_en and
+PWMV4_REG_INT_EN.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221093424.3662=
-272-1-damon.ding@rock-chips.com?part=3D2
+272-1-damon.ding@rock-chips.com?part=3D4
