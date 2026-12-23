@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998345;
-	b=qWHoYkKkz0LHJi9b7DvSoZKxvYdAYPLAUKLAaEzjsUViQEqHT1Sj6etOtgGy3piUzlD5
-	 Ijn0sBCYgOA+ZCQzmoW7cxuda9C2gRMP9LUMJmFY6Dfm/QS1eKqyqX4HGz3+aBFyy/6PG
-	 EDnDLGhFvU/4Lnecvyrf5A/ZR3QcnlLzc6h2rqqi8LZHHxXNVwuofZ0Im74Rmmx3Je047
-	 tA9sJjUJly8246Zemuo6rMj9ECLm5uP4/rADj0l1vqmYXgq9BmAol2uwDfZtW8i/9Cj0T
-	 Fxt9QmxFz0ZJm8wvMT479zp2Lt96rFDItSXnlxo3wO7jrEsp9iaswT+xNkt8kviH25g==
+	t=1797999248;
+	b=1/rLcmoWDr+h3mQ1al63zQz7M6qDEwx+det+Zag7mO+20Zw0N0FE6666sFhYxo9zT0gI
+	 d/eTO6bKTbTMNPO1IpNKhG4aCJzeX/WT5CyY58w3Zi8T3X49vSfp5EHEQnEbSrT3SHhcl
+	 G73CYnBMe2rrwgZRbwOQLrFDafKoddFGcBmU48hbS8rpT/6jYegulg1GrGrzKF94kE8re
+	 S8+qojLGFJqcgZzv99tKXgGBP2YHwT+839A4I6CmVip9mxskByT2ud5Weq4LiGR/KHZUj
+	 1I1NRhJXSgCyVB3NhZyjhFF9MgLp/RXj0n7JJtgLsvFLTfpAPEUCYNyROZ6N6eJloJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998345;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=QDN1ET/up33iXDE/Ouz6yWjaiP6AOJVKv6V1jx9LthI=;
-	b=KHVXDa7pRFB8mMGNxFnL7DZkTrwICSH+kCkMVVB7ankKphhe1xR/k67jwh5HUJugGUw6
-	 baT6waXn9SHtF9F6PC+PINVulNAIZCOwWsZc8dKJndCp21oLmcOFQdHlHxCK/6BHGLNa4
-	 E5yY+NFplV8qRSYCNwvGufIDrazF+ZGbOX+eWBm8/sZOwkqVisyoekkTHBZg+Hy8zkcHP
-	 S+cEPk/MIzKNNO2mAFSKda904VykWUSjfIXiEr3AG84rTC7/CEkXstxGsleBq9K+dPBEQ
-	 TY8q2pCKHZaR5XQNOT3PWGK7DkoB+bY5BDN1PQTCyL68rcNW2xru3fC67XREAKMCMOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999248;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2GtSPDVNwC0VYihsd17y0/DsrCXsCrtDbenHVY4I7HI=;
+	b=ZoKkOnOATVr5Yl7SPFQM7WqnwL9n3zKpfO3/0CYkR5fw2J+xIOQuZrV2JrAw1EJwZgKR
+	 oIhABeXZTZmGyVTHgAexP9dF6jxFdyIfCEXhZfbEgVNNALLEgu3l4mPTgwOjv5ksqCHrX
+	 YULxFMfjysHCqh3Zi90PIb4SBThC8GYhPPFrmV4JcOc2HbEUyCGNJAFU4utoDpTLfmx76
+	 3V5vxI5gtZCsAc3y6fso/JafXOysO/PDeDVvmJ7eziUwxUHnxlGbgUr87CBj3l4TnBSU5
+	 ah/LkADB2rWlKYwAur4yPMAFLMOS8AdkDPkpYTbLoDPB1OIaaBIM5FmyviMwtazYkXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=XqzhC54w;
-	arc=none smtp.remote-ip=160.236.53.35
-Received: from mail-m1602365335.xmail.ntesmail.com (mail-m1602365335.xmail.ntesmail.com [160.236.53.35])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ArN/m119";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFB4606A689;
-	Wed, 23 Dec 2026 03:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFB4606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1071606A336;
+	Wed, 23 Dec 2026 04:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=XqzhC54w
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71ecdf21d;
-	Wed, 23 Dec 2026 11:58:45 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Damon Ding <damon.ding@rock-chips.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v11 4/6] counter: chrdev: Fix device reference leak in counter_chrdev_release()
-Date: Wed, 23 Dec 2026 11:58:30 +0800
-Message-Id: <20261223035832.3903082-5-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261223035832.3903082-1-damon.ding@rock-chips.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArN/m119
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 348311F000DA;
+	Wed, 23 Dec 2026 04:14:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797999248;
+	bh=2GtSPDVNwC0VYihsd17y0/DsrCXsCrtDbenHVY4I7HI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ArN/m119su07Fl2dC3mJvEjYiKfw3YKrkIsaZla0JT8qLUzjZuNbBUcYTBLIT4dsL
+	 tQldYzayJF8NemEL5GZX86Pfq9VY6KJYG21cPbVhu0zI96HSPNPcbCdNuFmhzh0oZg
+	 EdDaAysCDXMLU8pyDCYEk7rtbg2FEHbC31FaohBRrG9X+lM21dTAngRpu2R24Fi1Es
+	 MpH4Ko6b9c6j2RavipZsHUbf/0R9L1aR0ZSei8H6PHE809595H+e7PRIlbq8e32ShM
+	 x0j4E3+7hGXcQ44G58OsN6A2HeDzXkZDrPxm3SbP7CCoCAtX8NbSmDf76SV2thq0Mj
+	 QxO2RxW9iHEjA==
+Message-ID: <sashiko-outbox-285457@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/6] mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261223035832.3903082-3-damon.ding@rock-chips.com>
 References: <20261223035832.3903082-1-damon.ding@rock-chips.com>
+ <20261223035832.3903082-3-damon.ding@rock-chips.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -77,53 +61,77 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2a10d2e4203a8kunmfc93c332313429
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHk9DVhlOTE5KS0xMHR9MSVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=XqzhC54wWD5Z4H42AgumMqZICgpl3XngdI/lWbk4MQJLgWuAZjvbnHjDImBE6+LpMSfYwlPBVxi3+fHZsZpt01zD9v8Fnhl6kuOh53YMUD7UQG1zq0io3vHACbcQL76ur1MgkavGjNDY+uUmyXcWL0SiBiGz49ANsYeJp3TDY0Y=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=QDN1ET/up33iXDE/Ouz6yWjaiP6AOJVKv6V1jx9LthI=;
-	h=date:mime-version:subject:message-id:from;
+Date: Wed, 23 Dec 2026 04:14:07 +0000
 
-counter_chrdev_release() returns early when counter_disable_events()
-fails, skipping the put_device() that balances the get_device() taken
-in counter_chrdev_open(). VFS ignores the return value of release(),
-so the device reference is leaked.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mfd: rockchip-pwm-v4: rockchip_pwm_v4_set_clk_src() switches
+  live clock mux
+--
 
-Always drop the device reference, including on the error path.
+commit e6192671177bb854a25a95d5b40ee1941e3b3605
+Author: Damon Ding <damon.ding@rock-chips.com>
 
-Fixes: b6c50affda59 ("counter: Add character device interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core driver
 
----
+This commit adds the core MFD driver for Rockchip's PWMv4 hardware block,
+which owns the shared registers, clocks, and interrupt, selects the
+working clock source from the device tree, and registers the configured
+function device.
 
-Changes in v11:
-- New patch: Fix the device reference leak in counter_chrdev_release()
-  when counter_disable_events() fails.
----
- drivers/counter/counter-chrdev.c | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/drivers/mfd/rockchip-pwm-v4.c b/drivers/mfd/rockchip-pwm-v4.c
+> new file mode 100644
+> index 0000000000000..82c80194a1ed1
+> --- /dev/null
+> +++ b/drivers/mfd/rockchip-pwm-v4.c
 
-diff --git a/drivers/counter/counter-chrdev.c b/drivers/counter/counter-chrdev.c
-index 61451ba74ca1..cd1889cba864 100644
---- a/drivers/counter/counter-chrdev.c
-+++ b/drivers/counter/counter-chrdev.c
-@@ -439,10 +439,6 @@ static int counter_chrdev_release(struct inode *inode, struct file *filp)
- 	}
- 
- 	ret = counter_disable_events(counter);
--	if (ret < 0) {
--		mutex_unlock(&counter->ops_exist_lock);
--		return ret;
--	}
- 
- out_unlock:
- 	mutex_unlock(&counter->ops_exist_lock);
--- 
-2.34.1
+[ ... ]
 
+> +static int rockchip_pwm_v4_set_clk_src(struct rockchip_pwm_v4 *ddata)
+> +{
+> +	struct device *dev =3D ddata->dev;
+> +	const char *src;
+> +
+> +	if (device_property_read_string(dev, "rockchip,clk-src", &src))
+> +		src =3D "pwm";
+> +
+> +	if (!strcmp(src, "pwm"))
+> +		ddata->clk_ctrl =3D PWMV4_CLK_SRC(PWMV4_CLK_SRC_PLL);
+> +	else if (!strcmp(src, "osc"))
+> +		ddata->clk_ctrl =3D PWMV4_CLK_SRC(PWMV4_CLK_SRC_CRYSTAL);
+> +	else if (!strcmp(src, "rc"))
+> +		ddata->clk_ctrl =3D PWMV4_CLK_SRC(PWMV4_CLK_SRC_RC);
+> +	else
+> +		return dev_err_probe(dev, -EINVAL, "invalid 'rockchip,clk-src' value '=
+%s'\n", src);
+> +
+> +	ddata->core =3D devm_clk_get_prepared(dev, src);
+> +	if (IS_ERR(ddata->core))
+> +		return dev_err_probe(dev, PTR_ERR(ddata->core),
+> +				     "couldn't get and prepare '%s' clock\n", src);
+> +
+> +	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can this regmap_write() stall an already-running PWM channel during
+probe?
+
+If firmware left a channel active (such as a display backlight) on a
+different clock source than rockchip,clk-src, writing PWMV4_REG_CLK_CTRL
+switches the live channel onto ddata->core while its CRU clock gate is
+still disabled, since devm_clk_get_prepared() only prepares the clock.
+
+That stalls the counter and freezes the output pin until the child
+driver probes and enables the clock.  Once enabled, the existing
+hardware period and duty counts remain scaled for the bootloader's
+clock rate, distorting the output frequency and later state readout.
+
+Should rockchip_pwm_v4_set_clk_src() check PWMV4_REG_ENABLE and avoid
+switching PWMV4_REG_CLK_CTRL while the channel is running?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223035832.3903=
+082-1-damon.ding@rock-chips.com?part=3D2
