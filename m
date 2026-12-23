@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999718;
-	b=g4kGiitSRyrUPhnhQUXs5YuV5KhfeY9iYpFe4tJZoYgv0xK29Hqmfaiz+3IFUuDe6ruW
-	 WYJI/TeIUqQs7OhYuP79ksBHi0Wtq01NBjyp9Y2WgjP/IDuIfDphFeka5xFgkGO3uoLSA
-	 D4XGfy/6azR7X/kgQbjG+nrKwpBev7tKcylBLp1odL+MwitLKxd97+L+ECRXxmCx7vzCO
-	 DERZ5iPcu+ImcV2o1iB465O4jJsZHQY7PX43CmYulNRMIwBYVl+JCYOhifYtWizXhY5+Z
-	 7SNfXRX7Fo6PCFK2ily1Tl+ApDPMEJmorUcdwpGM+t8YjZ9wn8H+4UGzNp5v0cfeRZA==
+	t=1798000144;
+	b=kKgBSaxT7H4nTrxhbic1vZ6Kx1vVbgtTI7oaueoH9Ixwgt5+EmFaco4PgT4zLis+Ae32
+	 +ymrDsWh/3+kVznoKVE3AHiJQBKHi1Uh6NGnoxK1FwZukCWIL0G3Vm9NyF/ZZrkgcpjcn
+	 wvHvXcOWV2AbJMFB/ALuYdAxSShlGzA2AlKt0gSUhp9cyEqyoJPNHMwp+DcF0WfhUeFue
+	 /Nu8GrEVco3h/7dSpQ2h4G4dT9XnVTcoSAU34TG9JUeCM85gV8+pJRq/qpZ8Mxkz2Hgpi
+	 xA0uGknR3gkyTaTDUEBBVCEQBd+Qdp/e6yj6KMHg319H6TcjR8rTkJQVXjRWOcGY+aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000144;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=p3EohJo2TM12nP8987FxNyAZA5oTtKC10IuP5zpMo5E=;
-	b=ffQodf8z4zKGBTx7oifMAlqeFWdacWO8EddFOBv4p+X7Z+T//lR+j2dDUISlZwyth9oR
-	 +l+1wrClztqE/RI7EBo8rAfdppmecY8Gm/kmBmayMqxJ+6BkwtCefgn5iuNz7k6HO7H9o
-	 9eM7Cx99X+gfkLhLbm39uGcYri0O99EaGK1q3m1RfO+kfsUyALWq0KxZPTTsPEDOQRLRl
-	 FMS1dRVnG629rKyZe9Z0PFCT2uugqhruTEnWWhwHe67TOr9fN8OVZPM1vitxB+O39AFT3
-	 nyZkWOzJIS3ZtKr+7gl9s32DGrPWoBn3ojzlArJU2kTQ7Z/Sy+GP8a7+U8IYuLuXr/A==
+	bh=xi4Rx5RXxWxLLru/2eLqLHTKQJs3eAuFV5WSVkiDwjo=;
+	b=p8BkrYQnXlCQZVqj6wmILBt1jE2VzQE+Nz8031g0HSchREkHZVVZQcJL4FpTq9amzGFy
+	 H6SJ7sHws1pTjLJwfXpMOQQWIiz84dNvrmpAvVNB7Qqpv9vxBODtRjpX0pdPl7hr8LLJN
+	 liajyBLfSWxJl0AfqOhbboEF4GtRym2r01FUKeqPQOZWE6FaQY9D65rpiCCnfFtadenGG
+	 6IDhGAH4RAFIOWF68jTURmV7Ph1uCEbKNNtwEHQOtoDTXmQUe9rgvBkCueEts9cgEWj0d
+	 kBdKdY0MocCP2QtV/v81VWsuVQrKW9vVVmv3VHvj0kyfQCQPDWjRI2DQorDq1tu9Nwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvotLZu7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4DucMET;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D09606A31A;
-	Wed, 23 Dec 2026 04:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DADD606A31A;
+	Wed, 23 Dec 2026 04:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvotLZu7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ABF71F000D9;
-	Wed, 23 Dec 2026 04:21:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4DucMET
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4B0B1F000D9;
+	Wed, 23 Dec 2026 04:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999718;
-	bh=p3EohJo2TM12nP8987FxNyAZA5oTtKC10IuP5zpMo5E=;
+	s=k20260515; t=1798000144;
+	bh=xi4Rx5RXxWxLLru/2eLqLHTKQJs3eAuFV5WSVkiDwjo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TvotLZu7iljAgGGzr/WGnXyZdX7uKliqSdRILgckmVRGis75xccOeOzEJooQz6u7Z
-	 XUJqF9uzlvoZ8bwzm+JwIQiTYIS1OfZbmZEJ672FFqX3FoweC02qmhUAWTCQree76F
-	 2mRndO5zAvUSk+6giGtVoRzOQ2oWiGNA+VbWDBYdsJCdQbA4Qyo8iA26r4k5pIxDUD
-	 xr3XsB0m62iPcDTxVGzo3Dgkd36DG0giEN+Zpk5RzN9ydIhWoWetGXpv4k0uTgC+b4
-	 7Z32NaoHEbv/+/HDMwsKIOXzjKxdKNpUD+iDIL2VgbJmSNrj70D0gPLZCyfZYOQ45F
-	 VommatD2+OSmQ==
-Message-ID: <sashiko-outbox-285476@kernel.org>
+	b=a4DucMETRzLyoFzyc14TB7C0rwHuU6bowRReU56TGpzrXuIimNYJwAs2z7iYMmcN4
+	 /dEuw/ar153A55wccnG3rHz8Z9rNaRmiInM1JvzzWzrc5AK2fIQNoIQR35lrZ3dXfB
+	 6L08rWuwVjOrhtwmoVJavVVx6YNZHlOu0ph2lLQ4EKcnZIAhTjgSHABYoMaKk7OoO3
+	 ullOhxjc2ZIq7SQgIWSG7OED0HZBaZD5SHlTTeX4oBA2tUZwLAd46iUSwo/QrUNJD8
+	 sv/IeaDrTmNIeBE2k5UdYg4N8iCh2PA6C54Tm2epaExWLbqpu+x9uPcOpXsXHD9EYy
+	 OJENtD/W/oONg==
+Message-ID: <sashiko-outbox-285490@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 3/6] pwm: rockchip: Add support for PWMv4
+Subject: Re: [PATCH v11 6/6] arm64: dts: rockchip: add PWM nodes to RK3576
+ SoC dtsi
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Damon Ding" <damon.ding@rock-chips.com>
 Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261223035832.3903082-4-damon.ding@rock-chips.com>
+In-Reply-To: <20261223035832.3903082-7-damon.ding@rock-chips.com>
 References: <20261223035832.3903082-1-damon.ding@rock-chips.com>
- <20261223035832.3903082-4-damon.ding@rock-chips.com>
+ <20261223035832.3903082-7-damon.ding@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pwm@vger.kernel.org
@@ -60,169 +61,56 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:21:57 +0000
+Date: Wed, 23 Dec 2026 04:29:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pwm: rockchip: unchecked regmap_write() calls in
-  rockchip_pwm_v4_write_wf()
-- [Medium] pwm: rockchip: PWMv4 ignores CLK_CTRL dividers and
-  GLOBAL_CTRL_EN
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: rockchip: RK3576 PWM rc clocks orphaned at 0 Hz
 --
 
-commit d1cb1cd3041677439fad51e4cfa239115ba32c14
-Author: Damon Ding <damon.ding@rock-chips.com>
+commit 79987a83a63372efd9156979507153c6f06b3dc1
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-pwm: rockchip: Add support for PWMv4
+arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
 
-This commit adds Rockchip PWMv4 support to the existing pwm-rockchip
-driver using the PWM core waveform API and the parent MFD's shared regmap
-and core clock.
+This commit adds device tree nodes for the 16 PWMv4 channels across PWM0,
+PWM1, and PWM2 in the RK3576 SoC dtsi, wiring up their register ranges,
+clocks, interrupts, and default pinctrl states.
 
-> diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
-> index 050ca8aad0cad..e9a0ed232893f 100644
-> --- a/drivers/pwm/pwm-rockchip.c
-> +++ b/drivers/pwm/pwm-rockchip.c
-
-[ ... ]
-
-> @@ -236,6 +250,276 @@ static const struct pwm_ops rockchip_pwm_ops =3D {
-
-[ ... ]
-
-> +static int rockchip_pwm_v4_is_enabled(struct rockchip_pwm_chip *pc, bool=
- *enabled)
-> +{
-> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
-> +	u32 val;
-> +	u32 ctrl;
-> +	int ret;
-> +
-> +	ret =3D regmap_read(v4->map, PWMV4_REG_ENABLE, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*enabled =3D (val & PWMV4_EN_BOTH_MASK) =3D=3D PWMV4_EN_BOTH_MASK &&
-> +		   (ctrl & PWMV4_CTRL_COM_MASK) =3D=3D PWMV4_CTRL_CONT_CONF;
-> +
-> +	return 0;
-> +}
-> +
-> +static int rockchip_pwm_v4_read_wf(struct pwm_chip *chip, struct pwm_dev=
-ice *pwm,
-> +				   void *_wfhw)
-> +{
-
-[ ... ]
-
-> +	if (enabled) {
-> +		if (wfhw->duty > wfhw->period)
-> +			wfhw->duty =3D wfhw->period;
-> +		if (!wfhw->duty)
-> +			wfhw->offset =3D 0;
-> +		else if (wfhw->offset > wfhw->period - wfhw->duty)
-> +			wfhw->offset =3D wfhw->period - wfhw->duty;
-> +
-> +		wfhw->rate =3D clk_get_rate(v4->core);
-> +	} else {
-> +		wfhw->rate =3D 0;
-> +	}
-> +
-> +	return 0;
-> +}
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/d=
+ts/rockchip/rk3576.dtsi
+> index 9d9e9d7868a0b..aedd655b5609c 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+> @@ -1047,6 +1047,32 @@ uart1: serial@27310000 {
+>  			status =3D "disabled";
+>  		};
+> =20
+> +		pwm0_2ch_0: pwm@27330000 {
+> +			compatible =3D "rockchip,rk3576-pwm";
+> +			reg =3D <0x0 0x27330000 0x0 0x1000>;
+> +			clocks =3D <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
+> +				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
+> +			clock-names =3D "pwm", "pclk", "osc", "rc";
 
 [Severity: Medium]
-Can this miscompute PWMv4 timing or miss local updates if
-PWMV4_REG_CLK_CTRL dividers or PWMV4_GLOBAL_CTRL_EN are left set?
+Can the rc clock source work on RK3576 while CLK_PMU1PWM_RC, CLK_RC_PWM1,
+and CLK_RC_PWM2 are orphaned at 0 Hz?
 
-rockchip_pwm_v4_set_clk_src() writes only PWMV4_CLK_SRC via WM16, and no
-hardware reset is asserted.  If firmware leaves PWMV4_CLK_PRESCALE_F,
-PWMV4_CLK_SCALE_F, PWMV4_CLK_GLOBAL, or PWMV4_GLOBAL_CTRL_EN set while
-rockchip_pwm_probe_v4() adopts an enabled channel, those bits persist.
+In drivers/clk/rockchip/clk-rk3576.c, CLK_PMU1PWM_RC (used by pwm0_2ch_0..1=
+),
+CLK_RC_PWM1 (used by pwm1_6ch_0..5), and CLK_RC_PWM2 (used by pwm2_8ch_0..7)
+all declare clk_pvtm_clkout as their parent, but clk_pvtm_clkout is neither
+registered in clk-rk3576.c nor defined as a fixed-clock node in rk3576.dtsi.
 
-Because the waveform callbacks assume an undivided local v4->core clock
-and never inspect or clear those fields, reported and programmed timing
-uses the wrong rate, local updates can be ignored under global control,
-and the disable settle delay underestimates the active period.
+If a board DT sets rockchip,clk-src =3D "rc", rockchip_pwm_v4_set_clk_src()
+prepares the orphaned clock into ddata->core and clk_get_rate(v4->core)
+returns 0.  rockchip_pwm_v4_round_wf_tohw() then rejects every non-zero PWM
+period with -EINVAL.
 
-> +static int rockchip_pwm_v4_write_wf(struct pwm_chip *chip, struct pwm_de=
-vice *pwm,
-> +				    const void *_wfhw)
-> +{
-
-[ ... ]
-
-> +	if (wfhw->rate && !pc->rate_exclusive) {
-> +		ret =3D clk_rate_exclusive_get(v4->core);
-> +		if (ret)
-> +			return ret;
-> +
-> +		if (clk_get_rate(v4->core) !=3D wfhw->rate) {
-> +			clk_rate_exclusive_put(v4->core);
-> +			return -EAGAIN;
-> +		}
-> +
-> +		ret =3D clk_enable(v4->core);
-> +		if (ret) {
-> +			clk_rate_exclusive_put(v4->core);
-> +			return ret;
-> +		}
-> +
-> +		pc->rate_exclusive =3D true;
-> +	}
-> +
-> +	if (wfhw->rate)
-> +		enable =3D FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, PWMV4_EN_BOTH_MASK);
-> +	else
-> +		enable =3D FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, 0);
-> +
-> +	if (wfhw->rate) {
-> +		regmap_write(v4->map, PWMV4_REG_PERIOD, wfhw->period);
-> +		regmap_write(v4->map, PWMV4_REG_DUTY, wfhw->duty);
-> +		regmap_write(v4->map, PWMV4_REG_OFFSET, wfhw->offset);
-> +	}
-> +	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CONT_FLAGS);
-> +	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
-> +	regmap_write(v4->map, PWMV4_REG_ENABLE, enable);
-> +
-> +	if (!wfhw->rate && was_enabled) {
-> +		/*
-> +		 * In continuous mode, disabling only takes effect at the end
-> +		 * of the current period. Wait for it before gating the clock,
-> +		 * so the output settles at the configured inactive polarity.
-> +		 * Cap the wait so a very low frequency cannot stall the PWM
-> +		 * subsystem for minutes.
-> +		 */
-> +		delay_us =3D min(delay_us, 100000ULL);
-> +		if (delay_us)
-> +			fsleep(delay_us);
-> +	}
-> +
-> +	if (!wfhw->rate && pc->rate_exclusive) {
-> +		clk_rate_exclusive_put(v4->core);
-> +		clk_disable(v4->core);
-> +		pc->rate_exclusive =3D false;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should these six regmap_write() calls check their return values?
-
-rockchip_pwm_v4_probe() initializes v4->map with
-devm_regmap_init_mmio_clk(), so regmap_mmio_write() enables pclk on each
-write and can return a negative error without updating the register.
-
-If a write fails when enabling, v4->core stays enabled and rate-locked
-with pc->rate_exclusive set while the PWM core records the new state
-anyway.  If a write fails when disabling, v4->core is disabled and
-unlocked and the function returns 0 while the hardware stays active.
+Should clk_pvtm_clkout be defined, or the parent of these three gate clocks
+fixed in clk-rk3576.c, so the rc clock reports a non-zero rate?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223035832.3903=
-082-1-damon.ding@rock-chips.com?part=3D3
+082-1-damon.ding@rock-chips.com?part=3D6
