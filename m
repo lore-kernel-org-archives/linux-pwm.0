@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798309544;
-	b=1klvzwCot06PWPxdO6Bfy6Da0e3e6Nr9hzdAroQgoHy4okOHrBnGak7kF0JV2DLdQMbv
-	 YpORukaDOTse29705zq375F4jkrgYPajz2EWG18sKX5qw9Up06KAMyYVlJOQGzbstl4wi
-	 tA838/AR6tUQuA5BWTF3bBXf96q6G8YbgjYi5AdqnwekYZ3n8Lv2FzzXV+xJdfEACUPy2
-	 k4tjRZ0+/e0h07VD38l0FF6wk3mSggAbX/zuBrSvwjYmXf54qKU6LPLKoJzeIvRQZHwlw
-	 GCVby5QymsSv5iH/LEaaJlw4L2ERU9u3Dz9nEe0Z1rfQp8QN2ac07qcQCpwAFrABYkA==
+	t=1798414989;
+	b=IwwePskxFr7wjd4gTkMPY+XmJGOjhl5A8g/wpzG+GKGg/q+RB45FiPN6jE4bKdA6wkK2
+	 VXTFQL5qjrKW2wp6Rpm9Nufk5w8T92avt3abEiCNBATQSUjiIEBRUOJiZ6h96yXUb11ml
+	 27cUIBqdrHbGh1RjSXeufwBtnSB7COnDlgF/7Xy8xx5oeESGrGXGj0pSpnc6g+0em/v5l
+	 kVKd3UE/Kh7++SlWNa3FQ6qc9aF09cwDTsiu+kDHhmg4zzHFZk2vb2j1/PuP0k3VBQisC
+	 S2nve7pvacyPgwZ3RsyX92hUaHyjzXK0qaMQNUEpoC5ccgQkDLpfvODPTx2rRAx4Zsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309544;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Q9lQW2WYJg42diIEyRywh62EyIbNOtyxkUHsqRgb4cI=;
-	b=nXTXAjsoTrDOjMO8oet59g4GK4Vfpt4i0CovJaDuudY/dtJexZzxurqSljWzPhwo93X9
-	 b0au8m9v50PRSKQPkG8tUHLi8BbHjgV30pJqRSOiHZaLlg+uy1A1LX3pqh1qCWp5r5Vc1
-	 DItE86hDuAY3g5WDxA1Vllexv8m21z/AwPm2lVl8/gtk/GNmGS2NnwVac4CilMmnzlawy
-	 bObc3logFNquzFne+ISVtienpJMEUO0LWKvL53g/fKuImsX15ZpCe75pOcKE5nrohg7d9
-	 FHvQkJcMQH0/+6wyKc39ZP8vmORLOo1p308vckLzuH8u3K+p0QIZP1DQS2i+8dHHteQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798414989;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0V3KcbwN4YWqZhj8K1JwdNsQN0sZ4pxlACw8yb18gHc=;
+	b=Fd5DwBQCe3nK+6tCagDVJTxiO5YxJ+wxd0wzUJuPjHodTQvsj7ZgE51RpqLuoXPA+uvd
+	 lMUB+ktDJ2i5bbHbhDHnsgCGYiYJhq88qo5miTg1sCOEDZPqGkhFqpaiINoZTJH6SpDus
+	 8W4mdPXFDI0kE+ExI5Rg0ErGP9PcQs4poCxGmwhhi+3BxyTckGn9Ykb0CcY+0lLtH3qYj
+	 I38Mn6Xsfd63X2jcs5mk1wH8ufniOph7pzObkAKD8TC5Q/l+jJ/tUiejGIvWtR6qIX4ck
+	 bxeoT4vuVWRxOtPsazxDWwFrLhpTKXHeK3GESZvafbUG7EHsm2NGfljn4sLjG+/YyoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1Jkin2h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChJJyIcv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1C4606A31A
-	for <linux-pwm@vger.kernel.org>; Sat, 26 Dec 2026 18:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AAD606A31F;
+	Sun, 27 Dec 2026 23:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1Jkin2h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68AE21F000D9;
-	Sat, 26 Dec 2026 18:25:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChJJyIcv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9A31F000D9;
+	Sun, 27 Dec 2026 23:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309543;
-	bh=Q9lQW2WYJg42diIEyRywh62EyIbNOtyxkUHsqRgb4cI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q1Jkin2h+wZ+T8XsZXdbppHKwjC6mBcDakWg73D7EqW5OWkoL+1mhZT6/BBc4zFlH
-	 3Iy34DBqGyMPo8wAtszFLXHWxWF1cDPncRb3C59CAHGN7znw5nxo1b6Bdne0OGilyw
-	 n8SUJRwow1KET8XtxMmvPj1P0UwTFx/zmt9oAx3ohAa11UN4HnReUEZVe28miAYG9I
-	 IEZZuBfUKXfPMmNwMltcDQ9nzw3RAtAqhI2fLVJPA5ZoVdV9Giz5a0Ln/9/GkDVgxp
-	 xl06mbRcXmMoats3G6azGlhlTfSJ559P07iubOBVtuHgJvHJQ1Ibeq3XcUecosc4Mf
-	 tyY9ZLfivLr1g==
-Message-ID: <sashiko-outbox-289167@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] rust: device: fix parent device lifetime assumption
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Georgios Androutsopoulos" <georgeandrout13@gmail.com>
-Cc: linux-pwm@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261226180315.879739-1-georgeandrout13@gmail.com>
-References: <20261226180315.879739-1-georgeandrout13@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798414988;
+	bh=0V3KcbwN4YWqZhj8K1JwdNsQN0sZ4pxlACw8yb18gHc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ChJJyIcvGVR/XwrGU5OwgpO/lWhz/ve7d6i/b25IjbxQFrIgknaKFResFGTI+Kbrn
+	 90RuKa6a4AXtFoFAhoJNYJhrHza0IT6Qr2ADYXXyy/1tqNbCZyrUZ8iRU7QJ2Hx2Pq
+	 YORhQ3Nwj/c3WEF96i5p7vIee5LxX1is/dNYG7oxtugX3wIGIJNXZopiv+RUEXulVW
+	 +p3x2XSB+rPoNrif222FMkN9EV/6MxtOmd9nh8m0s6GwZ9DqqzIE5bAnd6TKsy0D+l
+	 PDMHoq4ttBEFUbmBgq8ymYVMAvDoWsQDFWyxK8A3jX+4TvE1MItrmAD5skeoYZziHn
+	 sC4Ab1hICowQw==
+Date: Mon, 28 Dec 2026 00:43:05 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: m.wilczynski@samsung.com, shyckless@gmail.com
+Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the reference
+ in __pwm_put()
+Message-ID: <azGhf8TPpW4fqlHb@monoceros>
+References: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -59,99 +57,160 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 18:25:43 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="zcnsekw7xwunsb6b"
+Content-Disposition: inline
+In-Reply-To: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] rust: device: missing inline on parent_raw() and is_child_of()
-- [Low] rust: device: parent_raw() and is_child_of() should be unsafe fn
---
 
-commit b01dfd74fb9f5cb57ea7442a3dd902c67d2e1ccb
-Author: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+--zcnsekw7xwunsb6b
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the reference
+ in __pwm_put()
+MIME-Version: 1.0
 
-rust: device: fix parent device lifetime assumption
+Hello,
 
-This commit replaces Device::parent() with raw pointer helpers
-parent_raw() and is_child_of(), restricts auxiliary::Device::parent()
-to the Bound context, and updates the PWM and fwctl abstractions to
-match.
-
-> diff --git a/rust/kernel/device.rs b/rust/kernel/device.rs
-> index 1f6bb58396e2d..2a46d43ae90f6 100644
-> --- a/rust/kernel/device.rs
-> +++ b/rust/kernel/device.rs
-> @@ -266,23 +266,29 @@ pub(crate) fn as_raw(&self) -> *mut bindings::devic=
-e {
->          self.0.get()
->      }
+On Fri, Dec 25, 2026 at 03:25:00PM +0000, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+>=20
+> __pwm_put() drops the chip reference the consumer took and then reads the
+> chip to drop the module reference:
+>=20
+> 	put_device(&chip->dev);
+> 	module_put(chip->owner);
+>=20
+> If that put_device() drops the last reference, the chip is freed and
+> module_put() reads freed memory.
+>=20
+> Usually it is not the last reference. An open /dev/pwmchipX keeps the
+> chip device alive, and a consumer that is linked to the provider with a
+> managed device link is unbound before the provider puts the chip.
+>=20
+> It can be the last one when the provider's probe fails after
+> devm_pwmchip_add(). A consumer can get the PWM while the provider is
+> still probing, for example through a pwm_lookup table; the device link
+> is then created in the consumer-probe state. When the provider's probe
+> fails, devres removes the chip and drops the provider's reference, but
+> the device link only becomes dormant and the consumer stays bound. When
+> the consumer is unbound later, its pwm_put() drops the last reference.
+>=20
+> With a test driver that forces this order, KASAN reports:
+>=20
+>   BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
+>   Read of size 8 at addr ff11000004b85530 by task swapper/0/1
+>    __pwm_put+0x21c/0x260
+>    devm_pwm_release+0x23/0x40
+>=20
+> Read chip->owner before put_device() and drop the module reference
+> afterwards. The module reference has to be dropped last: Rust PWM
+> drivers set chip->dev.release to a callback in the provider module, so
+> the module must stay loaded until put_device() has returned.
+>=20
+> Found with a static analysis tool and checked by hand.
+>=20
+> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
+> Cc: stable@vger.kernel.org
+> Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Changes in v5:
+> - Add the two comments Uwe suggested. No other change.
+>=20
+> Changes in v4:
+> - Go back to the v1 code: read chip->owner into a local before
+>   put_device() and call module_put() after it. v2 and v3 called
+>   module_put() first, assuming that the chip is always released by
+>   pwmchip_release() in the PWM core. That is not true for Rust drivers:
+>   rust/kernel/pwm.rs sets chip->dev.release to a callback in the
+>   provider module, so the module could go away before the release
+>   callback runs (pointed out by the Sashiko review of v3).
+> - On Uwe's question on v1 whether the compiler can move the read of
+>   chip->owner after put_device(): it can't, as put_device() is an
+>   out-of-line call that may free the chip.
+> - Change the subject to match.
+>=20
+> Changes in v3:
+> - Rewrite the commit message to describe the failed provider probe
+>   case and add the KASAN report. No code change.
+>=20
+> Changes in v2:
+> - Call module_put() before put_device() instead of reading chip->owner
+>   into a local first (Uwe).
+>=20
+> I don't see a way to exploit this. A consumer has to get the PWM while
+> the provider is still probing, and the provider's probe then has to
+> fail after devm_pwmchip_add(). In-tree that is only possible on errors
+> like a failed hwmon registration, during boot or module load. I don't
+> see how an unprivileged user could make that happen, so 7.6 is fine.
+>=20
+> v3: https://lore.kernel.org/linux-pwm/20261217-pwm-v3-1-7b0fd5aed642@gmai=
+l.com/
+> v2: https://lore.kernel.org/linux-pwm/20261119-pwm-v2-1-fe761df4f272@gmai=
+l.com/
+> v1: https://lore.kernel.org/linux-pwm/20261119-pwm-v1-1-adeff0cc366a@gmai=
+l.com/
+> ---
+>  drivers/pwm/core.c | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
+> index 4c6d716e5fde..6d3d1a2d88cb 100644
+> --- a/drivers/pwm/core.c
+> +++ b/drivers/pwm/core.c
+> @@ -2020,6 +2020,11 @@ EXPORT_SYMBOL_GPL(pwm_get);
+>  static void __pwm_put(struct pwm_device *pwm)
+>  {
+>  	struct pwm_chip *chip =3D pwm->chip;
+> +	/*
+> +	 * This is used only once, but it must be read before chip->dev is
+> +	 * passed to put_device() as that might free chip.
+> +	 */
+> +	struct module *owner =3D chip->owner;
 > =20
-> -    /// Returns a reference to the parent device, if any.
-> -    #[cfg_attr(not(CONFIG_AUXILIARY_BUS), expect(dead_code))]
-> -    pub(crate) fn parent(&self) -> Option<&Device> {
-> +    /// Returns a raw pointer to the parent device, if any.
-> +    ///
-> +    /// The pointer may be null or dangling.
-> +    #[cfg_attr(
-> +        not(any(
-> +            CONFIG_AUXILIARY_BUS,
-> +            CONFIG_RUST_FWCTL_ABSTRACTIONS,
-> +            CONFIG_RUST_PWM_ABSTRACTIONS
-> +        )),
-> +        expect(dead_code)
-> +    )]
-> +    pub(crate) fn parent_raw(&self) -> *mut bindings::device {
->          // SAFETY:
->          // - By the type invariant `self.as_raw()` is always valid.
-> -        // - The parent device is only ever set at device creation.
-> -        let parent =3D unsafe { (*self.as_raw()).parent };
-> -
-> -        if parent.is_null() {
-> -            None
-> -        } else {
-> -            // SAFETY:
-> -            // - Since `parent` is not NULL, it must be a valid pointer =
-to a `struct device`.
-> -            // - `parent` is valid for the lifetime of `self`, since a `=
-struct device` holds a
-> -            //   reference count of its parent.
-> -            Some(unsafe { Device::from_raw(parent) })
-> -        }
-> +        // - For the device types using this method, the parent pointer =
-is not
-> +        //   modified after initialization.
-> +        unsafe { (*self.as_raw()).parent }
-> +    }
-> +
-> +    /// Returns whether the stored parent pointer matches `parent`.
-> +    #[cfg_attr(not(CONFIG_RUST_FWCTL_ABSTRACTIONS), expect(dead_code))]
-> +    pub(crate) fn is_child_of(&self, parent: &Device) -> bool {
-> +        core::ptr::eq(self.parent_raw(), parent.as_raw())
->      }
+>  	/*
+>  	 * Trigger a warning if a consumer called pwm_put() twice.
+> @@ -2038,7 +2043,13 @@ static void __pwm_put(struct pwm_device *pwm)
 > =20
->      /// Convert a raw C `struct device` pointer to a `&'a Device`.
+>  	put_device(&chip->dev);
+> =20
+> -	module_put(chip->owner);
+> +	/*
+> +	 * module_put() must be done after put_device() because
+> +	 * rust/kernel/pwm.rs sets chip->dev.release to a callback in the
+> +	 * provider module, so the module could go away before the release
+> +	 * callback runs.
+> +	 */
 
-[Severity: Low]
-Should parent_raw() and is_child_of() be unsafe fn?
+@Michal: Is this accurate? I wonder: If put_device() drops a reference
+that isn't the last (and thus the release callback is supposed to run
+later), can it happen that module_put() drops the last reference and
+thus the registered release callback points to potentially freed memory?
 
-Both methods are defined on generic Device<Ctx> and perform an unsynchroniz=
-ed
-read of (*self.as_raw()).parent, while device_move() in drivers/base/core.c
-mutates dev->parent with plain stores under device_pm_lock().  The safety
-comment in parent_raw() relies on a caller-specific precondition that the
-device type does not modify dev->parent after initialization, rather than a
-Device<Ctx> invariant.
+This concern is orthogonal to the fix in the patch under discussion, so
+I'm applying it to pwm/fixes anyhow.
 
-While no current in-tree caller triggers a data race, documenting that
-precondition in a safety section on unsafe fn parent_raw() and is_child_of()
-(or synchronizing the read) would keep the safety boundary sound for future
-callers.
+Best regards
+Uwe
 
-[Severity: Low]
-Should parent_raw() and is_child_of() be marked #[inline]?  Per the kernel
-Rust abstraction conventions, small one-line helpers in the kernel crate
-normally carry #[inline].
+> +	module_put(owner);
+>  }
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226180315.8797=
-39-1-georgeandrout13@gmail.com?part=3D1
+--zcnsekw7xwunsb6b
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxooYACgkQj4D7WH0S
+/k6J9Af+Pws1H21JpOciQekQWTTU6HuaUGqiqMXqlM4WPa028xtre8vSnKUYx5Lb
+suRFkrOJLHmoRGeMM7r5kuvHlm++EwXqZb60GgCUNyxg8vmEaVEO7cnRyclBE/NP
+6AzqxMVncoVundF4xOtfhOGsek37nujkPLzsWI5RQoqLhuxHdSPxDaHptYoX7UGO
+pkQnjvT0mDi16nyKqPbUkX1YJk2ClRWUPFV3mQbwlAUGbNNC8tMHlkXkUY4MNbHU
+RFTQpzL2MGrFlQ+xwUCzTv8pgTsXqA6k+Gqm13SoGhjq6OUU09Omb2CzW50JY12B
+NpW/Mt3F/pIWFurny+O8UG3N3lfFZg==
+=MZYq
+-----END PGP SIGNATURE-----
+
+--zcnsekw7xwunsb6b--
