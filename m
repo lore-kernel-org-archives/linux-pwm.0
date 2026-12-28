@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460717;
-	b=D4DERuJVYcxJtZuI4TOnr/DjSVSTXBUaDaU6mLJocZomgqVSQy+0jiWJh68UrlxpqLvR
-	 OmKCQHXwRAql/L+KqQSx/qmxoNpUHO3XkHdLyneAUdxwEKMBb7Nu0wPz8md9+PbHHNBk5
-	 9OF4iJ4aWoCRfeqo7olU/Q0XCTh6ics5NNAgmBN/guq4iuYMb3LMoraZ4hLLl540XI7Bh
-	 AUkHI5Hf6f6bVGiDWPAEI0di02snpthl4um9+hQa63OVchSFLmooNbCybiVGqN/V2vLu7
-	 kVFbnSyv8MhLI2ufqASI1jpBICZSeop4jL0LWka38n6k68E+rINi8CpkS9le+KFFcKQ==
+	t=1798470698;
+	b=yqTGPSZLpUr5Xj6GO4aGQN/V0QZr0lfFDoK3qe2lvKnsyTrRnOYD8VgL6VZU9tLQJWBI
+	 QZajXUTK2hfkXUX7chVOWjSDKl1Xfkx4TuAGzeUA2ydttKmG7Vmcl3vT2SelXxLlFSBzq
+	 aSU5h/fKWT853PMuTErwHWpMGMYADPftVTdpyVwO0xZYmXngOkoigCSMHATgVqiln04OZ
+	 b1gTTdJzJHcMmhpTfPK5kDGluyjHJX2UC6EMFobgpFwrvoPvtGW6/9sr4XFCN4JZuXkUP
+	 lo2nqT3tFrcArxAvgNiOhdyEvMFMSa1Nf8mcv/wjL2rU+lbWfAgano1P5bzQE2klyRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460717;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c0LtPCejriB5PrFld5E5YlgnyYVA7jU/2XK9oGoU75w=;
-	b=HsWFDaQlCPVG4eOIa3cC595NIBcFRHfo/e1hi0NaXRBuSGUsNFBHKJeKW0v4AOpvA9fY
-	 tV/RGkioK5RrQ2iOONpwT+7yEWTWHKPD6jrPVn4yfB4CrYPxWBhWr7hmYTkDHrvRjGjtF
-	 E/Bdzj4nwZMC2chYZqjNT+2+8upN4H1qXlTrbEo4HmOn8TA1CA8+pkk/jllLzeHmEl5yz
-	 JHqXbfFt3SZI8osyXiIMkv32Cx5Jh2Q7zyt6/se9ZzURItZRHrEEZJcyc8bLE3F42Npaj
-	 ujG09m/NQdP3Zm1JYeFTtyr3mapxPIZqW43nbBymsrcwRlDWILYr96vbsj77ClKw1fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470698;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=t2gt4TY1E8/oZM4vJcK2UFuXP5DpLu7NgePhDFQ6dsI=;
+	b=ynSIYE5AHU9JDVQy06T0KtBmKzlrLtX+m3JZo8uPkmNeZauqKg4qNEnC85BLZjHWC609
+	 7ec6vcNpLpoZjvyteO/jJ3kLmNfe2IFg12kfCr/2ifJ4IaKDAQJdVmD6aGwR+FbyVaWXI
+	 nWFmBNVwFrK51D+DG/Hcq1tXx0dpxy79WAQ/QUPVjzez2Kwkwp13CjDwQPuU1TagmdFwe
+	 fIgow5+8ppGRDOuiGpV12ZRiJPZQx6hheyX2GnEFB5ulOLK7MIXOJKIonZOEXMO8R+vG6
+	 JmOX+tKJO/1zdYZdYDS7zRUwOs3hKDL2Z3mBet74xZgj5Hv8tCHFBbV1JIfTANxVMvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCthfNuN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="tQT/5mPe";
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F3A606A31F;
-	Mon, 28 Dec 2026 12:25:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC24606A698
+	for <linux-pwm@vger.kernel.org>; Mon, 28 Dec 2026 15:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABC24606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCthfNuN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D8B1F000D9;
-	Mon, 28 Dec 2026 12:25:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798460716;
-	bh=c0LtPCejriB5PrFld5E5YlgnyYVA7jU/2XK9oGoU75w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FCthfNuN0N85DcYCeU1BKdDk7ndTN8cUZrXGAYuS70QaqNQXDMU5PdZhiGT5Pmviz
-	 d1QKmYrqyWZ8X2HCUiWka+BIEoKHE11SB2mXdJYWlzJ/BwnqXabql9FX6xPjeczqz3
-	 7DsajwmnToZ6z1V7k73bdtd2GD390mRlZcJDDEg2edCrxGOEDJUqOgYCfucXVgVOUX
-	 hOHtif7k3gMCMdHH/xYOW18TUn+NI8y3nbHCyEJ8KRKCG7TqfEp2dAHX06f+m6eIZz
-	 uVyv/3jvn5gXpmtqcLeXtkwK0lChhPBdHG2qK0Yu66wEmMpZHthAHH2jjxwmF8LR5y
-	 b6GIRS7iOkRcw==
-Date: Mon, 28 Dec 2026 13:25:11 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: pwm: qcom: add Shikra PWM controller
-Message-ID: <20261228-influential-amigurumi-galago-747047@quoll>
-References: <20261116-pwm_qcom_shikra-v1-0-67ee4553adc5@oss.qualcomm.com>
- <20261116-pwm_qcom_shikra-v1-1-67ee4553adc5@oss.qualcomm.com>
- <20261116-grumpy-pudu-of-reputation-9fb39e@quoll>
- <a7508b06-ea31-415d-887a-b4320aee1c3e@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=tQT/5mPe
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261228151136euoutp011a1441de276dd4c92c855312d5873d79~1c5G_eF8v0419804198euoutp01K
+	for <linux-pwm@vger.kernel.org>; Mon, 28 Dec 2026 15:11:36 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261228151136euoutp011a1441de276dd4c92c855312d5873d79~1c5G_eF8v0419804198euoutp01K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798470696;
+	bh=t2gt4TY1E8/oZM4vJcK2UFuXP5DpLu7NgePhDFQ6dsI=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=tQT/5mPeeU4rzXbg/dttKTHAxGHfDBtH3+nHufhIEyUpTkWA6bzEp3QRFxCE+kSTu
+	 HAha6Z2AHA8p8XArPVfsa5/EWF3rnXd2Br4F1FJpOIyKChVsvkdkmvexTU9MgiXsMN
+	 zC1g3cB3zRD1i0Ffph3ivTFDo/2DcNO5xX3+y5Fc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261228151135eucas1p232bba7a38a63b65bee3d5efe15452452~1c5GufRsS2231322313eucas1p2T;
+	Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261228151135eusmtip25d0c72cbc4d71d15bca341a2c1e52ba8~1c5GdJE8H1077910779eusmtip2E;
+	Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
+Message-ID: <3d1a3d6b-0e16-45b6-81e1-b92a38a9b4ec@samsung.com>
+Date: Mon, 28 Dec 2026 16:11:35 +0100
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -64,33 +64,119 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <a7508b06-ea31-415d-887a-b4320aee1c3e@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the
+ reference in __pwm_put()
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	shyckless@gmail.com
+Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, Miguel Ojeda
+	<ojeda@kernel.org>, rust-for-linux@vger.kernel.org
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <azGhf8TPpW4fqlHb@monoceros>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261228151135eucas1p232bba7a38a63b65bee3d5efe15452452
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261227234315eucas1p21c5dd284d357cae1442347451a116fe4
+X-EPHeader: CA
+X-CMS-RootMailID: 20261227234315eucas1p21c5dd284d357cae1442347451a116fe4
+References: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
+	<CGME20261227234315eucas1p21c5dd284d357cae1442347451a116fe4@eucas1p2.samsung.com>
+	<azGhf8TPpW4fqlHb@monoceros>
 
-On Thu, Dec 10, 2026 at 03:32:04PM +0530, Taniya Das wrote:
-> 
-> 
-> On 11/16/2026 3:35 PM, Krzysztof Kozlowski wrote:
-> > On Mon, Nov 16, 2026 at 12:29:48PM +0530, Taniya Das wrote:
-> >> +patternProperties:
-> >> +  "^pwm@[0-9a-f]+$":
-> >> +    type: object
-> >> +    description: Per-frame PWM channel sub-node.
-> > 
-> > I don't get the need for the children. The the parent has pwm-cells, so
-> > it should be enough.
-> > 
-> 
-> The child nodes are intended to support a PWM hardware variant where
-> each frame has its own independent clock input. This structure provides
-> forward compatibility with that hardware configuration.
 
-So far I see nothing stopping independent clock inputs to be listed as
-clock inputs. We do not add binding constructs for devices which are not
-supported. If you wanted the binding to be complete, then please post
-that device bindings as well, so we get complete picture.
+
+On 12/28/26 00:43, Uwe Kleine-König wrote:
+> Hello,
+> 
+> On Fri, Dec 25, 2026 at 03:25:00PM +0000, Suyuan Wang via B4 Relay wrote:
+>> From: Suyuan Wang <stevewong@hust.edu.cn>
+>>
+>> __pwm_put() drops the chip reference the consumer took and then reads the
+>> chip to drop the module reference:
+>>
+>> 	put_device(&chip->dev);
+>> 	module_put(chip->owner);
+>>
+>> If that put_device() drops the last reference, the chip is freed and
+>> module_put() reads freed memory.
+>>
+>> Usually it is not the last reference. An open /dev/pwmchipX keeps the
+>> chip device alive, and a consumer that is linked to the provider with a
+>> managed device link is unbound before the provider puts the chip.
+>>
+>> It can be the last one when the provider's probe fails after
+>> devm_pwmchip_add(). A consumer can get the PWM while the provider is
+>> still probing, for example through a pwm_lookup table; the device link
+>> is then created in the consumer-probe state. When the provider's probe
+>> fails, devres removes the chip and drops the provider's reference, but
+>> the device link only becomes dormant and the consumer stays bound. When
+>> the consumer is unbound later, its pwm_put() drops the last reference.
+>>
+>> With a test driver that forces this order, KASAN reports:
+>>
+>>   BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
+>>   Read of size 8 at addr ff11000004b85530 by task swapper/0/1
+>>    __pwm_put+0x21c/0x260
+>>    devm_pwm_release+0x23/0x40
+>>
+>> Read chip->owner before put_device() and drop the module reference
+>> afterwards. The module reference has to be dropped last: Rust PWM
+>> drivers set chip->dev.release to a callback in the provider module, so
+>> the module must stay loaded until put_device() has returned.
+>>
+>> Found with a static analysis tool and checked by hand.
+>>
+>> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
+>> Cc: stable@vger.kernel.org
+>> Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+>> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+>> ---
+>> +	/*
+>> +	 * This is used only once, but it must be read before chip->dev is
+>> +	 * passed to put_device() as that might free chip.
+>> +	 */
+>> +	struct module *owner = chip->owner;
+>>  
+>>  	/*
+>>  	 * Trigger a warning if a consumer called pwm_put() twice.
+>> @@ -2038,7 +2043,13 @@ static void __pwm_put(struct pwm_device *pwm)
+>>  
+>>  	put_device(&chip->dev);
+>>  
+>> -	module_put(chip->owner);
+>> +	/*
+>> +	 * module_put() must be done after put_device() because
+>> +	 * rust/kernel/pwm.rs sets chip->dev.release to a callback in the
+>> +	 * provider module, so the module could go away before the release
+>> +	 * callback runs.
+>> +	 */
+> 
+> @Michal: Is this accurate? I wonder: If put_device() drops a reference
+> that isn't the last (and thus the release callback is supposed to run
+> later), can it happen that module_put() drops the last reference and
+> thus the registered release callback points to potentially freed memory?
+> 
+> This concern is orthogonal to the fix in the patch under discussion, so
+> I'm applying it to pwm/fixes anyhow.
+> 
+> Best regards
+> Uwe
+> 
+>> +	module_put(owner);
+>>  }
+
+Yeah the comment is accurate.
+
+The release callback lives in the driver module. Normally it runs before
+the module is unloaded. With CONFIG_DEBUG_KOBJECT_RELEASE it can run
+after, and that crashes. I reproduced this with a minimal Rust PWM
+module, insmod + rmmod.
+
+I can send a patch for that when I get back to work around 6th January
+
 
 Best regards,
-Krzysztof
-
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
