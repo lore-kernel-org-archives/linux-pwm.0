@@ -1,64 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.243.27.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643913;
-	b=WzFThLOOKY9NeIdIr+vDLjQ2RQApLe0A/u5QgwJra/DxMfLjHatI2Ifrefs0E4obFcAK
-	 njRDtaavm3MR3lEOXoh0OAx6kBDhyw6pR2FyrvQyZisT3uwO8EiuLCf/nn5tf5Yqz3Hzz
-	 EOdvCyxQ3kAIQ1ub2UHyLQ657M7jYCIyL3XuGyyXOiFXRFy35K0psj45ulWewo5K5SH3U
-	 F3EnOpOa4ZIoy2W0uhJueg7Y6ER2b1lgohBme7LVFZUcO4p3kOmF8KH1nhiMOqp8/pPN6
-	 FCdUlGwnsVwI8VPPZz9Lt2rqP9Cw/LQXOE+YU2gxZL4InQfUlKPrflgqk78HJSgHj8g==
+	t=1798701474;
+	b=O/hViUp46ATCK/muK8FPb4foji3IvEbPDgDi5j+3vkBcaYhXXYrvVHCGCP3PVGeUFMnQ
+	 x+6B0a7c6a313ZGApQDSTEOb13+vOfjh1VxkHOd9oTmqQ2QsEBUq+S7/DTu+vJFGfXGJ6
+	 k9itU3UIocylu0vW1XJgoR/xyjhrlp0+crIpUy82LyNOaovdjtISIf3SIZq9M6ZaeJ+/F
+	 IrMAtM4+nQoE9eVB3LVTVOovZch5hIAk41JdT4qOLOItumX8MOPsU66Tt0ZLRlbSaCOhL
+	 9T4wgUgz+VVSUHX8EFfbW2NUTE3sjUxSG6xp94LNudFqbPyWMn66+aD/B+a2NTHQM6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643913;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=QOm09jeIrpwIxJuc74YgnCj2fxjJkSzNcCF3vu3x9wU=;
-	b=3Tz4oItWHppUAXEzz4kW/cBoinBzFfO26Q5fz6aIYt9GuijbuVC4c47WbSboNiehKjVy
-	 q0vJnrEZ+ryZTMXm/1nTPfN79FKWT8uE+AQXD6CbOBXx5UpAGu9uIAiyWhMihV3SCjKDi
-	 PDuwMk0Pf5EOCL36Ch9zJJ4b1eRKiNyhnr/aXWwekDcIryeizc7eUXcgNoJvOVxdWyJaW
-	 rJN+VvQVquAcuwTi7LPaLXIUhFX0Bo25BFSsoNjSY1yQ6AKKG8yBKGPByktfobF3SjMr6
-	 5YtERXJQE69MlV/qVaefzuB9DYdPfni0QvxfLCM/k6mFbgzqZa8w0nK08xZrJMa5udg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798701474;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=Cpq4Ti0dwn2O/Irz3qnBjeT3JZt4zT4C8t2QS/nrL/8=;
+	b=R6bxhK7DrgpcwaWMzHC7AAZHieOLj2u9ZgZhaRpYpfH2uBoI0Yt06+4vduyGTSFbQ8fd
+	 e6+FclaqF22L/LpuNfNt57K6pWsATzVQ/jGzNnf/MbLn1iaVFiDNnws1MH/YSLC7TtmHd
+	 d3fSPTBhhQvb3fJEXP6go8z4O2DkewszuelGDARA5rSaI9gQOTfErcqqdLFH1zzwXzC1A
+	 xyr8s2rYKjDZODxoh06Ctv7XIj96szEryuqV2p709KPIchbZxSTxGk3qMwMxIGMyPXOkg
+	 znm43klxyFHITQSbrezoCGn40F/86p+wJ7wAzVuyh6Fu9+lfnmKOSEl5kVa02yoz3Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mess.org;
-	spf=pass smtp.mailfrom=mess.org;
-	dkim=pass header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=iwqFC+E2;
-	arc=none smtp.remote-ip=92.243.27.206
-Received: from extorris.mess.org (extorris.mess.org [92.243.27.206])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43F5606A684;
-	Wed, 30 Dec 2026 15:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E43F5606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mess.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mess.org
+	dmarc=pass header.from=eswincomputing.com;
+	spf=pass smtp.mailfrom=eswincomputing.com;
+	dkim=fail reason="signature verification failed" header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=FbOhM4+Z;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5BEED606A31F;
+	Thu, 31 Dec 2026 07:17:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BEED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eswincomputing.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eswincomputing.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=iwqFC+E2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mess.org; s=2020;
-	t=1798643911; bh=RJu1fGbsJa7GmFsVLMJ6pDSFVVJ5aDL42pv2b3vP/a8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=iwqFC+E26FvPaepm3i66LGKi/Nrcz9/+hzbbe76WsrYUHa8rxpj5pD9oco3b/5B83
-	 EFldr4Z9/OaR+nvOpRB6Z2llyRebYWrF2us97feclK+SE26veD3x8sfy4feh3vEyXl
-	 8UJZBmv02RmxyUEejNqBRpnRx3bzedT2ckRRq4coYijlslRdg5C3a+TMdxjSYpueH/
-	 MKSGOZ2yY+uEMEg5U8m5X2vBtQio4xs0oXbbOUKMB1poBbs0EK7qCsVcS5m3m0570y
-	 OI3O5Yl+7vgxydqL6hX/uWadBgYVTr9Ar4Hyu1uQ0MLMsUT3THQdMcyK5LLueXk+XS
-	 xt9tVk2ChfJ3Q==
-Received: by extorris.mess.org (Postfix, from userid 1001)
-	id 2529140B2D; Wed, 30 Dec 2026 15:18:31 +0000 (GMT)
-Date: Wed, 30 Dec 2026 15:18:31 +0000
-From: Sean Young <sean@mess.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	linux-pwm@vger.kernel.org, linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Vincent Whitchurch <vincent.whitchurch@axis.com>,
-	Stefan Wahren <wahrenst@gmx.net>, Andy Shevchenko <andy@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
-Message-ID: <azUgxyCFRcu7k53T@extorris.mess.org>
-References: <20261228181942.662708-1-sashal@kernel.org>
- <azQevfW7S56jJ7cP@extorris.mess.org>
- <20261230001118.1580405-1-sashal@kernel.org>
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=FbOhM4+Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=eswincomputing.com; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=7Us5iKImQl+kOEYcncm6Mph0ePwcc5mu1yW/
+	DQ0J9AM=; b=FbOhM4+ZkmUgZC+cmVd4sXwKS7bIfFgfjsPLVpEp/h6eHlejYFiQ
+	3O6fSJAiDU9V20GCwsTQLQcYsAGte0sXaS5jHAmzzNo0VV6bCXFdLKeg9EwRAvmJ
+	KrMMu1Os5oRVicj1eJjE2SbLclx3WnjAnT2087NqqeTMhkwMgy2aVUk=
+Received: from dongxuyang$eswincomputing.com ( [10.12.112.113] ) by
+ ajax-webmail-app2 (Coremail) ; Thu, 31 Dec 2026 15:17:29 +0800 (GMT+08:00)
+Date: Thu, 31 Dec 2026 15:17:29 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xuyang Dong" <dongxuyang@eswincomputing.com>
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	ben-linux@fluff.org, p.zabel@pengutronix.de,
+	linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, ben.dooks@codethink.co.uk,
+	ningyu@eswincomputing.com, linmin@eswincomputing.com,
+	xuxiang@eswincomputing.com, wangguosheng@eswincomputing.com,
+	pinkesh.vaghela@einfochips.com
+Subject: Re: Re: [PATCH v15 8/8] pwm: dwc: Add of/platform support
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.2-cmXT6 build
+ 20241203(6b039d88) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-72143050-eaf5-4703-89e0-86624513b4ce-eswincomputing.com
+In-Reply-To: <azIo0EsAe6b4MRYQ@monoceros>
+References: <20261225094204.281-1-dongxuyang@eswincomputing.com>
+ <20261225094419.420-1-dongxuyang@eswincomputing.com>
+ <azIo0EsAe6b4MRYQ@monoceros>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -68,61 +72,43 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230001118.1580405-1-sashal@kernel.org>
+Message-ID: <4de3bd72.d3d.1a2caf5ff8e.Coremail.dongxuyang@eswincomputing.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:TQJkCgDXkhyJATZro+wGAA--.3329W
+X-CM-SenderInfo: pgrqw5xx1d0w46hv4xpqfrz1xxwl0woofrz/1tbiAgESAms1MrUfw
+	wABsX
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-On Tue, Dec 29, 2026 at 07:11:18PM -0500, Sasha Levin wrote:
-> On Tue, Dec 29, 2026 at 08:57:33PM +0000, Sean Young wrote:
-> >On Mon, Dec 28, 2026 at 01:19:42PM -0500, Sasha Levin wrote:
-> >> Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
-> >> sleeping variants, which is less accurate for pwm-ir-tx. No board in the
-> >> tree uses either of them with pwm-gpio.
-> >
-> >That's really disastrous for pwm-ir-tx; the signal it generates is unreliable,
-> >specially under load.
-> 
-> The flag was wrong from the start though. 7f61257cd6e1 ("pwm: Add GPIO PWM
-> driver") set chip->atomic and called gpiod_direction_output() from .apply() in
-> the same commit, and that call could already sleep back then. So .apply() was
-> never really atomic.
-
-Agreed.
-
-> >How about moving the gpiod_direction_output() out of pwm_gpio_apply() to the
-> >pwm_gpio_probe() function?
-> 
-> My first version was close to that, but did it in .request(), so the pin is
-> left alone until somebody uses the PWM:
-> 
-> +static int pwm_gpio_request(struct pwm_chip *chip, struct pwm_device *pwm)
-> +{
-> +	struct pwm_gpio *gpwm = pwmchip_get_drvdata(chip);
-> +	int level, ret;
-> +
-> +	/* The PWM may still be running if it is requested again. */
-> +	if (gpwm->is_output)
-> +		return 0;
-> +
-> +	/* Keep the current level, some chips can't read it back. */
-> +	level = gpiod_get_value(gpwm->gpio);
-> +	if (level < 0)
-> +		level = 0;
-> +
-> +	ret = gpiod_direction_output(gpwm->gpio, level);
-> +	if (ret)
-> +		return ret;
-> +
-> +	gpwm->is_output = true;
-> +
-> +	return 0;
-> +}
-> 
-> .apply() then only sets the value, and the chip can stay atomic. Would you
-> prefer that?
-
-Very much so. pwm-ir-tx can then continue work in atomic context.
-
-Much appreciated
-
-Sean
+PiAKPiB0aGlzIHBhdGNoIGhpdHMgYW4gaW50ZXJzZWN0aW9uIG9mIGFyZWFzIHRoYXQgSSBjYXJl
+IGZvci4gT25lIGlzIFBXTSwKPiB0aGUgb3RoZXIgaXMgbW9kX2RldmljZXRhYmxlLmguCj4gCj4g
+QXMgSSdtIHN1cmUgdGhhdCBJIG1pc3MgdGhlIG1vZF9kZXZpY2V0YWJsZS5oIG9uZSB3aGVuIEkg
+ZG8gdGhlIFBXTQo+IHJldmlldyBJIHRha2UgdGhlIGVhc3kgcm91dGUgYW5kIGZvciBub3cgb25s
+eSByZXBseSBhYm91dCB0aGF0IG9uZQo+IHRvcGljLiBPcnRob2dvbmFsIHRvIHRoYXQgSSBrZWVw
+IHlvdXIgc2VyaWVzIG9uIG15IHJhZGFyIGZvciBQV00sIHNvIG5vCj4gbmVlZCB0byByZXNlbmQg
+eWV0IGp1c3QgdG8gYWRkcmVzcyB0aGUgY29tbWVudCBpbiB0aGlzIG1haWwuCj4gCj4gT24gRnJp
+LCBEZWMgMjUsIDIwMjYgYXQgMDU6NDQ6MTlQTSArMDgwMCwgZG9uZ3h1eWFuZ0Blc3dpbmNvbXB1
+dGluZy5jb20gd3JvdGU6Cj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9wd20vcHdtLWR3Yy1vZi5j
+IGIvZHJpdmVycy9wd20vcHdtLWR3Yy1vZi5jCj4gPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+ID4g
+aW5kZXggMDAwMDAwMDAwMDAwMC4uZWI2NzNkYTc1MDNhNwo+ID4gLS0tIC9kZXYvbnVsbAo+ID4g
+KysrIGIvZHJpdmVycy9wd20vcHdtLWR3Yy1vZi5jCj4gPiBAQCAtMCwwICsxLDI3NCBAQAo+ID4g
+Wy4uLl0KPiA+ICsjaW5jbHVkZSA8bGludXgvY2xrLmg+Cj4gPiArI2luY2x1ZGUgPGxpbnV4L2Vy
+ci5oPgo+ID4gKyNpbmNsdWRlIDxsaW51eC9tb2RfZGV2aWNldGFibGUuaD4KPiA+ICsjaW5jbHVk
+ZSA8bGludXgvbW9kdWxlLmg+Cj4gPiArI2luY2x1ZGUgPGxpbnV4L3BsYXRmb3JtX2RldmljZS5o
+Pgo+IAo+IDxsaW51eC9wbGF0Zm9ybV9kZXZpY2UuaD4gYWxyZWFkeSBwcm92aWRlcyBvZl9kZXZp
+Y2VfaWQsIHNvIHBsZWFzZSBkb24ndAo+IGluY2x1ZGUgPGxpbnV4L21vZF9kZXZpY2V0YWJsZS5o
+PiB3aGljaCBnaXZlcyB5b3UgbW9yZSBzdHVmZiB0aGF0IHlvdQo+IGRvbid0IG5lZWQgKGFuZCB0
+aHVzIGludHJvZHVjZXMgdW5uZWVkZWQgYnVpbGQgZGVwZW5kZW5jaWVzKS4gQWxzbyBJJ20KPiB3
+b3JraW5nIG9uIHJlbW92aW5nIHRoYXQgaGVhZGVyLCBzbyBJIGFwcHJlY2lhdGUgaWYgbm8gbmV3
+IGluY2x1ZGVzIGFyZQo+IGFkZGVkLgo+IAoKSGkgVXdlLAoKQWdyZWVkLCB3aWxsIGRyb3AgPGxp
+bnV4L21vZF9kZXZpY2V0YWJsZS5oPiBpbiB0aGUgbmV4dCB2ZXJzaW9uLgoKPiBbLi4uXQo+ID4g
+K3N0YXRpYyBjb25zdCBzdHJ1Y3QgZGV2X3BtX29wcyBkd2NfcHdtX3BtX29wcyA9IHsKPiA+ICsJ
+UlVOVElNRV9QTV9PUFMoZHdjX3B3bV9ydW50aW1lX3N1c3BlbmQsIGR3Y19wd21fcnVudGltZV9y
+ZXN1bWUsIE5VTEwpCj4gPiArCVNZU1RFTV9TTEVFUF9QTV9PUFMocG1fcnVudGltZV9mb3JjZV9z
+dXNwZW5kLCBwbV9ydW50aW1lX2ZvcmNlX3Jlc3VtZSkKPiA+ICt9Owo+IAo+IFRoaXMgaXMgZXF1
+aXZhbGVudCB0bwo+IAo+IAlzdGF0aWMgREVGSU5FX1JVTlRJTUVfREVWX1BNX09QUyhkd2NfcHdt
+X3BtX29wcywgZHdjX3B3bV9ydW50aW1lX3N1c3BlbmQsIGR3Y19wd21fcnVudGltZV9yZXN1bWUs
+IE5VTEwpOwo+IAo+IHdoaWNoIEFGQUlLIHNob3VsZCBiZSB1c2VkIGluc3RlYWQuCj4gCgpBZ3Jl
+ZWQsIHdpbGwgdXNlIERFRklORV9SVU5USU1FX0RFVl9QTV9PUFMoKSBpbiB0aGUgbmV4dCB2ZXJz
+aW9uLgoKQmVzdCByZWdhcmRzLApYdXlhbmcgRG9uZwo=
