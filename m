@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.243.27.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798817535;
-	b=NOP9HZ+1VeGO6gsiptzrRgsyIkyk1wFe/jt1IG1Bdm8+/r9jD6wtKO335Fuq2Oll7YHc
-	 7hTBlEzUsoYKsz2mMuAzliSKZb+KEjSKuQMLzGHnjC/tJTcZYmxYldBzwEtQ+H1YTzlyZ
-	 EHqYJ1fWukyu63voZa+RaQFQn+sL5CfKrAXmnux8i2gUMoDjOr+9BUAZKXCzZLurAbjxB
-	 6QAKnm8+WsmPWm+WRajOvznRaKSlCWEl4le705aT6sndQjZ3Eyu+n3oKp8lEC28fVgv24
-	 fp5bZnxZTmWJe1FcSW0frZUD/eP8jYxbfMN5uqsTyaGzGbcPfXotHCsIj8fMGKH7x4g==
+	t=1798820741;
+	b=FeugbISAkCYZCAlHLe5hkaNxID//7fDV5+G8B8jVoQESOMcgqxii0BFTID9gtiNMyfan
+	 cxPPdw3NlU3WyZICm2plBMm4FBuRLs0tONXKoK0WweNxED1plqGOdEbC0MgCPyqPLoOCB
+	 JQax9b6o8QylrFb+Z5quNVPk1oW70neb/3asg+gr50i428vzdFtvN/YCAk6u7ZQUJb1TO
+	 qR9cO6/KLfYs9Qbld26RBbQNdT2H+Q2+t7Biu4vt5HpY+IptS1+wwkY8hm0Yz3BgkjhQO
+	 EYeVJVEbv/hEF1+pDfBE1iU6i+5X2MYI7LE3m2Zo016bxUR/CNOHdbElGERtf7srjhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798817535;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TwzKtjxsEf5KzCkqMn1ACAh/SZ53TOf33Azyi/4yqVA=;
-	b=XP46uBXO7iws6dJypDhFwsD+ImpqhslfV9mmsyXDHqHPD/eWrYOTyuOqlQDWNCQaO5/G
-	 htYB3EIUwr9lDnThihkr+76uPIlJxqM7LUIjqeoUAIMVhN4Os+GYvfajlM0n0IwSuHQfj
-	 AIj90M2YQnKw3Noy65fqf72al2Fm7NcR19eIl5+VWQ0TJl2j2yeB26Wz++mmHl7yV+8Us
-	 9TYTljyWWAf3DzIci651c1CVJv+s7u+jgD3RC9gSmPMs4xflTBOUvL3pNISkRr9gQUMWv
-	 pzjydnMLPjdw5VEwnW5lwx+bp/L0Qyl0KC8l+Q2LggjdNuHpl+pxO8BdGJQ3l9nGklA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820741;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=XEdqDuNSbt4fkNKYLZYsVR6cQulyph1b3rbL2KUrCck=;
+	b=c1LoxIy06aNYrBEsJckGhUkIhQq+++WOrLIbcsmc/yjv7vZ3Hk7TSSDnsw5oGlyQrLTF
+	 0Ja5Dhh0BnUFKp2GwSrLr9LSo22fBgJqYCyAS91/Hjnk+IKljqxg8EIzGrrIeOmsZWnoL
+	 O2clg5BTJQjX7uAesiZf9OxTmt1CB2uqbLAN/iOq8KAv6UBKophKPA2MSXHuHAOhH1B7S
+	 /rOyyUMrcBkpoPX+OVuc7ELyfy+OGZTg+XnZ1apWhiueCBuskNZfRB+6/qwnPrTbsxl15
+	 DAqRjX+0/F0TFyPsD4wSLsDwhupnI2ha2Z7h0agPHnLiJ7jJ6iDbzMmIyNgRuUUHcAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8dduzzR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mess.org;
+	spf=pass smtp.mailfrom=mess.org;
+	dkim=pass header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=d9tLioCI;
+	arc=none smtp.remote-ip=92.243.27.206
+Received: from extorris.mess.org (extorris.mess.org [92.243.27.206])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B320A606A31F;
-	Fri,  1 Jan 2027 15:32:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DB5606A31F;
+	Fri,  1 Jan 2027 16:25:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DB5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mess.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mess.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8dduzzR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC8551F000C4;
-	Fri,  1 Jan 2027 15:32:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798817535;
-	bh=TwzKtjxsEf5KzCkqMn1ACAh/SZ53TOf33Azyi/4yqVA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=n8dduzzRf9H3vAULmCy2VHxmbdbSLSkfbA3dN/lKuIfoQpycUn9ji2CZ2T3M6k2xy
-	 08HBsUGNIITW5ZLA6rVcZZQkB8TR9oou0/5ocrWho9c7iwAbUxNAzKA31kk/HDpjZx
-	 hwKDfHYhCBUVkBbVCr63kgF2CI1xvHFaI2PeqZf0D1mJrezdZmo7qd6v7+1H4Et0cl
-	 BcvfPOAIHAPjI6dgeLOTyKv9SyrG/tVi4eI5TzP4loEvTUKtz5NDVIaxbuVYG0KApx
-	 tstAykJCrvBQp7YQNusTuUotexZEpfDL/0EE2Saj3z8Fd/gdRYZhlyKDcRsT2vtAt0
-	 jHqKw4NKgD6zA==
-Date: Fri, 1 Jan 2027 16:32:12 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Vincent Whitchurch <vincent.whitchurch@axis.com>, 
-	Stefan Wahren <wahrenst@gmx.net>, Andy Shevchenko <andy@kernel.org>, stable@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=mess.org header.i=@mess.org header.a=rsa-sha256 header.s=2020 header.b=d9tLioCI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mess.org; s=2020;
+	t=1798820733; bh=d3/mYOyPJ/xDQp8WQiF3Sr3PG6tVTURvmW0xtFCAQbU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=d9tLioCIbOktyU3R7Ve2ep5Bc2H3IIA+5XfaFla72AgDhbFOI135QdWjh+uF8wadw
+	 +Y/PCO6xcdEcPAooUCOQwd+WVdv0Fklgwi2YthP+QnH/rsImo6hi3uV8v9zJC4yY/T
+	 Wi4mw4t8KJSfGXOHC7C+5RHFSUtrzG34nvfhJ9V7wzBTeV1vtp1bKfiEq5VSgxDI+H
+	 KBCLumtIDXytbt8JYrXxz/FcgXDa8KtOcWUisSrTwnsUMRlJHbqJeAF3XwGs43ajLT
+	 x6hPu/wlh23ymwi5/Sd7YPoXXFybZfegyDIHHneQtmKgfqNGv82URNCyh9bd10a+U3
+	 zvgUcmTuAju6A==
+Received: by extorris.mess.org (Postfix, from userid 1001)
+	id 81F8C409E1; Fri, 01 Jan 2027 16:25:33 +0000 (GMT)
+Date: Fri, 1 Jan 2027 16:25:33 +0000
+From: Sean Young <sean@mess.org>
+To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>, linux-pwm@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Vincent Whitchurch <vincent.whitchurch@axis.com>,
+	Stefan Wahren <wahrenst@gmx.net>, Andy Shevchenko <andy@kernel.org>,
+	stable@vger.kernel.org
 Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
-Message-ID: <azfGx-9WRGuboKa8@monoceros>
+Message-ID: <azfTfUxWHXP3vnFH@extorris.mess.org>
 References: <20261228181942.662708-1-sashal@kernel.org>
  <azQevfW7S56jJ7cP@extorris.mess.org>
  <20261230001118.1580405-1-sashal@kernel.org>
+ <azfGx-9WRGuboKa8@monoceros>
 X-Mailing-List: linux-pwm@vger.kernel.org
 List-Id: <linux-pwm.vger.kernel.org>
 List-Post: <mailto:linux-pwm@vger.kernel.org>
@@ -60,93 +69,66 @@ List-Unsubscribe: <mailto:linux-pwm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pwm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="aqnxyu3gtedohxy4"
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261230001118.1580405-1-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <azfGx-9WRGuboKa8@monoceros>
 
+On Fri, Jan 01, 2027 at 04:32:12PM +0100, Uwe Kleine-König wrote:
+> On Tue, Dec 29, 2026 at 07:11:18PM -0500, Sasha Levin wrote:
+> > On Tue, Dec 29, 2026 at 08:57:33PM +0000, Sean Young wrote:
+> > >On Mon, Dec 28, 2026 at 01:19:42PM -0500, Sasha Levin wrote:
+> > >> Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
+> > >> sleeping variants, which is less accurate for pwm-ir-tx. No board in the
+> > >> tree uses either of them with pwm-gpio.
+> > >
+> > >That's really disastrous for pwm-ir-tx; the signal it generates is unreliable,
+> > >specially under load.
+> > 
+> > The flag was wrong from the start though. 7f61257cd6e1 ("pwm: Add GPIO PWM
+> > driver") set chip->atomic and called gpiod_direction_output() from .apply() in
+> > the same commit, and that call could already sleep back then. So .apply() was
+> > never really atomic.
+> > 
+> > >How about moving the gpiod_direction_output() out of pwm_gpio_apply() to the
+> > >pwm_gpio_probe() function?
+> > 
+> > My first version was close to that, but did it in .request(), so the pin is
+> > left alone until somebody uses the PWM:
+> > 
+> > +static int pwm_gpio_request(struct pwm_chip *chip, struct pwm_device *pwm)
+> > +{
+> > +	struct pwm_gpio *gpwm = pwmchip_get_drvdata(chip);
+> > +	int level, ret;
+> > +
+> > +	/* The PWM may still be running if it is requested again. */
+> > +	if (gpwm->is_output)
+> > +		return 0;
+> > +
+> > +	/* Keep the current level, some chips can't read it back. */
+> > +	level = gpiod_get_value(gpwm->gpio);
+> > +	if (level < 0)
+> > +		level = 0;
+> > +
+> > +	ret = gpiod_direction_output(gpwm->gpio, level);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	gpwm->is_output = true;
+> > +
+> > +	return 0;
+> > +}
+> > 
+> > .apply() then only sets the value, and the chip can stay atomic. Would you
+> > prefer that?
+> 
+> In the absense of a reply by Sean: Yes please.
 
---aqnxyu3gtedohxy4
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
-MIME-Version: 1.0
+Yes please. 
 
-Hello,
+fwiw https://lore.kernel.org/all/azUgxyCFRcu7k53T@extorris.mess.org/
 
-On Tue, Dec 29, 2026 at 07:11:18PM -0500, Sasha Levin wrote:
-> On Tue, Dec 29, 2026 at 08:57:33PM +0000, Sean Young wrote:
-> >On Mon, Dec 28, 2026 at 01:19:42PM -0500, Sasha Levin wrote:
-> >> Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
-> >> sleeping variants, which is less accurate for pwm-ir-tx. No board in t=
-he
-> >> tree uses either of them with pwm-gpio.
-> >
-> >That's really disastrous for pwm-ir-tx; the signal it generates is unrel=
-iable,
-> >specially under load.
->=20
-> The flag was wrong from the start though. 7f61257cd6e1 ("pwm: Add GPIO PWM
-> driver") set chip->atomic and called gpiod_direction_output() from .apply=
-() in
-> the same commit, and that call could already sleep back then. So .apply()=
- was
-> never really atomic.
->=20
-> >How about moving the gpiod_direction_output() out of pwm_gpio_apply() to=
- the
-> >pwm_gpio_probe() function?
->=20
-> My first version was close to that, but did it in .request(), so the pin =
-is
-> left alone until somebody uses the PWM:
->=20
-> +static int pwm_gpio_request(struct pwm_chip *chip, struct pwm_device *pw=
-m)
-> +{
-> +	struct pwm_gpio *gpwm =3D pwmchip_get_drvdata(chip);
-> +	int level, ret;
-> +
-> +	/* The PWM may still be running if it is requested again. */
-> +	if (gpwm->is_output)
-> +		return 0;
-> +
-> +	/* Keep the current level, some chips can't read it back. */
-> +	level =3D gpiod_get_value(gpwm->gpio);
-> +	if (level < 0)
-> +		level =3D 0;
-> +
-> +	ret =3D gpiod_direction_output(gpwm->gpio, level);
-> +	if (ret)
-> +		return ret;
-> +
-> +	gpwm->is_output =3D true;
-> +
-> +	return 0;
-> +}
->=20
-> .apply() then only sets the value, and the chip can stay atomic. Would you
-> prefer that?
+Thanks
 
-In the absense of a reply by Sean: Yes please.
+Sean
 
-Best regards
-Uwe
-
---aqnxyu3gtedohxy4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAms3xvkACgkQj4D7WH0S
-/k4mtwf/bJhvy90mVwH4tRWIN09GYn3PMWfewns1vCgQ0FLUM2kV9vlc89zVWVv/
-CgiQ+HOXnTC9YtBYTOijJmL5yqrzgBv/w+RIB7pZ4nIT9Cms1U3KS6ZRl1Ul1XmR
-s4Fyenr3M790zpRRKupoxUxS2PvbiyBB5/9v3T4Ktm0/aAkAhCu9FgfwkxZ3VgzX
-nIWHoI1z81KmtNn4damroCQGo5DsxHk2MSor3Ru/W6TYcKBp/xKsDo76d1B9xe8A
-l6Oh/ppUD7D0RNRQAzsfpc6vdTmKzE4lrQxqnChZtCyocjF9mpDeXimoCOOxwnMN
-Uy9U6qzD8AENQm3HC7BEYaBknwVfFA==
-=KeHM
------END PGP SIGNATURE-----
-
---aqnxyu3gtedohxy4--
